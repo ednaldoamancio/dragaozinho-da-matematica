@@ -69,7 +69,6 @@
             transition: background 0.4s ease, color 0.4s ease;
         }
 
-        /* TEXTURA DE FOLHA DE CADERNO PAUTADA */
         body::before {
             content: '';
             position: fixed;
@@ -86,7 +85,6 @@
             background-size: 100% 32px;
         }
 
-        /* MARGEM VERTICAL DO CADERNO EM TELAS MAIORES */
         body::after {
             content: '';
             position: fixed;
@@ -130,9 +128,8 @@
         body.assistivo .keypad-btn { background: #000 !important; color: #FFFF00 !important; border: 3px solid #FFFF00 !important; }
         body.assistivo .keypad-btn.btn-apagar { border-color: #ff4444 !important; color: #ff4444 !important; }
         body.assistivo .game-area { background: #000 !important; }
-        /* ============================================== */
 
-        /* HEADER COLORIDO ESTILO CADERNO */
+        /* HEADER */
         .header {
             position: relative;
             z-index: 50;
@@ -147,15 +144,9 @@
             flex-shrink: 0;
         }
 
-        body.dark-mode .header {
-            border-bottom-color: #4dd0e1;
-        }
+        body.dark-mode .header { border-bottom-color: #4dd0e1; }
 
-        .nav-grupo {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .nav-grupo { display: flex; align-items: center; gap: 6px; }
 
         .btn-nav {
             text-decoration: none;
@@ -172,10 +163,7 @@
             box-shadow: 0 3px 0 rgba(78, 52, 46, 0.3);
         }
 
-        .btn-nav:active {
-            transform: translateY(2px);
-            box-shadow: none;
-        }
+        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
 
         .btn-home {
             background: #ffffff;
@@ -184,10 +172,7 @@
             padding: 4px 10px;
         }
 
-        body.dark-mode .btn-home {
-            background: #16213e;
-            border-color: #4dd0e1;
-        }
+        body.dark-mode .btn-home { background: #16213e; border-color: #4dd0e1; }
 
         .btn-voltar {
             background: #ff7043;
@@ -212,30 +197,11 @@
             transition: transform 0.15s, background 0.2s;
         }
 
-        body.dark-mode .btn-icon {
-            background: #16213e;
-            border-color: #4dd0e1;
-        }
-
-        .btn-icon.musica-ativa {
-            background: #c8e6c9;
-            border-color: #2e7d32;
-        }
-
-        body.dark-mode .btn-icon.musica-ativa {
-            background: #1b5e20;
-            border-color: #69f0ae;
-        }
-
-        .btn-icon.musica-erro {
-            background: #ffcdd2;
-            border-color: #c62828;
-        }
-
-        .btn-icon:active {
-            transform: translateY(2px);
-            box-shadow: none;
-        }
+        body.dark-mode .btn-icon { background: #16213e; border-color: #4dd0e1; }
+        .btn-icon.musica-ativa { background: #c8e6c9; border-color: #2e7d32; }
+        body.dark-mode .btn-icon.musica-ativa { background: #1b5e20; border-color: #69f0ae; }
+        .btn-icon.musica-erro { background: #ffcdd2; border-color: #c62828; }
+        .btn-icon:active { transform: translateY(2px); box-shadow: none; }
 
         .titulo-header {
             font-family: 'Patrick Hand', cursive;
@@ -245,7 +211,6 @@
             white-space: nowrap;
         }
 
-        /* AVISO DISCRETO DE ÁUDIO */
         #avisoAudio {
             display: none;
             position: fixed;
@@ -253,13 +218,14 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 999;
-            background: #323232;
+            background: #b71c1c;
             color: #fff;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 13px;
+            border: 2px solid #ffcdd2;
+            padding: 10px 18px;
+            border-radius: 16px;
+            font-size: 14px;
             font-weight: 700;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
             max-width: 92vw;
             text-align: center;
         }
@@ -271,7 +237,7 @@
             .btn-icon { width: 33px; height: 33px; font-size: 16px; }
         }
 
-        /* CONTAINER PRINCIPAL DO MENU DE FASES */
+        /* MENU DE FASES */
         .container {
             flex: 1;
             display: flex;
@@ -312,10 +278,7 @@
             text-shadow: 2px 2px 0 rgba(255, 224, 130, 0.9);
         }
 
-        body.dark-mode .titulo-reino {
-            color: #4dd0e1;
-            text-shadow: none;
-        }
+        body.dark-mode .titulo-reino { color: #4dd0e1; text-shadow: none; }
 
         .subtitulo-magico {
             font-family: 'Patrick Hand', cursive;
@@ -323,7 +286,6 @@
             color: var(--brown);
         }
 
-        /* GRID DE FASES COLORIDO */
         .fases-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -352,38 +314,13 @@
             user-select: none;
         }
 
-        body.dark-mode .card-fase {
-            background: var(--card-bg);
-        }
+        body.dark-mode .card-fase { background: var(--card-bg); }
+        .card-fase:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--phase-color, var(--turquoise)); }
+        .card-fase:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--phase-color, var(--turquoise)); }
 
-        .card-fase:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 0 var(--phase-color, var(--turquoise));
-        }
-
-        .card-fase:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 var(--phase-color, var(--turquoise));
-        }
-
-        .emoji-fase {
-            font-size: clamp(34px, 8vw, 44px);
-            display: block;
-            line-height: 1.1;
-        }
-
-        .fase-info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .numero-fase {
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(19px, 4.5vw, 23px);
-            color: var(--brown);
-        }
+        .emoji-fase { font-size: clamp(34px, 8vw, 44px); display: block; line-height: 1.1; }
+        .fase-info { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .numero-fase { font-family: 'Fredoka One', cursive; font-size: clamp(19px, 4.5vw, 23px); color: var(--brown); }
 
         .range-fase {
             font-family: 'Nunito', sans-serif;
@@ -397,7 +334,7 @@
             white-space: nowrap;
         }
 
-        /* ÁREA DO JOGO (ESTILO CADERNO COLORIDO) */
+        /* ÁREA DO JOGO */
         .game-area {
             position: fixed;
             inset: 0;
@@ -438,11 +375,8 @@
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
         }
 
-        body.dark-mode .game-header {
-            border-bottom-color: #4dd0e1;
-        }
+        body.dark-mode .game-header { border-bottom-color: #4dd0e1; }
 
-        /* CENÁRIO E CAMINHO DO DRAGÃO TONALIZADO COM COR FORTE */
         .dragons-area {
             position: relative;
             z-index: 10;
@@ -464,32 +398,11 @@
             box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
         }
 
-        .dragon-player {
-            position: relative;
-            transition: margin-left 0.7s ease-out;
-            z-index: 5;
-        }
+        .dragon-player { position: relative; transition: margin-left 0.7s ease-out; z-index: 5; }
+        .dragon-player img { width: 110px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+        .dragon-cave { text-align: center; z-index: 5; }
+        .cave-img { width: 120px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); border-radius: 12px; border: 3px solid #5d4037; }
 
-        .dragon-player img {
-            width: 110px;
-            height: auto;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
-        }
-
-        .dragon-cave {
-            text-align: center;
-            z-index: 5;
-        }
-
-        .cave-img {
-            width: 120px;
-            height: auto;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
-            border-radius: 12px;
-            border: 3px solid #5d4037;
-        }
-
-        /* TRILHA DO DRAGÃO COM COR FORTE E DESTAQUE */
         .path-line {
             position: absolute;
             top: 52%;
@@ -534,37 +447,11 @@
             justify-content: center;
         }
 
-        body.dark-mode .progress-container {
-            background: #16213e;
-            border-color: #4dd0e1;
-        }
-
-        .progress-text {
-            font-family: 'Fredoka One', cursive;
-            font-size: 14px;
-            color: var(--brown);
-        }
-
-        .progress-bar {
-            flex: 1;
-            height: 14px;
-            background: #d7ccc8;
-            border: 2px solid #8d6e63;
-            border-radius: 10px;
-            overflow: hidden;
-            min-width: 100px;
-        }
-
-        body.dark-mode .progress-bar {
-            background: #263238;
-            border-color: #4dd0e1;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #00c853, #ff9100);
-            transition: width 0.5s ease;
-        }
+        body.dark-mode .progress-container { background: #16213e; border-color: #4dd0e1; }
+        .progress-text { font-family: 'Fredoka One', cursive; font-size: 14px; color: var(--brown); }
+        .progress-bar { flex: 1; height: 14px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 10px; overflow: hidden; min-width: 100px; }
+        body.dark-mode .progress-bar { background: #263238; border-color: #4dd0e1; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #00c853, #ff9100); transition: width 0.5s ease; }
 
         .numero-atual-msg {
             position: relative;
@@ -582,10 +469,7 @@
             box-shadow: 0 3px 0 rgba(191, 54, 12, 0.4);
         }
 
-        body.dark-mode .numero-atual-msg {
-            background: linear-gradient(90deg, #00838f, #00acc1);
-            border-color: #4dd0e1;
-        }
+        body.dark-mode .numero-atual-msg { background: linear-gradient(90deg, #00838f, #00acc1); border-color: #4dd0e1; }
 
         .numbers-grid {
             position: relative;
@@ -603,9 +487,7 @@
             scroll-behavior: smooth;
         }
 
-        body.dark-mode .numbers-grid {
-            border-color: #4dd0e1;
-        }
+        body.dark-mode .numbers-grid { border-color: #4dd0e1; }
 
         .number-cell {
             aspect-ratio: 1;
@@ -622,10 +504,7 @@
             box-shadow: 0 3px 0 rgba(230, 81, 0, 0.25);
         }
 
-        body.dark-mode .number-cell {
-            border-color: #4dd0e1;
-            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
-        }
+        body.dark-mode .number-cell { border-color: #4dd0e1; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
 
         .number-cell.completed {
             background: linear-gradient(145deg, #2e7d32, #43a047);
@@ -644,17 +523,8 @@
             z-index: 2;
         }
 
-        body.dark-mode .number-cell.current {
-            background: #00acc1;
-            color: #ffffff;
-            border-color: #ffffff;
-        }
-
-        .number-cell.error {
-            background: var(--erro);
-            color: white;
-            animation: shake 0.3s ease-in-out;
-        }
+        body.dark-mode .number-cell.current { background: #00acc1; color: #ffffff; border-color: #ffffff; }
+        .number-cell.error { background: var(--erro); color: white; animation: shake 0.3s ease-in-out; }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
@@ -662,7 +532,6 @@
             75% { transform: translateX(6px); }
         }
 
-        /* TECLADO NUMÉRICO COLORIDO */
         .keypad-container {
             position: relative;
             z-index: 10;
@@ -675,9 +544,7 @@
             border-top: 3px solid #ff7043;
         }
 
-        body.dark-mode .keypad-container {
-            border-top-color: #4dd0e1;
-        }
+        body.dark-mode .keypad-container { border-top-color: #4dd0e1; }
 
         .keypad-btn {
             background: linear-gradient(180deg, #ffffff 0%, #fff3cd 100%);
@@ -702,12 +569,7 @@
             box-shadow: 0 4px 0 #00838f;
         }
 
-        .keypad-btn:active {
-            transform: translateY(3px);
-            box-shadow: none;
-            background: #00acc1;
-            color: #ffffff;
-        }
+        .keypad-btn:active { transform: translateY(3px); box-shadow: none; background: #00acc1; color: #ffffff; }
 
         .keypad-btn.btn-apagar {
             background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
@@ -743,16 +605,8 @@
             box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
         }
 
-        .victory-card h2 {
-            font-family: 'Fredoka One', cursive;
-            font-size: 34px;
-            color: #e65100;
-            margin-bottom: 10px;
-        }
-
-        body.dark-mode .victory-card h2 {
-            color: #4dd0e1;
-        }
+        .victory-card h2 { font-family: 'Fredoka One', cursive; font-size: 34px; color: #e65100; margin-bottom: 10px; }
+        body.dark-mode .victory-card h2 { color: #4dd0e1; }
 
         .btn-reiniciar {
             background: var(--verde-dragao);
@@ -769,10 +623,7 @@
             transition: transform 0.2s;
         }
 
-        .btn-reiniciar:active {
-            transform: translateY(3px);
-            box-shadow: none;
-        }
+        .btn-reiniciar:active { transform: translateY(3px); box-shadow: none; }
 
         @media (max-width: 768px) {
             .dragon-player img { width: 92px; }
@@ -787,7 +638,6 @@
             .path-line, .path-fill { display: none; }
             .dragon-player { margin-left: 0 !important; }
             .numbers-grid { gap: 4px; grid-template-columns: repeat(5, 1fr); margin: 2px 8px; }
-
             .fases-grid { grid-template-columns: 1fr; gap: 12px; }
             .card-fase {
                 min-height: 92px;
@@ -810,10 +660,6 @@
     </style>
 </head>
 <body>
-
-    <!-- TRILHAS SONORAS EM LOOP (.m4a) -->
-    <audio id="audioTrilhaInicial" src="voo_do_dragao.m4a" loop preload="auto"></audio>
-    <audio id="audioTrilhaFinal" src="caverna_de_cristais.m4a" loop preload="auto"></audio>
 
     <div id="avisoAudio"></div>
 
@@ -849,16 +695,18 @@
             { id: 6, start: 250, end: 299, color: '#f57f17', bgTint: '#fffde7', badgeText: '#ffffff' }
         ];
 
-        // CONTROLE DAS DUAS TRILHAS SONORAS EM LOOP (.m4a)
-        const trilhaInicialEl = document.getElementById('audioTrilhaInicial');
-        const trilhaFinalEl   = document.getElementById('audioTrilhaFinal');
-        trilhaInicialEl.volume = 0.35;
-        trilhaFinalEl.volume   = 0.35;
+        // CRIAÇÃO DOS PLAYERS DE ÁUDIO COM DETECÇÃO IMEDIATA DE ERRO
+        const trilhaInicialEl = new Audio();
+        trilhaInicialEl.loop = true;
+        trilhaInicialEl.volume = 0.4;
+
+        const trilhaFinalEl = new Audio();
+        trilhaFinalEl.loop = true;
+        trilhaFinalEl.volume = 0.4;
 
         let musicaAtiva = localStorage.getItem('musicaFundoAtiva') !== 'false';
-        let trilhaAtualTipo = null; // 'inicial' ou 'final'
-        let audioDestravado = false;
-        let erroTrilhaDetectado = false;
+        let trilhaAtualTipo = null;
+        let erroTrilhaMsg = null;
 
         function mostrarAvisoAudio(texto) {
             const box = document.getElementById('avisoAudio');
@@ -866,55 +714,39 @@
             box.innerText = texto;
             box.style.display = 'block';
             clearTimeout(box._timer);
-            box._timer = setTimeout(() => { box.style.display = 'none'; }, 5500);
+            box._timer = setTimeout(() => { box.style.display = 'none'; }, 7000);
         }
 
-        // Detecta erro de carregamento (404 ou codec .m4a não suportado no navegador)
-        trilhaInicialEl.addEventListener('error', () => {
-            erroTrilhaDetectado = true;
+        function registrarErroMedia(el, nomeArquivo) {
+            const code = el.error ? el.error.code : 0;
+            let detalhe = 'Erro desconhecido';
+            if (code === 4) detalhe = 'Arquivo não encontrado (404) ou formato .m4a não suportado pelo Edge — converta para .mp3';
+            else if (code === 3) detalhe = 'Arquivo .m4a corrompido ou codec incompatível — converta para .mp3';
+            else if (code === 2) detalhe = 'Falha de rede ao baixar o áudio';
+            erroTrilhaMsg = `⚠️ ${nomeArquivo}: ${detalhe}`;
             atualizarBotoesMusica();
-            mostrarAvisoAudio('⚠️ Não foi possível carregar "voo_do_dragao.m4a" (verifique o nome/codec no Edge).');
-        });
-        trilhaFinalEl.addEventListener('error', () => {
-            erroTrilhaDetectado = true;
-            atualizarBotoesMusica();
-            mostrarAvisoAudio('⚠️ Não foi possível carregar "caverna_de_cristais.m4a".');
-        });
-
-        // Destrava os dois players no primeiro toque/clique (exigência do Edge/Chromium)
-        function destravarPlayersAudio() {
-            if (audioDestravado) return;
-            audioDestravado = true;
-            audioAtivado = true;
-
-            [trilhaInicialEl, trilhaFinalEl].forEach(el => {
-                const estavaMutado = el.muted;
-                el.muted = true;
-                const prom = el.play();
-                if (prom !== undefined) {
-                    prom.then(() => {
-                        if (trilhaAtualTipo === null) {
-                            el.pause();
-                            el.currentTime = 0;
-                        }
-                        el.muted = estavaMutado;
-                    }).catch(() => {
-                        el.muted = estavaMutado;
-                    });
-                }
-            });
+            mostrarAvisoAudio(erroTrilhaMsg);
         }
+
+        trilhaInicialEl.addEventListener('error', () => registrarErroMedia(trilhaInicialEl, 'voo_do_dragao.m4a'));
+        trilhaFinalEl.addEventListener('error', () => registrarErroMedia(trilhaFinalEl, 'caverna_de_cristais.m4a'));
+
+        // Define o src DEPOIS de registrar os listeners de erro
+        trilhaInicialEl.src = 'voo_do_dragao.m4a';
+        trilhaFinalEl.src   = 'caverna_de_cristais.m4a';
 
         function atualizarBotoesMusica() {
             document.querySelectorAll('.musica-toggle-btn').forEach(btn => {
-                if (erroTrilhaDetectado) {
+                if (erroTrilhaMsg) {
                     btn.innerText = '⚠️';
                     btn.classList.remove('musica-ativa');
                     btn.classList.add('musica-erro');
+                    btn.title = erroTrilhaMsg;
                 } else {
                     btn.classList.remove('musica-erro');
                     btn.innerText = musicaAtiva ? '🎵' : '🔇';
                     btn.classList.toggle('musica-ativa', musicaAtiva);
+                    btn.title = musicaAtiva ? 'Música ativada' : 'Música desativada';
                 }
             });
         }
@@ -928,20 +760,24 @@
 
             outro.pause();
             outro.currentTime = 0;
-            alvo.muted = false;
+
+            if (alvo.error) {
+                registrarErroMedia(alvo, tipo === 'final' ? 'caverna_de_cristais.m4a' : 'voo_do_dragao.m4a');
+                return;
+            }
 
             const prom = alvo.play();
             if (prom !== undefined) {
                 prom.then(() => {
-                    erroTrilhaDetectado = false;
+                    erroTrilhaMsg = null;
                     atualizarBotoesMusica();
                 }).catch((err) => {
                     if (err && err.name === 'NotAllowedError') {
-                        mostrarAvisoAudio('🔇 O Edge bloqueou o som automático. Toque no botão 🎵 para ativar.');
+                        mostrarAvisoAudio('🔇 Edge bloqueou o som automático. Clique no botão 🎵 no topo.');
                     } else if (err && err.name === 'NotSupportedError') {
-                        erroTrilhaDetectado = true;
+                        erroTrilhaMsg = '⚠️ Edge não suporta este .m4a. Converta para .mp3!';
                         atualizarBotoesMusica();
-                        mostrarAvisoAudio('⚠️ Seu Edge não suporta áudio .m4a (converta para .mp3 ou .ogg).');
+                        mostrarAvisoAudio(erroTrilhaMsg);
                     }
                 });
             }
@@ -956,7 +792,9 @@
         }
 
         function toggleMusica() {
-            destravarPlayersAudio();
+            if (erroTrilhaMsg) {
+                mostrarAvisoAudio(erroTrilhaMsg);
+            }
             musicaAtiva = !musicaAtiva;
             localStorage.setItem('musicaFundoAtiva', musicaAtiva);
             atualizarBotoesMusica();
@@ -972,9 +810,7 @@
         // TEMA DIURNO / NOTURNO
         function aplicarTemaSalvo() {
             const isDark = localStorage.getItem('temaEscuro') === 'true';
-            if (isDark) {
-                document.body.classList.add('dark-mode');
-            }
+            if (isDark) document.body.classList.add('dark-mode');
             atualizarIconeTema();
         }
 
@@ -991,7 +827,7 @@
             atualizarIconeTema();
         }
 
-        // SÍNTESE DE VOZ (NÚMEROS)
+        // VOZ DOS NÚMEROS
         let speechSynthesisSupported = 'speechSynthesis' in window;
         function falar(texto, rate = 0.85) {
             if (!speechSynthesisSupported) return;
@@ -1004,7 +840,7 @@
             } catch (e) {}
         }
 
-        // EFEITOS SONOROS COM RESERVA WEB AUDIO (caso .ogg falhe)
+        // EFEITOS SONOROS COM RESERVA WEB AUDIO
         let audioCtx = null;
         function tocarBipReserva(tipo) {
             try {
@@ -1040,7 +876,7 @@
             } catch (e) {}
         }
 
-        let audioAtivado = false, somAtual = null;
+        let somAtual = null;
         function tocarSom(arquivo, tipoReserva = null) {
             if (!arquivo) return;
             try {
@@ -1053,18 +889,13 @@
                 if (tipoReserva) tocarBipReserva(tipoReserva);
             }
         }
-        function ativarSons() { audioAtivado = true; }
 
         let faseState = { ativa: null, total: 0, currentIdx: 0, numbers: [], inputTemp: "", videoStage: 1 };
 
-        // CAPTURA DO TECLADO FÍSICO
         document.addEventListener('keydown', (e) => {
             if (!faseState.ativa) return;
-            if (/^[0-9]$/.test(e.key)) {
-                digitarNumero(parseInt(e.key));
-            } else if (e.key === 'Backspace') {
-                apagarNumero();
-            }
+            if (/^[0-9]$/.test(e.key)) digitarNumero(parseInt(e.key));
+            else if (e.key === 'Backspace') apagarNumero();
         });
 
         function carregarMenu() {
@@ -1084,7 +915,6 @@
         }
 
         function iniciarFase(idx) {
-            destravarPlayersAudio();
             const phase = GAME_PHASES[idx];
             faseState.ativa = phase;
             faseState.total = phase.end - phase.start + 1;
@@ -1093,7 +923,6 @@
             faseState.inputTemp = "";
             faseState.videoStage = 1;
 
-            // Inicia voo_do_dragao.m4a em loop
             tocarTrilha('inicial');
 
             montarLayoutJogo();
@@ -1159,7 +988,6 @@
 
             const fileiraAtual = Math.floor(faseState.currentIdx / 10) + 1;
             
-            // Na 5ª fileira (reta final perto da mamãe), troca o vídeo da caverna e inicia caverna_de_cristais.m4a!
             if (fileiraAtual >= 5 && faseState.videoStage === 1) {
                 faseState.videoStage = 2;
                 tocarTrilha('final');
@@ -1217,15 +1045,12 @@
             if (faseState.inputTemp.length > 0) {
                 faseState.inputTemp = faseState.inputTemp.slice(0, -1);
                 const cell = document.querySelector('.number-cell.current');
-                if (cell) {
-                    cell.innerText = faseState.inputTemp || '?';
-                }
+                if (cell) cell.innerText = faseState.inputTemp || '?';
             }
         }
 
         function digitarNumero(n) {
             if (faseState.currentIdx >= faseState.total) return;
-            destravarPlayersAudio();
             
             const targetStr = String(faseState.numbers[faseState.currentIdx]);
             faseState.inputTemp += n;
@@ -1306,7 +1131,6 @@
             }
             carregarMenu();
             
-            document.addEventListener('pointerdown', destravarPlayersAudio, { once: true });
             document.getElementById('btnAssistivo').addEventListener('click', toggleAssistivo);
             
             document.getElementById('btnFullscreen').addEventListener('click', () => {
