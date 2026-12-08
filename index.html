@@ -787,6 +787,10 @@
 </head>
 <body>
 
+    <!-- TRILHAS SONORAS EM LOOP (.m4a) -->
+    <audio id="audioTrilhaInicial" src="voo_do_dragao.m4a" loop preload="auto"></audio>
+    <audio id="audioTrilhaFinal" src="caverna_de_cristais.m4a" loop preload="auto"></audio>
+
     <header class="header">
         <div class="nav-grupo">
             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
@@ -810,13 +814,6 @@
     </div>
 
     <script>
-        // =========================================================================
-        // ARQUIVOS DE TRILHA SONORA (na mesma pasta do GitHub)
-        // Ajuste os nomes abaixo se os arquivos no repositório tiverem outro nome:
-        const TRILHA_INICIAL = 'trilha_inicial.mp3'; // Música 1: início da fase (harpa e flauta)
-        const TRILHA_FINAL   = 'trilha_final.mp3';   // Música 2: reta final, perto da mamãe (5ª fileira em diante)
-        // =========================================================================
-
         const GAME_PHASES = [
             { id: 1, start: 0, end: 49, color: '#0097a7', bgTint: '#e0f7fa', badgeText: '#ffffff' },
             { id: 2, start: 50, end: 99, color: '#1565c0', bgTint: '#e3f2fd', badgeText: '#ffffff' },
@@ -826,11 +823,13 @@
             { id: 6, start: 250, end: 299, color: '#f57f17', bgTint: '#fffde7', badgeText: '#ffffff' }
         ];
 
-        // CONTROLE DE TRILHAS SONORAS EM LOOP
+        // CONTROLE DAS DUAS TRILHAS SONORAS EM LOOP (.m4a)
+        const trilhaInicialEl = document.getElementById('audioTrilhaInicial');
+        const trilhaFinalEl   = document.getElementById('audioTrilhaFinal');
+        trilhaInicialEl.volume = 0.35;
+        trilhaFinalEl.volume   = 0.35;
+
         let musicaAtiva = localStorage.getItem('musicaFundoAtiva') !== 'false';
-        let playerTrilha = new Audio();
-        playerTrilha.loop = true;
-        playerTrilha.volume = 0.35;
         let trilhaAtualTipo = null; // 'inicial' ou 'final'
 
         function atualizarBotoesMusica() {
@@ -841,21 +840,25 @@
         }
 
         function tocarTrilha(tipo) {
-            const arquivo = tipo === 'final' ? TRILHA_FINAL : TRILHA_INICIAL;
-            if (trilhaAtualTipo !== tipo) {
-                playerTrilha.pause();
-                playerTrilha.src = arquivo;
-                playerTrilha.load();
-                trilhaAtualTipo = tipo;
-            }
-            if (musicaAtiva) {
-                playerTrilha.play().catch(() => {});
+            trilhaAtualTipo = tipo;
+            if (!musicaAtiva) return;
+
+            if (tipo === 'final') {
+                trilhaInicialEl.pause();
+                trilhaInicialEl.currentTime = 0;
+                trilhaFinalEl.play().catch(() => {});
+            } else {
+                trilhaFinalEl.pause();
+                trilhaFinalEl.currentTime = 0;
+                trilhaInicialEl.play().catch(() => {});
             }
         }
 
         function pararTrilha() {
-            playerTrilha.pause();
-            playerTrilha.currentTime = 0;
+            trilhaInicialEl.pause();
+            trilhaInicialEl.currentTime = 0;
+            trilhaFinalEl.pause();
+            trilhaFinalEl.currentTime = 0;
             trilhaAtualTipo = null;
         }
 
@@ -865,10 +868,10 @@
             atualizarBotoesMusica();
 
             if (!musicaAtiva) {
-                playerTrilha.pause();
+                trilhaInicialEl.pause();
+                trilhaFinalEl.pause();
             } else {
-                const tipoDesejado = trilhaAtualTipo || 'inicial';
-                tocarTrilha(tipoDesejado);
+                tocarTrilha(trilhaAtualTipo || 'inicial');
             }
         }
 
@@ -953,7 +956,7 @@
             faseState.inputTemp = "";
             faseState.videoStage = 1;
 
-            // Inicia a primeira trilha sonora em loop
+            // Inicia voo_do_dragao.m4a em loop
             tocarTrilha('inicial');
 
             montarLayoutJogo();
@@ -1019,7 +1022,7 @@
 
             const fileiraAtual = Math.floor(faseState.currentIdx / 10) + 1;
             
-            // Quando chega à 5ª fileira (reta final perto da mamãe), troca o vídeo da caverna e a trilha sonora!
+            // Na 5ª fileira (reta final perto da mamãe), troca o vídeo da caverna e inicia caverna_de_cristais.m4a!
             if (fileiraAtual >= 5 && faseState.videoStage === 1) {
                 faseState.videoStage = 2;
                 tocarTrilha('final');
