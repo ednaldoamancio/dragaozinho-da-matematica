@@ -227,6 +227,11 @@
             border-color: #69f0ae;
         }
 
+        .btn-icon.musica-erro {
+            background: #ffcdd2;
+            border-color: #c62828;
+        }
+
         .btn-icon:active {
             transform: translateY(2px);
             box-shadow: none;
@@ -238,6 +243,25 @@
             font-weight: bold;
             color: var(--brown);
             white-space: nowrap;
+        }
+
+        /* AVISO DISCRETO DE ÁUDIO */
+        #avisoAudio {
+            display: none;
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            background: #323232;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            max-width: 92vw;
+            text-align: center;
         }
 
         @media (max-width: 680px) {
@@ -791,6 +815,8 @@
     <audio id="audioTrilhaInicial" src="voo_do_dragao.m4a" loop preload="auto"></audio>
     <audio id="audioTrilhaFinal" src="caverna_de_cristais.m4a" loop preload="auto"></audio>
 
+    <div id="avisoAudio"></div>
+
     <header class="header">
         <div class="nav-grupo">
             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
@@ -831,11 +857,65 @@
 
         let musicaAtiva = localStorage.getItem('musicaFundoAtiva') !== 'false';
         let trilhaAtualTipo = null; // 'inicial' ou 'final'
+        let audioDestravado = false;
+        let erroTrilhaDetectado = false;
+
+        function mostrarAvisoAudio(texto) {
+            const box = document.getElementById('avisoAudio');
+            if (!box) return;
+            box.innerText = texto;
+            box.style.display = 'block';
+            clearTimeout(box._timer);
+            box._timer = setTimeout(() => { box.style.display = 'none'; }, 5500);
+        }
+
+        // Detecta erro de carregamento (404 ou codec .m4a não suportado no navegador)
+        trilhaInicialEl.addEventListener('error', () => {
+            erroTrilhaDetectado = true;
+            atualizarBotoesMusica();
+            mostrarAvisoAudio('⚠️ Não foi possível carregar "voo_do_dragao.m4a" (verifique o nome/codec no Edge).');
+        });
+        trilhaFinalEl.addEventListener('error', () => {
+            erroTrilhaDetectado = true;
+            atualizarBotoesMusica();
+            mostrarAvisoAudio('⚠️ Não foi possível carregar "caverna_de_cristais.m4a".');
+        });
+
+        // Destrava os dois players no primeiro toque/clique (exigência do Edge/Chromium)
+        function destravarPlayersAudio() {
+            if (audioDestravado) return;
+            audioDestravado = true;
+            audioAtivado = true;
+
+            [trilhaInicialEl, trilhaFinalEl].forEach(el => {
+                const estavaMutado = el.muted;
+                el.muted = true;
+                const prom = el.play();
+                if (prom !== undefined) {
+                    prom.then(() => {
+                        if (trilhaAtualTipo === null) {
+                            el.pause();
+                            el.currentTime = 0;
+                        }
+                        el.muted = estavaMutado;
+                    }).catch(() => {
+                        el.muted = estavaMutado;
+                    });
+                }
+            });
+        }
 
         function atualizarBotoesMusica() {
             document.querySelectorAll('.musica-toggle-btn').forEach(btn => {
-                btn.innerText = musicaAtiva ? '🎵' : '🔇';
-                btn.classList.toggle('musica-ativa', musicaAtiva);
+                if (erroTrilhaDetectado) {
+                    btn.innerText = '⚠️';
+                    btn.classList.remove('musica-ativa');
+                    btn.classList.add('musica-erro');
+                } else {
+                    btn.classList.remove('musica-erro');
+                    btn.innerText = musicaAtiva ? '🎵' : '🔇';
+                    btn.classList.toggle('musica-ativa', musicaAtiva);
+                }
             });
         }
 
@@ -843,14 +923,27 @@
             trilhaAtualTipo = tipo;
             if (!musicaAtiva) return;
 
-            if (tipo === 'final') {
-                trilhaInicialEl.pause();
-                trilhaInicialEl.currentTime = 0;
-                trilhaFinalEl.play().catch(() => {});
-            } else {
-                trilhaFinalEl.pause();
-                trilhaFinalEl.currentTime = 0;
-                trilhaInicialEl.play().catch(() => {});
+            const alvo  = tipo === 'final' ? trilhaFinalEl : trilhaInicialEl;
+            const outro = tipo === 'final' ? trilhaInicialEl : trilhaFinalEl;
+
+            outro.pause();
+            outro.currentTime = 0;
+            alvo.muted = false;
+
+            const prom = alvo.play();
+            if (prom !== undefined) {
+                prom.then(() => {
+                    erroTrilhaDetectado = false;
+                    atualizarBotoesMusica();
+                }).catch((err) => {
+                    if (err && err.name === 'NotAllowedError') {
+                        mostrarAvisoAudio('🔇 O Edge bloqueou o som automático. Toque no botão 🎵 para ativar.');
+                    } else if (err && err.name === 'NotSupportedError') {
+                        erroTrilhaDetectado = true;
+                        atualizarBotoesMusica();
+                        mostrarAvisoAudio('⚠️ Seu Edge não suporta áudio .m4a (converta para .mp3 ou .ogg).');
+                    }
+                });
             }
         }
 
@@ -863,6 +956,7 @@
         }
 
         function toggleMusica() {
+            destravarPlayersAudio();
             musicaAtiva = !musicaAtiva;
             localStorage.setItem('musicaFundoAtiva', musicaAtiva);
             atualizarBotoesMusica();
@@ -897,24 +991,67 @@
             atualizarIconeTema();
         }
 
+        // SÍNTESE DE VOZ (NÚMEROS)
         let speechSynthesisSupported = 'speechSynthesis' in window;
         function falar(texto, rate = 0.85) {
             if (!speechSynthesisSupported) return;
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(String(texto));
-            utterance.lang = 'pt-BR';
-            utterance.rate = rate;
-            window.speechSynthesis.speak(utterance);
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(String(texto));
+                utterance.lang = 'pt-BR';
+                utterance.rate = rate;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {}
+        }
+
+        // EFEITOS SONOROS COM RESERVA WEB AUDIO (caso .ogg falhe)
+        let audioCtx = null;
+        function tocarBipReserva(tipo) {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (tipo === 'acerto') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.22);
+                } else if (tipo === 'erro') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.28);
+                }
+            } catch (e) {}
         }
 
         let audioAtivado = false, somAtual = null;
-        function tocarSom(arquivo) {
-            if (!audioAtivado || !arquivo) return;
+        function tocarSom(arquivo, tipoReserva = null) {
+            if (!arquivo) return;
             try {
                 if (somAtual) { somAtual.pause(); somAtual.currentTime = 0; }
                 somAtual = new Audio(arquivo);
-                somAtual.play().catch(() => {});
-            } catch(e) {}
+                somAtual.play().catch(() => {
+                    if (tipoReserva) tocarBipReserva(tipoReserva);
+                });
+            } catch(e) {
+                if (tipoReserva) tocarBipReserva(tipoReserva);
+            }
         }
         function ativarSons() { audioAtivado = true; }
 
@@ -947,7 +1084,7 @@
         }
 
         function iniciarFase(idx) {
-            ativarSons();
+            destravarPlayersAudio();
             const phase = GAME_PHASES[idx];
             faseState.ativa = phase;
             faseState.total = phase.end - phase.start + 1;
@@ -1088,6 +1225,7 @@
 
         function digitarNumero(n) {
             if (faseState.currentIdx >= faseState.total) return;
+            destravarPlayersAudio();
             
             const targetStr = String(faseState.numbers[faseState.currentIdx]);
             faseState.inputTemp += n;
@@ -1096,7 +1234,7 @@
             if (cell) cell.innerText = faseState.inputTemp;
 
             if (faseState.inputTemp === targetStr) {
-                tocarSom('acerto.ogg');
+                tocarSom('acerto.ogg', 'acerto');
                 faseState.inputTemp = "";
                 faseState.currentIdx++;
                 
@@ -1107,7 +1245,7 @@
                 }
             } else if (faseState.inputTemp.length >= targetStr.length) {
                 if (cell) cell.classList.add('error');
-                tocarSom('erro.ogg');
+                tocarSom('erro.ogg', 'erro');
                 falar(targetStr);
                 setTimeout(() => {
                     faseState.inputTemp = "";
@@ -1122,7 +1260,7 @@
         function vitoriaFase() {
             pararTrilha();
             falar("Parabéns! Você completou a fase e ajudou o dragãozinho!", 0.9);
-            tocarSom('fim_jogo.ogg');
+            tocarSom('fim_jogo.ogg', 'acerto');
             
             var duration = 5 * 1000;
             var animationEnd = Date.now() + duration;
@@ -1168,9 +1306,7 @@
             }
             carregarMenu();
             
-            const initAudio = () => { ativarSons(); document.removeEventListener('click', initAudio); };
-            document.addEventListener('click', initAudio);
-            
+            document.addEventListener('pointerdown', destravarPlayersAudio, { once: true });
             document.getElementById('btnAssistivo').addEventListener('click', toggleAssistivo);
             
             document.getElementById('btnFullscreen').addEventListener('click', () => {
