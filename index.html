@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#fefcf3">
+    <meta name="theme-color" content="#ffd180">
     <title>🐉 Dragãozinho da Matemática - Trilha dos Números</title>
     
     <!-- Favicon e Manifest PWA -->
@@ -19,36 +19,46 @@
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         :root {
-            --paper: #fefcf3;
-            --card-bg: #ffffff;
-            --brown: #5d4037;
-            --brown-light: #795548;
-            --coral: #f4845f;
-            --turquoise: #4dd0e1;
-            --turquoise-dark: #0097a7;
-            --lavender: #b39ddb;
-            --lime: #aed581;
-            --verde-dragao: #2d8e5f;
-            --verde-escuro: #1a5c3a;
-            --erro: #e74c3c;
-            --ruled-line: rgba(173, 200, 230, 0.32);
-            --margin-line: rgba(244, 132, 95, 0.25);
+            --bg-gradient: linear-gradient(180deg, #cceef5 0%, #fbe6c2 52%, #f8cfa9 100%);
+            --header-bg: linear-gradient(90deg, #ffd180 0%, #ffe57f 50%, #b2ebf2 100%);
+            --card-bg: #fffdf7;
+            --brown: #4e342e;
+            --brown-light: #6d4c41;
+            --coral: #ff5722;
+            --turquoise: #00acc1;
+            --turquoise-dark: #00838f;
+            --verde-dragao: #2e7d32;
+            --verde-escuro: #1b5e20;
+            --erro: #e53935;
+            --ruled-line: rgba(0, 151, 167, 0.16);
+            --margin-line: rgba(244, 67, 54, 0.35);
+            --track-bg: #8d6e63;
+            --track-border: #4e342e;
+            --grid-bg: rgba(255, 236, 179, 0.82);
+            --cell-bg: #fff8e1;
+            --keypad-bg: linear-gradient(180deg, #ffe0b2 0%, #ffcc80 100%);
         }
 
         body.dark-mode {
-            --paper: #1a1a2e;
+            --bg-gradient: linear-gradient(180deg, #10162f 0%, #1b2447 55%, #241b44 100%);
+            --header-bg: linear-gradient(90deg, #16213e 0%, #1f2b52 50%, #16213e 100%);
             --card-bg: #16213e;
-            --brown: #f1f5f9;
+            --brown: #f8fafc;
             --brown-light: #4dd0e1;
-            --ruled-line: rgba(255, 255, 255, 0.06);
-            --margin-line: rgba(77, 208, 225, 0.15);
+            --ruled-line: rgba(77, 208, 225, 0.08);
+            --margin-line: rgba(255, 112, 67, 0.25);
+            --track-bg: #37474f;
+            --track-border: #90a4ae;
+            --grid-bg: rgba(22, 33, 62, 0.85);
+            --cell-bg: #1e2d52;
+            --keypad-bg: linear-gradient(180deg, #16213e 0%, #0f172a 100%);
         }
 
         html, body { height: 100%; }
 
         body {
             font-family: 'Nunito', sans-serif;
-            background: var(--paper);
+            background: var(--bg-gradient);
             color: var(--brown);
             height: 100vh;
             height: 100dvh;
@@ -96,7 +106,8 @@
         /* ======= MODO ASSISTIVO (ALTO CONTRASTE) ======= */
         body.assistivo {
             background: #000000 !important;
-            --paper: #000000;
+            --bg-gradient: #000000;
+            --header-bg: #000000;
             --card-bg: #000000;
             --brown: #FFFF00;
             --brown-light: #FFFF00;
@@ -111,15 +122,17 @@
         body.assistivo .range-fase { background: #FFFF00 !important; color: #000 !important; }
         body.assistivo .btn-nav,
         body.assistivo .btn-icon { background: #000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+        body.assistivo .dragons-area { background: #000 !important; border-color: #FFFF00 !important; }
         body.assistivo .number-cell { background: #000 !important; border: 3px solid #FFFF00 !important; color: #FFFF00 !important; }
         body.assistivo .number-cell.completed { background: #00FF00 !important; color: #000 !important; border-color: #00FF00 !important; }
         body.assistivo .number-cell.current { background: #FFFF00 !important; color: #000 !important; border: 4px solid #FFF !important; }
+        body.assistivo .keypad-container { background: #000 !important; }
         body.assistivo .keypad-btn { background: #000 !important; color: #FFFF00 !important; border: 3px solid #FFFF00 !important; }
         body.assistivo .keypad-btn.btn-apagar { border-color: #ff4444 !important; color: #ff4444 !important; }
         body.assistivo .game-area { background: #000 !important; }
         /* ============================================== */
 
-        /* HEADER PADRONIZADO ESTILO CADERNO */
+        /* HEADER COLORIDO ESTILO CADERNO */
         .header {
             position: relative;
             z-index: 50;
@@ -128,15 +141,14 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            border-bottom: 2px dashed rgba(121, 85, 72, 0.2);
-            background: rgba(254, 252, 243, 0.85);
-            backdrop-filter: blur(6px);
+            border-bottom: 3px solid #ff7043;
+            background: var(--header-bg);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
             flex-shrink: 0;
         }
 
         body.dark-mode .header {
-            background: rgba(26, 26, 46, 0.88);
-            border-bottom-color: rgba(77, 208, 225, 0.2);
+            border-bottom-color: #4dd0e1;
         }
 
         .nav-grupo {
@@ -157,7 +169,7 @@
             white-space: nowrap;
             cursor: pointer;
             transition: transform 0.15s, box-shadow 0.15s;
-            box-shadow: 0 3px 0 rgba(93, 64, 55, 0.25);
+            box-shadow: 0 3px 0 rgba(78, 52, 46, 0.3);
         }
 
         .btn-nav:active {
@@ -166,21 +178,26 @@
         }
 
         .btn-home {
-            background: var(--card-bg);
-            border: 2px solid var(--turquoise);
+            background: #ffffff;
+            border: 2px solid #00acc1;
             font-size: 18px;
             padding: 4px 10px;
         }
 
+        body.dark-mode .btn-home {
+            background: #16213e;
+            border-color: #4dd0e1;
+        }
+
         .btn-voltar {
-            background: var(--card-bg);
-            color: var(--brown);
-            border: 2px solid var(--brown-light);
+            background: #ff7043;
+            color: #ffffff;
+            border: 2px solid #d84315;
         }
 
         .btn-icon {
-            background: var(--card-bg);
-            border: 2px solid var(--turquoise);
+            background: #ffffff;
+            border: 2px solid #00acc1;
             color: var(--brown);
             border-radius: 50%;
             width: 36px;
@@ -191,8 +208,23 @@
             font-size: 18px;
             cursor: pointer;
             flex-shrink: 0;
-            box-shadow: 0 3px 0 rgba(93, 64, 55, 0.25);
-            transition: transform 0.15s;
+            box-shadow: 0 3px 0 rgba(78, 52, 46, 0.3);
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        body.dark-mode .btn-icon {
+            background: #16213e;
+            border-color: #4dd0e1;
+        }
+
+        .btn-icon.musica-ativa {
+            background: #c8e6c9;
+            border-color: #2e7d32;
+        }
+
+        body.dark-mode .btn-icon.musica-ativa {
+            background: #1b5e20;
+            border-color: #69f0ae;
         }
 
         .btn-icon:active {
@@ -202,13 +234,13 @@
 
         .titulo-header {
             font-family: 'Patrick Hand', cursive;
-            font-size: 22px;
+            font-size: 23px;
             font-weight: bold;
             color: var(--brown);
             white-space: nowrap;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 680px) {
             .titulo-header { display: none; }
             .btn-nav { font-size: 12px; padding: 5px 10px; }
             .btn-home { font-size: 16px; padding: 4px 8px; }
@@ -233,20 +265,31 @@
         .cabecalho-trilha {
             text-align: center;
             margin-bottom: 18px;
-            max-width: 700px;
+            max-width: 720px;
+            background: rgba(255, 253, 247, 0.85);
+            border: 3px solid #ff8f00;
+            border-radius: 22px;
+            padding: 12px 22px;
+            box-shadow: 0 5px 0 rgba(255, 143, 0, 0.35);
+        }
+
+        body.dark-mode .cabecalho-trilha {
+            background: rgba(22, 33, 62, 0.88);
+            border-color: #4dd0e1;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
         }
 
         .titulo-reino {
             font-family: 'Fredoka One', cursive;
             font-size: clamp(24px, 5vw, 34px);
-            color: var(--coral);
+            color: #e65100;
             letter-spacing: 0.5px;
             margin-bottom: 4px;
-            text-shadow: 2px 2px 0 rgba(93, 64, 55, 0.12);
+            text-shadow: 2px 2px 0 rgba(255, 224, 130, 0.9);
         }
 
         body.dark-mode .titulo-reino {
-            color: var(--turquoise);
+            color: #4dd0e1;
             text-shadow: none;
         }
 
@@ -256,7 +299,7 @@
             color: var(--brown);
         }
 
-        /* GRID DE FASES ESTILO ADESIVOS DE CADERNO */
+        /* GRID DE FASES COLORIDO */
         .fases-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -267,7 +310,7 @@
         }
 
         .card-fase {
-            background: var(--card-bg);
+            background: var(--phase-bg, var(--card-bg));
             border-radius: 22px;
             border: 3px solid var(--phase-color, var(--turquoise));
             box-shadow: 0 6px 0 var(--phase-color, var(--turquoise));
@@ -283,6 +326,10 @@
             min-height: 155px;
             width: 100%;
             user-select: none;
+        }
+
+        body.dark-mode .card-fase {
+            background: var(--card-bg);
         }
 
         .card-fase:hover {
@@ -326,12 +373,12 @@
             white-space: nowrap;
         }
 
-        /* ÁREA DO JOGO (TAMBÉM NO ESTILO CADERNO) */
+        /* ÁREA DO JOGO (ESTILO CADERNO COLORIDO) */
         .game-area {
             position: fixed;
             inset: 0;
             z-index: 100;
-            background: var(--paper);
+            background: var(--bg-gradient);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -357,33 +404,115 @@
             position: relative;
             z-index: 10;
             flex-shrink: 0;
-            background: rgba(254, 252, 243, 0.9);
-            border-bottom: 2px dashed rgba(121, 85, 72, 0.2);
+            background: var(--header-bg);
+            border-bottom: 3px solid #ff7043;
             padding: 8px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
         }
 
         body.dark-mode .game-header {
-            background: rgba(26, 26, 46, 0.92);
-            border-bottom-color: rgba(77, 208, 225, 0.2);
+            border-bottom-color: #4dd0e1;
+        }
+
+        /* CENÁRIO E CAMINHO DO DRAGÃO TONALIZADO COM COR FORTE */
+        .dragons-area {
+            position: relative;
+            z-index: 10;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 18px;
+            margin: 6px 14px 4px 14px;
+            background: linear-gradient(180deg, #81d4fa 0%, #b3e5fc 52%, #a5d6a7 52%, #81c784 100%);
+            border: 3px solid #2e7d32;
+            border-radius: 20px;
+            box-shadow: 0 4px 0 rgba(46, 125, 50, 0.35);
+        }
+
+        body.dark-mode .dragons-area {
+            background: linear-gradient(180deg, #1a237e 0%, #283593 52%, #1b5e20 52%, #2e7d32 100%);
+            border-color: #4dd0e1;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .dragon-player {
+            position: relative;
+            transition: margin-left 0.7s ease-out;
+            z-index: 5;
+        }
+
+        .dragon-player img {
+            width: 110px;
+            height: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+        }
+
+        .dragon-cave {
+            text-align: center;
+            z-index: 5;
+        }
+
+        .cave-img {
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+            border-radius: 12px;
+            border: 3px solid #5d4037;
+        }
+
+        /* TRILHA DO DRAGÃO COM COR FORTE E DESTAQUE */
+        .path-line {
+            position: absolute;
+            top: 52%;
+            left: 14%;
+            right: 14%;
+            height: 16px;
+            background: var(--track-bg);
+            border: 2px solid var(--track-border);
+            border-radius: 12px;
+            transform: translateY(-50%);
+            z-index: 1;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        .path-fill {
+            position: absolute;
+            top: 52%;
+            left: 14%;
+            height: 16px;
+            max-width: 72%;
+            background: linear-gradient(90deg, #00e676 0%, #ffea00 55%, #ff6d00 100%);
+            border: 2px solid #1b5e20;
+            border-radius: 12px;
+            transform: translateY(-50%);
+            transition: width 0.5s ease;
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(255, 234, 0, 0.85);
         }
 
         .progress-container {
             position: relative;
             z-index: 10;
             flex-shrink: 0;
-            margin: 6px 16px 2px 16px;
-            background: var(--card-bg);
-            border: 2px solid var(--turquoise);
+            margin: 2px 16px 4px 16px;
+            background: #fff3cd;
+            border: 3px solid #ff8f00;
             border-radius: 50px;
-            padding: 5px 15px;
+            padding: 4px 15px;
             display: flex;
             align-items: center;
             gap: 12px;
             justify-content: center;
+        }
+
+        body.dark-mode .progress-container {
+            background: #16213e;
+            border-color: #4dd0e1;
         }
 
         .progress-text {
@@ -394,81 +523,23 @@
 
         .progress-bar {
             flex: 1;
-            height: 12px;
-            background: rgba(121, 85, 72, 0.15);
+            height: 14px;
+            background: #d7ccc8;
+            border: 2px solid #8d6e63;
             border-radius: 10px;
             overflow: hidden;
             min-width: 100px;
         }
 
         body.dark-mode .progress-bar {
-            background: rgba(255, 255, 255, 0.15);
+            background: #263238;
+            border-color: #4dd0e1;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--turquoise), var(--verde-dragao));
+            background: linear-gradient(90deg, #00c853, #ff9100);
             transition: width 0.5s ease;
-        }
-
-        .dragons-area {
-            position: relative;
-            z-index: 10;
-            flex-shrink: 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 4px 20px;
-            margin: 0 10px;
-        }
-
-        .dragon-player {
-            position: relative;
-            transition: margin-left 0.7s ease-out;
-            z-index: 5;
-        }
-
-        .dragon-player img {
-            width: 115px;
-            height: auto;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
-        }
-
-        .dragon-cave {
-            text-align: center;
-            z-index: 5;
-        }
-
-        .cave-img {
-            width: 125px;
-            height: auto;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
-            border-radius: 12px;
-            border: 2px solid var(--brown-light);
-        }
-
-        .path-line {
-            position: absolute;
-            top: 50%;
-            left: 15%;
-            right: 15%;
-            height: 8px;
-            background: rgba(121, 85, 72, 0.2);
-            border-radius: 10px;
-            transform: translateY(-50%);
-            z-index: 0;
-        }
-
-        .path-fill {
-            position: absolute;
-            top: 50%;
-            left: 15%;
-            height: 8px;
-            background: linear-gradient(90deg, var(--turquoise), var(--verde-dragao));
-            border-radius: 10px;
-            transform: translateY(-50%);
-            transition: width 0.5s ease;
-            z-index: 1;
         }
 
         .numero-atual-msg {
@@ -478,18 +549,18 @@
             text-align: center;
             font-family: 'Fredoka One', cursive;
             font-size: 20px;
-            color: var(--coral);
-            background: var(--card-bg);
-            border: 3px solid var(--coral);
+            color: #ffffff;
+            background: linear-gradient(90deg, #ff7043, #f4511e);
+            border: 3px solid #bf360c;
             margin: 2px 20px 6px 20px;
             padding: 4px 12px;
             border-radius: 50px;
-            box-shadow: 0 3px 0 rgba(93, 64, 55, 0.15);
+            box-shadow: 0 3px 0 rgba(191, 54, 12, 0.4);
         }
 
         body.dark-mode .numero-atual-msg {
-            color: var(--turquoise);
-            border-color: var(--turquoise);
+            background: linear-gradient(90deg, #00838f, #00acc1);
+            border-color: #4dd0e1;
         }
 
         .numbers-grid {
@@ -500,8 +571,8 @@
             grid-template-columns: repeat(10, 1fr);
             gap: 6px;
             margin: 2px 15px 6px 15px;
-            background: rgba(255, 255, 255, 0.55);
-            border: 3px dashed var(--brown-light);
+            background: var(--grid-bg);
+            border: 3px solid #ff8f00;
             padding: 10px;
             border-radius: 18px;
             overflow-y: auto;
@@ -509,12 +580,12 @@
         }
 
         body.dark-mode .numbers-grid {
-            background: rgba(22, 33, 62, 0.65);
+            border-color: #4dd0e1;
         }
 
         .number-cell {
             aspect-ratio: 1;
-            background: var(--card-bg);
+            background: var(--cell-bg);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -523,30 +594,35 @@
             font-size: clamp(16px, 3.2vw, 25px);
             color: var(--brown);
             transition: all 0.25s;
-            border: 2px solid var(--brown-light);
-            box-shadow: 0 3px 0 rgba(93, 64, 55, 0.15);
+            border: 2px solid #ffb74d;
+            box-shadow: 0 3px 0 rgba(230, 81, 0, 0.25);
+        }
+
+        body.dark-mode .number-cell {
+            border-color: #4dd0e1;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
         }
 
         .number-cell.completed {
-            background: var(--verde-dragao);
-            border-color: var(--verde-escuro);
+            background: linear-gradient(145deg, #2e7d32, #43a047);
+            border-color: #1b5e20;
             color: #ffffff;
             transform: scale(0.95);
             font-size: clamp(20px, 4vw, 30px) !important;
         }
 
         .number-cell.current {
-            background: var(--coral);
+            background: linear-gradient(145deg, #ff7043, #ff5722);
             color: #ffffff;
             transform: scale(1.06);
-            box-shadow: 0 4px 10px rgba(244, 132, 95, 0.45);
-            border: 3px solid var(--brown);
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.55);
+            border: 3px solid #fff59d;
             z-index: 2;
         }
 
         body.dark-mode .number-cell.current {
-            background: var(--turquoise);
-            color: #1a1a2e;
+            background: #00acc1;
+            color: #ffffff;
             border-color: #ffffff;
         }
 
@@ -562,7 +638,7 @@
             75% { transform: translateX(6px); }
         }
 
-        /* TECLADO NUMÉRICO ESTILO BOTÕES DE CADERNO */
+        /* TECLADO NUMÉRICO COLORIDO */
         .keypad-container {
             position: relative;
             z-index: 10;
@@ -571,45 +647,51 @@
             grid-template-columns: repeat(5, 1fr);
             gap: 8px;
             padding: 8px 12px 14px 12px;
-            background: rgba(254, 252, 243, 0.95);
-            border-top: 2px dashed rgba(121, 85, 72, 0.25);
+            background: var(--keypad-bg);
+            border-top: 3px solid #ff7043;
         }
 
         body.dark-mode .keypad-container {
-            background: rgba(26, 26, 46, 0.95);
-            border-top-color: rgba(77, 208, 225, 0.25);
+            border-top-color: #4dd0e1;
         }
 
         .keypad-btn {
-            background: var(--card-bg);
-            color: var(--brown);
+            background: linear-gradient(180deg, #ffffff 0%, #fff3cd 100%);
+            color: #4e342e;
             font-family: 'Fredoka One', cursive;
             font-size: clamp(20px, 5vw, 26px);
             padding: 8px 5px;
             border-radius: 12px;
-            border: 2px solid var(--brown-light);
+            border: 2px solid #e65100;
             cursor: pointer;
             transition: transform 0.1s;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 0 rgba(93, 64, 55, 0.25);
+            box-shadow: 0 4px 0 #e65100;
+        }
+
+        body.dark-mode .keypad-btn {
+            background: linear-gradient(180deg, #1e2d52 0%, #16213e 100%);
+            color: #ffffff;
+            border-color: #4dd0e1;
+            box-shadow: 0 4px 0 #00838f;
         }
 
         .keypad-btn:active {
             transform: translateY(3px);
             box-shadow: none;
-            background: var(--turquoise);
+            background: #00acc1;
             color: #ffffff;
         }
 
         .keypad-btn.btn-apagar {
-            background: var(--coral);
-            border-color: #d35400;
+            background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
+            border-color: #bf360c;
             color: #ffffff;
             grid-column: span 5;
             font-size: clamp(16px, 4vw, 20px);
-            box-shadow: 0 4px 0 #b8431e;
+            box-shadow: 0 4px 0 #bf360c;
         }
 
         .victory-overlay {
@@ -628,20 +710,24 @@
         .victory-card {
             background: var(--card-bg);
             color: var(--brown);
-            border: 4px solid var(--turquoise);
+            border: 4px solid #ff8f00;
             border-radius: 28px;
             padding: 28px 24px;
             text-align: center;
             width: 90%;
             max-width: 430px;
-            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
         }
 
         .victory-card h2 {
             font-family: 'Fredoka One', cursive;
             font-size: 34px;
-            color: var(--coral);
+            color: #e65100;
             margin-bottom: 10px;
+        }
+
+        body.dark-mode .victory-card h2 {
+            color: #4dd0e1;
         }
 
         .btn-reiniciar {
@@ -665,8 +751,8 @@
         }
 
         @media (max-width: 768px) {
-            .dragon-player img { width: 95px; }
-            .cave-img { width: 105px; }
+            .dragon-player img { width: 92px; }
+            .cave-img { width: 102px; }
             .number-cell { font-size: 17px; }
             .keypad-btn { padding: 7px 5px; font-size: 22px; }
             .fases-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -696,7 +782,7 @@
         .numbers-grid::-webkit-scrollbar,
         .container::-webkit-scrollbar { width: 6px; }
         .numbers-grid::-webkit-scrollbar-thumb,
-        .container::-webkit-scrollbar-thumb { background: var(--turquoise); border-radius: 10px; }
+        .container::-webkit-scrollbar-thumb { background: #ff8f00; border-radius: 10px; }
     </style>
 </head>
 <body>
@@ -708,9 +794,10 @@
         </div>
         <span class="titulo-header">🐉 Dragãozinho da Matemática</span>
         <div class="nav-grupo">
+            <button class="btn-icon musica-toggle-btn" onclick="toggleMusica()" title="Música de Fundo">🎵</button>
             <button class="btn-icon" id="btnAssistivo" title="Modo Alto Contraste">👁️</button>
             <button class="btn-icon" id="btnFullscreen" title="Tela Cheia">⛶</button>
-            <button class="btn-icon" onclick="toggleTheme()" id="themeIcon" title="Alternar modo de leitura">🌙</button>
+            <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()" id="themeIcon" title="Alternar modo de leitura">🌙</button>
         </div>
     </header>
 
@@ -723,15 +810,69 @@
     </div>
 
     <script>
+        // =========================================================================
+        // ARQUIVOS DE TRILHA SONORA (na mesma pasta do GitHub)
+        // Ajuste os nomes abaixo se os arquivos no repositório tiverem outro nome:
+        const TRILHA_INICIAL = 'trilha_inicial.mp3'; // Música 1: início da fase (harpa e flauta)
+        const TRILHA_FINAL   = 'trilha_final.mp3';   // Música 2: reta final, perto da mamãe (5ª fileira em diante)
+        // =========================================================================
+
         const GAME_PHASES = [
-            { id: 1, start: 0, end: 49, color: '#26a8b8', badgeText: '#ffffff' },
-            { id: 2, start: 50, end: 99, color: '#1e5f8e', badgeText: '#ffffff' },
-            { id: 3, start: 100, end: 149, color: '#8e79c0', badgeText: '#ffffff' },
-            { id: 4, start: 150, end: 199, color: '#d81b60', badgeText: '#ffffff' },
-            { id: 5, start: 200, end: 249, color: '#f4845f', badgeText: '#ffffff' },
-            { id: 6, start: 250, end: 299, color: '#e6a817', badgeText: '#1a1a2e' }
+            { id: 1, start: 0, end: 49, color: '#0097a7', bgTint: '#e0f7fa', badgeText: '#ffffff' },
+            { id: 2, start: 50, end: 99, color: '#1565c0', bgTint: '#e3f2fd', badgeText: '#ffffff' },
+            { id: 3, start: 100, end: 149, color: '#7b1fa2', bgTint: '#f3e5f5', badgeText: '#ffffff' },
+            { id: 4, start: 150, end: 199, color: '#c2185b', bgTint: '#fce4ec', badgeText: '#ffffff' },
+            { id: 5, start: 200, end: 249, color: '#e64a19', bgTint: '#fbe9e7', badgeText: '#ffffff' },
+            { id: 6, start: 250, end: 299, color: '#f57f17', bgTint: '#fffde7', badgeText: '#ffffff' }
         ];
 
+        // CONTROLE DE TRILHAS SONORAS EM LOOP
+        let musicaAtiva = localStorage.getItem('musicaFundoAtiva') !== 'false';
+        let playerTrilha = new Audio();
+        playerTrilha.loop = true;
+        playerTrilha.volume = 0.35;
+        let trilhaAtualTipo = null; // 'inicial' ou 'final'
+
+        function atualizarBotoesMusica() {
+            document.querySelectorAll('.musica-toggle-btn').forEach(btn => {
+                btn.innerText = musicaAtiva ? '🎵' : '🔇';
+                btn.classList.toggle('musica-ativa', musicaAtiva);
+            });
+        }
+
+        function tocarTrilha(tipo) {
+            const arquivo = tipo === 'final' ? TRILHA_FINAL : TRILHA_INICIAL;
+            if (trilhaAtualTipo !== tipo) {
+                playerTrilha.pause();
+                playerTrilha.src = arquivo;
+                playerTrilha.load();
+                trilhaAtualTipo = tipo;
+            }
+            if (musicaAtiva) {
+                playerTrilha.play().catch(() => {});
+            }
+        }
+
+        function pararTrilha() {
+            playerTrilha.pause();
+            playerTrilha.currentTime = 0;
+            trilhaAtualTipo = null;
+        }
+
+        function toggleMusica() {
+            musicaAtiva = !musicaAtiva;
+            localStorage.setItem('musicaFundoAtiva', musicaAtiva);
+            atualizarBotoesMusica();
+
+            if (!musicaAtiva) {
+                playerTrilha.pause();
+            } else {
+                const tipoDesejado = trilhaAtualTipo || 'inicial';
+                tocarTrilha(tipoDesejado);
+            }
+        }
+
+        // TEMA DIURNO / NOTURNO
         function aplicarTemaSalvo() {
             const isDark = localStorage.getItem('temaEscuro') === 'true';
             if (isDark) {
@@ -791,7 +932,7 @@
             let html = '';
             GAME_PHASES.forEach((p, i) => {
                 html += `
-                    <div class="card-fase" onclick="iniciarFase(${i})" style="--phase-color: ${p.color}; --badge-text: ${p.badgeText};">
+                    <div class="card-fase" onclick="iniciarFase(${i})" style="--phase-color: ${p.color}; --phase-bg: ${p.bgTint}; --badge-text: ${p.badgeText};">
                         <span class="emoji-fase">${p.id >= 4 ? '🐲⚡' : '🐉✨'}</span>
                         <div class="fase-info">
                             <div class="numero-fase">Fase ${p.id}</div>
@@ -803,6 +944,7 @@
         }
 
         function iniciarFase(idx) {
+            ativarSons();
             const phase = GAME_PHASES[idx];
             faseState.ativa = phase;
             faseState.total = phase.end - phase.start + 1;
@@ -811,7 +953,11 @@
             faseState.inputTemp = "";
             faseState.videoStage = 1;
 
+            // Inicia a primeira trilha sonora em loop
+            tocarTrilha('inicial');
+
             montarLayoutJogo();
+            atualizarBotoesMusica();
             atualizarEstadoJogo();
         }
 
@@ -836,6 +982,7 @@
                         </div>
                         <span class="titulo-header">🐉 Fase ${faseState.ativa.id} (${faseState.ativa.start} a ${faseState.ativa.end})</span>
                         <div class="nav-grupo">
+                            <button class="btn-icon musica-toggle-btn ${musicaAtiva ? 'musica-ativa' : ''}" onclick="toggleMusica()" title="Música de Fundo">${musicaAtiva ? '🎵' : '🔇'}</button>
                             <button class="btn-icon" onclick="toggleAssistivo()" title="Modo Alto Contraste">👁️</button>
                             <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()" title="Alternar modo de leitura">${isDark ? '☀️' : '🌙'}</button>
                         </div>
@@ -867,19 +1014,21 @@
             const progresso = (faseState.currentIdx / faseState.total) * 100;
             document.getElementById('progText').innerText = `${faseState.currentIdx}/${faseState.total}`;
             document.getElementById('progFill').style.width = `${progresso}%`;
-            document.getElementById('pathFill').style.width = `${progresso}%`;
-            document.getElementById('dragonPlayer').style.marginLeft = `${Math.min(progresso, 85)}%`;
+            document.getElementById('pathFill').style.width = `${Math.min(progresso * 0.72, 72)}%`;
+            document.getElementById('dragonPlayer').style.marginLeft = `${Math.min(progresso * 0.78, 78)}%`;
 
             const fileiraAtual = Math.floor(faseState.currentIdx / 10) + 1;
             
+            // Quando chega à 5ª fileira (reta final perto da mamãe), troca o vídeo da caverna e a trilha sonora!
             if (fileiraAtual >= 5 && faseState.videoStage === 1) {
                 faseState.videoStage = 2;
+                tocarTrilha('final');
+
                 const caveVideo = document.getElementById('caveVideo');
-                
                 if (caveVideo) {
                     caveVideo.src = 'casa2.mp4';
                     caveVideo.load();
-                    caveVideo.play();
+                    caveVideo.play().catch(() => {});
                     
                     setTimeout(() => {
                         if (faseState.videoStage === 2) {
@@ -889,7 +1038,7 @@
                                 finalVideo.src = 'casa3.mp4';
                                 finalVideo.loop = true;
                                 finalVideo.load();
-                                finalVideo.play();
+                                finalVideo.play().catch(() => {});
                             }
                         }
                     }, 3000);
@@ -968,6 +1117,7 @@
         }
 
         function vitoriaFase() {
+            pararTrilha();
             falar("Parabéns! Você completou a fase e ajudou o dragãozinho!", 0.9);
             tocarSom('fim_jogo.ogg');
             
@@ -997,7 +1147,10 @@
             `;
         }
 
-        function voltarMenu() { location.reload(); }
+        function voltarMenu() {
+            pararTrilha();
+            location.reload();
+        }
 
         function toggleAssistivo() {
             document.body.classList.toggle('assistivo');
@@ -1006,6 +1159,7 @@
 
         window.onload = function() {
             aplicarTemaSalvo();
+            atualizarBotoesMusica();
             if (localStorage.getItem('modoAssistivo') === 'true') {
                 document.body.classList.add('assistivo');
             }
