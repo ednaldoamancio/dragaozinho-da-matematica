@@ -728,12 +728,12 @@
             mostrarAvisoAudio(erroTrilhaMsg);
         }
 
-        trilhaInicialEl.addEventListener('error', () => registrarErroMedia(trilhaInicialEl, 'voo_do_dragao.m4a'));
-        trilhaFinalEl.addEventListener('error', () => registrarErroMedia(trilhaFinalEl, 'caverna_de_cristais.m4a'));
+        trilhaInicialEl.addEventListener('error', () => registrarErroMedia(trilhaInicialEl, 'voo_do_dragao.mp3'));
+        trilhaFinalEl.addEventListener('error', () => registrarErroMedia(trilhaFinalEl, 'caverna_de_cristais.mp3'));
 
         // Define o src DEPOIS de registrar os listeners de erro
-        trilhaInicialEl.src = 'voo_do_dragao.m4a';
-        trilhaFinalEl.src   = 'caverna_de_cristais.m4a';
+        trilhaInicialEl.src = 'voo_do_dragao.mp3';
+        trilhaFinalEl.src   = 'caverna_de_cristais.mp3';
 
         function atualizarBotoesMusica() {
             document.querySelectorAll('.musica-toggle-btn').forEach(btn => {
@@ -762,7 +762,7 @@
             outro.currentTime = 0;
 
             if (alvo.error) {
-                registrarErroMedia(alvo, tipo === 'final' ? 'caverna_de_cristais.m4a' : 'voo_do_dragao.m4a');
+                registrarErroMedia(alvo, tipo === 'final' ? 'caverna_de_cristais.mp3' : 'voo_do_dragao.mp3');
                 return;
             }
 
