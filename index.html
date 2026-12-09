@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#ffd180">
-    <title>🐉 Dragãozinho da Matemática - Trilha dos Números</title>
+    <title>🐉 Dragãozinho da Matemática</title>
     
     <!-- Favicon e Manifest PWA -->
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -115,9 +115,14 @@
         body.assistivo::before,
         body.assistivo::after { display: none !important; }
         body.assistivo * { text-shadow: none !important; box-shadow: none !important; }
-        body.assistivo .card-fase { background: #000 !important; border: 3px solid #FFFF00 !important; }
-        body.assistivo .numero-fase { color: #FFFF00 !important; }
-        body.assistivo .range-fase { background: #FFFF00 !important; color: #000 !important; }
+        body.assistivo .card-etapa,
+        body.assistivo .card-fase,
+        body.assistivo .cabecalho-trilha { background: #000 !important; border: 3px solid #FFFF00 !important; color: #FFFF00 !important; }
+        body.assistivo .numero-fase,
+        body.assistivo .titulo-etapa,
+        body.assistivo .desc-etapa { color: #FFFF00 !important; }
+        body.assistivo .range-fase,
+        body.assistivo .badge-etapa { background: #FFFF00 !important; color: #000 !important; }
         body.assistivo .btn-nav,
         body.assistivo .btn-icon { background: #000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
         body.assistivo .dragons-area { background: #000 !important; border-color: #FFFF00 !important; }
@@ -180,6 +185,12 @@
             border: 2px solid #d84315;
         }
 
+        .btn-etapa2-header {
+            background: #2e7d32;
+            color: #ffffff;
+            border: 2px solid #1b5e20;
+        }
+
         .btn-icon {
             background: #ffffff;
             border: 2px solid #00acc1;
@@ -230,14 +241,14 @@
             text-align: center;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 780px) {
             .titulo-header { display: none; }
             .btn-nav { font-size: 12px; padding: 5px 10px; }
             .btn-home { font-size: 16px; padding: 4px 8px; }
             .btn-icon { width: 33px; height: 33px; font-size: 16px; }
         }
 
-        /* MENU DE FASES */
+        /* CONTAINER PRINCIPAL */
         .container {
             flex: 1;
             display: flex;
@@ -248,30 +259,31 @@
             overflow-y: auto;
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
-            padding: 16px 16px 32px 16px;
+            padding: 16px 16px 36px 16px;
             min-height: 0;
         }
 
         .cabecalho-trilha {
             text-align: center;
-            margin-bottom: 18px;
-            max-width: 720px;
-            background: rgba(255, 253, 247, 0.85);
+            margin-bottom: 16px;
+            max-width: 880px;
+            width: 100%;
+            background: rgba(255, 253, 247, 0.9);
             border: 3px solid #ff8f00;
             border-radius: 22px;
-            padding: 12px 22px;
+            padding: 12px 20px;
             box-shadow: 0 5px 0 rgba(255, 143, 0, 0.35);
         }
 
         body.dark-mode .cabecalho-trilha {
-            background: rgba(22, 33, 62, 0.88);
+            background: rgba(22, 33, 62, 0.9);
             border-color: #4dd0e1;
             box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
         }
 
         .titulo-reino {
             font-family: 'Fredoka One', cursive;
-            font-size: clamp(24px, 5vw, 34px);
+            font-size: clamp(23px, 5vw, 33px);
             color: #e65100;
             letter-spacing: 0.5px;
             margin-bottom: 4px;
@@ -282,9 +294,124 @@
 
         .subtitulo-magico {
             font-family: 'Patrick Hand', cursive;
-            font-size: clamp(18px, 4vw, 23px);
+            font-size: clamp(18px, 4vw, 22px);
             color: var(--brown);
         }
+
+        /* SELETOR DE ETAPAS (1. CONTAR vs 2. QUANTIFICAR) */
+        .etapas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 880px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .card-etapa {
+            text-decoration: none;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            text-align: left;
+            color: var(--brown);
+        }
+
+        .card-etapa.etapa-contar {
+            border: 4px solid #ff7043;
+            box-shadow: 0 6px 0 #d84315;
+            background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
+        }
+
+        body.dark-mode .card-etapa.etapa-contar {
+            background: linear-gradient(135deg, #1e2d52 0%, #263866 100%);
+            border-color: #ff7043;
+        }
+
+        .card-etapa.etapa-quantificar {
+            border: 4px solid #2e7d32;
+            box-shadow: 0 6px 0 #1b5e20;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        body.dark-mode .card-etapa.etapa-quantificar {
+            background: linear-gradient(135deg, #163329 0%, #1d4738 100%);
+            border-color: #69f0ae;
+        }
+
+        .card-etapa:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-etapa:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .emoji-etapa {
+            font-size: clamp(38px, 7vw, 50px);
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .info-etapa {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .badge-etapa {
+            font-family: 'Nunito', sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 3px 10px;
+            border-radius: 50px;
+            width: fit-content;
+            color: #ffffff;
+        }
+
+        .etapa-contar .badge-etapa { background: #e65100; }
+        .etapa-quantificar .badge-etapa { background: #2e7d32; }
+
+        .titulo-etapa {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(19px, 4vw, 23px);
+            color: var(--brown);
+        }
+
+        .desc-etapa {
+            font-size: clamp(13px, 3vw, 15px);
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 680px) {
+            .etapas-grid { grid-template-columns: 1fr; gap: 12px; }
+        }
+
+        /* SEÇÃO DAS FASES DA 1ª ETAPA */
+        .secao-fases-titulo {
+            max-width: 880px;
+            width: 100%;
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(18px, 4vw, 22px);
+            color: #d84315;
+            margin-bottom: 12px;
+            padding-left: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark-mode .secao-fases-titulo { color: #ffd54f; }
 
         .fases-grid {
             display: grid;
@@ -300,7 +427,7 @@
             border-radius: 22px;
             border: 3px solid var(--phase-color, var(--turquoise));
             box-shadow: 0 6px 0 var(--phase-color, var(--turquoise));
-            padding: 20px 14px;
+            padding: 18px 14px;
             text-align: center;
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -309,7 +436,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            min-height: 155px;
+            min-height: 145px;
             width: 100%;
             user-select: none;
         }
@@ -318,9 +445,9 @@
         .card-fase:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--phase-color, var(--turquoise)); }
         .card-fase:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--phase-color, var(--turquoise)); }
 
-        .emoji-fase { font-size: clamp(34px, 8vw, 44px); display: block; line-height: 1.1; }
+        .emoji-fase { font-size: clamp(34px, 8vw, 42px); display: block; line-height: 1.1; }
         .fase-info { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .numero-fase { font-family: 'Fredoka One', cursive; font-size: clamp(19px, 4.5vw, 23px); color: var(--brown); }
+        .numero-fase { font-family: 'Fredoka One', cursive; font-size: clamp(19px, 4.5vw, 22px); color: var(--brown); }
 
         .range-fase {
             font-family: 'Nunito', sans-serif;
@@ -621,6 +748,8 @@
             width: 100%;
             box-shadow: 0 4px 0 var(--verde-escuro);
             transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .btn-reiniciar:active { transform: translateY(3px); box-shadow: none; }
@@ -666,7 +795,8 @@
     <header class="header">
         <div class="nav-grupo">
             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
-            <a href="https://letramento-vogais.vercel.app/numeros.html" class="btn-nav btn-voltar">⬅️ Voltar</a>
+            <a href="https://letramento-vogais.vercel.app/numeros.html" class="btn-nav btn-voltar">⬅️ Números</a>
+            <a href="quantidades.html" class="btn-nav btn-etapa2-header">🥚 Quantificar</a>
         </div>
         <span class="titulo-header">🐉 Dragãozinho da Matemática</span>
         <div class="nav-grupo">
@@ -679,9 +809,32 @@
 
     <div class="container" id="mainContainer">
         <div class="cabecalho-trilha">
-            <h1 class="titulo-reino">🐉 Trilha dos Números</h1>
-            <p class="subtitulo-magico">Escolha uma fase e ajude o dragãozinho a chegar até a mamãe! 🏰✨</p>
+            <h1 class="titulo-reino">🐉 Dragãozinho da Matemática</h1>
+            <p class="subtitulo-magico">Escolha o que você quer praticar hoje: contar na sequência ou descobrir as quantidades! ✨</p>
         </div>
+
+        <!-- ESCOLHA ENTRE ETAPA 1 (CONTAR) E ETAPA 2 (QUANTIFICAR) -->
+        <div class="etapas-grid">
+            <div class="card-etapa etapa-contar" onclick="focarFasesContar()">
+                <span class="emoji-etapa">🔢🐉</span>
+                <div class="info-etapa">
+                    <span class="badge-etapa">1ª Etapa • Ativa</span>
+                    <div class="titulo-etapa">Contar (Sequência)</div>
+                    <div class="desc-etapa">Complete a trilha numérica de 0 a 299 até a caverna da mamãe!</div>
+                </div>
+            </div>
+
+            <a href="quantidades.html" class="card-etapa etapa-quantificar">
+                <span class="emoji-etapa">🥚🏰</span>
+                <div class="info-etapa">
+                    <span class="badge-etapa">2ª Etapa • Jogar</span>
+                    <div class="titulo-etapa">Quantificar (Ovos e Cestas)</div>
+                    <div class="desc-etapa">Associe números a unidades, dezenas, centenas e milhares!</div>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="secao-fases-titulo" id="tituloFasesContar">🗺️ Escolha uma fase para Contar:</h2>
         <div class="fases-grid" id="fasesGrid"></div>
     </div>
 
@@ -695,7 +848,6 @@
             { id: 6, start: 250, end: 299, color: '#f57f17', bgTint: '#fffde7', badgeText: '#ffffff' }
         ];
 
-        // CRIAÇÃO DOS PLAYERS DE ÁUDIO COM DETECÇÃO IMEDIATA DE ERRO
         const trilhaInicialEl = new Audio();
         trilhaInicialEl.loop = true;
         trilhaInicialEl.volume = 0.4;
@@ -720,8 +872,8 @@
         function registrarErroMedia(el, nomeArquivo) {
             const code = el.error ? el.error.code : 0;
             let detalhe = 'Erro desconhecido';
-            if (code === 4) detalhe = 'Arquivo não encontrado (404) ou formato .m4a não suportado pelo Edge — converta para .mp3';
-            else if (code === 3) detalhe = 'Arquivo .m4a corrompido ou codec incompatível — converta para .mp3';
+            if (code === 4) detalhe = 'Arquivo não encontrado (404) ou formato não suportado';
+            else if (code === 3) detalhe = 'Arquivo corrompido ou codec incompatível';
             else if (code === 2) detalhe = 'Falha de rede ao baixar o áudio';
             erroTrilhaMsg = `⚠️ ${nomeArquivo}: ${detalhe}`;
             atualizarBotoesMusica();
@@ -731,7 +883,6 @@
         trilhaInicialEl.addEventListener('error', () => registrarErroMedia(trilhaInicialEl, 'voo_do_dragao.mp3'));
         trilhaFinalEl.addEventListener('error', () => registrarErroMedia(trilhaFinalEl, 'caverna_de_cristais.mp3'));
 
-        // Define o src DEPOIS de registrar os listeners de erro
         trilhaInicialEl.src = 'voo_do_dragao.mp3';
         trilhaFinalEl.src   = 'caverna_de_cristais.mp3';
 
@@ -773,11 +924,7 @@
                     atualizarBotoesMusica();
                 }).catch((err) => {
                     if (err && err.name === 'NotAllowedError') {
-                        mostrarAvisoAudio('🔇 Edge bloqueou o som automático. Clique no botão 🎵 no topo.');
-                    } else if (err && err.name === 'NotSupportedError') {
-                        erroTrilhaMsg = '⚠️ Edge não suporta este .m4a. Converta para .mp3!';
-                        atualizarBotoesMusica();
-                        mostrarAvisoAudio(erroTrilhaMsg);
+                        mostrarAvisoAudio('🔇 O navegador bloqueou o som automático. Clique no botão 🎵 no topo.');
                     }
                 });
             }
@@ -792,9 +939,7 @@
         }
 
         function toggleMusica() {
-            if (erroTrilhaMsg) {
-                mostrarAvisoAudio(erroTrilhaMsg);
-            }
+            if (erroTrilhaMsg) mostrarAvisoAudio(erroTrilhaMsg);
             musicaAtiva = !musicaAtiva;
             localStorage.setItem('musicaFundoAtiva', musicaAtiva);
             atualizarBotoesMusica();
@@ -805,6 +950,11 @@
             } else {
                 tocarTrilha(trilhaAtualTipo || 'inicial');
             }
+        }
+
+        function focarFasesContar() {
+            const alvo = document.getElementById('tituloFasesContar');
+            if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         // TEMA DIURNO / NOTURNO
@@ -948,6 +1098,7 @@
                         <div class="nav-grupo">
                             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
                             <button class="btn-nav btn-voltar" onclick="voltarMenu()">⬅️ Fases</button>
+                            <a href="quantidades.html" class="btn-nav btn-etapa2-header">🥚 Quantificar</a>
                         </div>
                         <span class="titulo-header">🐉 Fase ${faseState.ativa.id} (${faseState.ativa.start} a ${faseState.ativa.end})</span>
                         <div class="nav-grupo">
@@ -1107,6 +1258,7 @@
                         <h2>Fantástico!</h2>
                         <h3 style="margin-bottom: 18px;">Você completou a Fase ${faseState.ativa.id}!</h3>
                         <button class="btn-reiniciar" onclick="iniciarFase(${faseState.ativa.id - 1})">🔄 Jogar Novamente</button>
+                        <a href="quantidades.html" class="btn-reiniciar" style="background: #ff7043; box-shadow: 0 4px 0 #d84315;">🥚 Ir para Quantidades</a>
                         <button class="btn-reiniciar" style="background: var(--turquoise); box-shadow: 0 4px 0 var(--turquoise-dark);" onclick="voltarMenu()">🗺️ Escolher Outra Fase</button>
                     </div>
                 </div>
