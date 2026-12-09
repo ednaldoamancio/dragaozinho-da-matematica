@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#ffd180">
-    <title>🥚 Dragãozinho da Matemática - Reino das Quantidades</title>
+    <title>🥚 Dragãozinho da Matemática - Etapa 2: Quantificar</title>
 
     <!-- Favicon e Manifest PWA -->
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -29,10 +29,10 @@
             --turquoise-dark: #00838f;
             --verde-dragao: #2e7d32;
             --verde-escuro: #1b5e20;
-            --erro: #e53935;
+            --erro: #e65100;
             --ruled-line: rgba(0, 151, 167, 0.16);
             --margin-line: rgba(244, 67, 54, 0.35);
-            --box-bg: rgba(255, 253, 247, 0.9);
+            --box-bg: rgba(255, 253, 247, 0.92);
             --keypad-bg: linear-gradient(180deg, #ffe0b2 0%, #ffcc80 100%);
         }
 
@@ -115,7 +115,8 @@
         body.assistivo .card-modalidade,
         body.assistivo .pergunta-card,
         body.assistivo .progress-container,
-        body.assistivo .game-area { background: #000 !important; border-color: #FFFF00 !important; color: #FFFF00 !important; }
+        body.assistivo .game-area,
+        body.assistivo .marco-card { background: #000 !important; border-color: #FFFF00 !important; color: #FFFF00 !important; }
         body.assistivo .titulo-modalidade,
         body.assistivo .pergunta-texto { color: #FFFF00 !important; }
         body.assistivo .badge-modalidade { background: #FFFF00 !important; color: #000 !important; }
@@ -426,7 +427,7 @@
 
         .estrelas-badge {
             font-family: 'Fredoka One', cursive;
-            font-size: 15px;
+            font-size: 14px;
             background: #ff8f00;
             color: #ffffff;
             padding: 2px 12px;
@@ -581,7 +582,7 @@
         }
 
         .resposta-visor {
-            min-width: 130px;
+            min-width: 135px;
             height: 48px;
             padding: 0 16px;
             border-radius: 14px;
@@ -594,6 +595,7 @@
             align-items: center;
             justify-content: center;
             box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s ease;
         }
 
         body.dark-mode .resposta-visor {
@@ -602,17 +604,18 @@
             border-color: #4dd0e1;
         }
 
-        .resposta-visor.erro {
-            border-color: var(--erro);
-            background: #ffebee;
-            color: var(--erro);
-            animation: shake 0.3s ease-in-out;
+        .resposta-visor.tentativa {
+            border-color: #ff8f00;
+            background: #fff8e1;
+            color: #e65100;
+            animation: shake 0.35s ease-in-out;
         }
 
         .resposta-visor.acerto {
             border-color: var(--verde-dragao);
             background: #e8f5e9;
             color: var(--verde-dragao);
+            transform: scale(1.06);
         }
 
         @keyframes shake {
@@ -628,19 +631,42 @@
             box-shadow: 0 3px 0 #f57f17;
         }
 
+        /* FEEDBACK DIDÁTICO E ACOLHEDOR */
         .feedback {
             font-family: 'Nunito', sans-serif;
-            font-size: 15px;
+            font-size: clamp(14px, 3.4vw, 16px);
             font-weight: 800;
-            min-height: 22px;
+            min-height: 28px;
             text-align: center;
-            margin-top: 4px;
+            margin-top: 6px;
+            padding: 4px 14px;
+            border-radius: 14px;
+            transition: all 0.25s ease;
         }
 
-        .feedback.acerto { color: #2e7d32; }
-        body.dark-mode .feedback.acerto { color: #69f0ae; }
-        .feedback.erro { color: #d32f2f; }
-        body.dark-mode .feedback.erro { color: #ff8a80; }
+        .feedback.acerto {
+            background: #e8f5e9;
+            border: 2px solid #43a047;
+            color: #1b5e20;
+        }
+
+        body.dark-mode .feedback.acerto {
+            background: rgba(27, 94, 32, 0.45);
+            border-color: #69f0ae;
+            color: #69f0ae;
+        }
+
+        .feedback.incentivo {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            color: #bf360c;
+        }
+
+        body.dark-mode .feedback.incentivo {
+            background: rgba(230, 81, 0, 0.32);
+            border-color: #ffb74d;
+            color: #ffe082;
+        }
 
         /* TECLADO NUMÉRICO NA TELA */
         .keypad-container {
@@ -700,12 +726,62 @@
             box-shadow: 0 4px 0 #1b5e20;
         }
 
-        /* TELA DE VITÓRIA */
+        /* OVERLAY DE CELEBRAÇÃO A CADA 10 ACERTOS (CHUVA DE PALMAS E FOGOS) */
+        .marco-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 15, 36, 0.72);
+            z-index: 250;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .marco-card {
+            background: var(--card-bg);
+            color: var(--brown);
+            border: 4px solid #ff8f00;
+            border-radius: 28px;
+            padding: 26px 24px;
+            text-align: center;
+            width: 90%;
+            max-width: 410px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            animation: popCelebracao 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popCelebracao {
+            0% { transform: scale(0.75); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .palmas-animadas {
+            font-size: 56px;
+            display: inline-block;
+            animation: baterPalmas 0.55s ease-in-out infinite alternate;
+        }
+
+        @keyframes baterPalmas {
+            0% { transform: scale(0.92) rotate(-6deg); }
+            100% { transform: scale(1.12) rotate(6deg); }
+        }
+
+        .marco-card h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 30px;
+            color: #e65100;
+            margin: 8px 0;
+        }
+
+        body.dark-mode .marco-card h2 { color: #ffd54f; }
+
+        /* TELA DE VITÓRIA FINAL */
         .victory-overlay {
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.85);
-            z-index: 200;
+            z-index: 260;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -780,9 +856,9 @@
         <div class="nav-grupo">
             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
             <a href="https://letramento-vogais.vercel.app/numeros.html" class="btn-nav btn-voltar">⬅️ Números</a>
-            <a href="index.html" class="btn-nav btn-etapa1">🐉 Contar</a>
+            <a href="index.html" class="btn-nav btn-etapa1">🐉 Etapas</a>
         </div>
-        <span class="titulo-header">🥚 Reino das Quantidades</span>
+        <span class="titulo-header">🥚 Etapa 2 • Reino das Quantidades</span>
         <div class="nav-grupo">
             <button class="btn-icon musica-toggle-btn" onclick="toggleMusica()" title="Música de Fundo">🎵</button>
             <button class="btn-icon" id="btnAssistivo" title="Modo Alto Contraste">👁️</button>
@@ -793,7 +869,7 @@
 
     <div class="container" id="menuModalidades">
         <div class="cabecalho-trilha">
-            <span class="etapa-pill">2ª Etapa • Associar Números a Quantidades</span>
+            <span class="etapa-pill">Etapa 2 • Associar Números a Quantidades</span>
             <h1 class="titulo-reino">🥚 Reino das Quantidades</h1>
             <p class="subtitulo-magico">Escolha um desafio, conte os ovos e cestas e digite o número correspondente! 🐉✨</p>
         </div>
@@ -843,7 +919,7 @@
             <div class="nav-grupo">
                 <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
                 <button class="btn-nav btn-voltar" onclick="voltarModalidades()">⬅️ Modos</button>
-                <a href="index.html" class="btn-nav btn-etapa1">🐉 Contar</a>
+                <a href="index.html" class="btn-nav btn-etapa1">🐉 Etapas</a>
             </div>
             <span class="titulo-header" id="tituloModoJogo">🥚 Reino das Quantidades</span>
             <div class="nav-grupo">
@@ -858,7 +934,7 @@
             <div class="progress-bar">
                 <div class="progress-fill" id="progressoFill" style="width: 0%"></div>
             </div>
-            <span class="estrelas-badge">⭐ <span id="estrelasCount">0</span></span>
+            <span class="estrelas-badge" title="Acertos e Estrelas">✅ <span id="acertosCount">0</span> • ⭐ <span id="estrelasCount">0</span></span>
         </div>
 
         <div class="pergunta-card">
@@ -937,6 +1013,52 @@
             localStorage.setItem('modoAssistivo', document.body.classList.contains('assistivo'));
         }
 
+        // ========== FRASES DIDÁTICAS E NÃO DEPRECIATIVAS ==========
+        const FRASES_ACERTO = [
+            "Muito bem!",
+            "Isso mesmo, você acertou!",
+            "Excelente contagem!",
+            "Parabéns, contou direitinho!",
+            "Maravilha, continue assim!",
+            "Você mandou muito bem!",
+            "Perfeito! Resposta certa!",
+            "Que legal, você conseguiu!",
+            "Brilhante! Acertou em cheio!",
+            "Show! Você está cada vez melhor!",
+            "Fantástico! Que bela contagem!"
+        ];
+
+        const FRASES_TENTAR_NOVAMENTE = [
+            "Continue tentando! Você consegue!",
+            "Não é esta a quantidade. Conte com calma e tente novamente!",
+            "Tente novamente! Observe cada grupo com atenção.",
+            "Tente de novo! Você está quase lá!",
+            "Não foi desta vez, mas você está indo muito bem! Vamos contar outra vez?",
+            "Quase lá! Conte os ovos e as cestas devagar e tente de novo.",
+            "Boa tentativa! Olhe novamente e tente outra vez.",
+            "Ainda não é esse número. Vamos tentar novamente!",
+            "Calma, você consegue! Conte mais uma vez e tente de novo."
+        ];
+
+        const DICAS_DIDATICAS = {
+            dezenas: "💡 Dica: cada cesta tem 10 ovos e cada ovo solto vale 1.",
+            soma: "💡 Dica: junte os dois números com calma e tente outra vez.",
+            centenas: "💡 Dica: some os grupos de 100 ovos, 10 ovos e os ovos soltos.",
+            milhares: "💡 Dica: observe bem cada grupo de 1.000, 100, 10 e 1 ovo."
+        };
+
+        let ultimoIndiceAcerto = -1;
+        let ultimoIndiceErro = -1;
+
+        function sortearFrase(lista, ultimoIndice) {
+            if (lista.length <= 1) return { texto: lista[0], indice: 0 };
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * lista.length);
+            } while (idx === ultimoIndice);
+            return { texto: lista[idx], indice: idx };
+        }
+
         // ========== VOZ E EFEITOS SONOROS ==========
         let speechSynthesisSupported = 'speechSynthesis' in window;
         function falar(texto, rate = 0.9) {
@@ -951,36 +1073,86 @@
         }
 
         let audioCtx = null;
+        function obterAudioContext() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
         function tocarBipReserva(tipo) {
             try {
-                if (!audioCtx) {
-                    const Ctx = window.AudioContext || window.webkitAudioContext;
-                    if (Ctx) audioCtx = new Ctx();
-                }
-                if (!audioCtx) return;
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const ctx = obterAudioContext();
+                if (!ctx) return;
 
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
                 osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.connect(ctx.destination);
 
                 if (tipo === 'acerto') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
-                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
-                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
                     osc.start();
-                    osc.stop(audioCtx.currentTime + 0.22);
+                    osc.stop(ctx.currentTime + 0.22);
                 } else if (tipo === 'erro') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-                    osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.12);
-                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(330, ctx.currentTime);
+                    osc.frequency.setValueAtTime(293.66, ctx.currentTime + 0.14);
+                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
                     osc.start();
-                    osc.stop(audioCtx.currentTime + 0.28);
+                    osc.stop(ctx.currentTime + 0.28);
+                }
+            } catch (e) {}
+        }
+
+        // SÍNTESE DE CHUVA DE PALMAS (APLAUSOS) VIA WEB AUDIO API
+        function tocarChuvaDePalmas() {
+            try {
+                const ctx = obterAudioContext();
+                if (!ctx) return;
+
+                const duracaoTotal = 3.0;
+                const totalPalmas = 38;
+
+                for (let i = 0; i < totalPalmas; i++) {
+                    const inicio = ctx.currentTime + (i * 0.075) + (Math.random() * 0.03);
+                    const tamanhoBuffer = Math.floor(ctx.sampleRate * 0.09);
+                    const buffer = ctx.createBuffer(1, tamanhoBuffer, ctx.sampleRate);
+                    const dados = buffer.getChannelData(0);
+
+                    for (let j = 0; j < tamanhoBuffer; j++) {
+                        dados[j] = (Math.random() * 2 - 1) * Math.exp(-j / (ctx.sampleRate * 0.022));
+                    }
+
+                    const fonte = ctx.createBufferSource();
+                    fonte.buffer = buffer;
+
+                    const filtro = ctx.createBiquadFilter();
+                    filtro.type = 'bandpass';
+                    filtro.frequency.value = 950 + Math.random() * 750;
+                    filtro.Q.value = 1.4;
+
+                    const ganho = ctx.createGain();
+                    const envelope = Math.sin((i / totalPalmas) * Math.PI);
+                    ganho.gain.setValueAtTime(0.01, inicio);
+                    ganho.gain.linearRampToValueAtTime(0.18 * (0.4 + envelope), inicio + 0.008);
+                    ganho.gain.exponentialRampToValueAtTime(0.001, inicio + 0.085);
+
+                    fonte.connect(filtro);
+                    filtro.connect(ganho);
+                    ganho.connect(ctx.destination);
+
+                    fonte.start(inicio);
+                    fonte.stop(inicio + 0.09);
                 }
             } catch (e) {}
         }
@@ -1064,8 +1236,19 @@
         let questaoAtual = 0;
         let questoes = [];
         let estrelas = 0;
+        let totalAcertos = 0;
+        let ultimoMarcoCelebrado = 0;
         let respostaDigitada = '';
         let acertosPorQuestao = {};
+        let autoAvancoTimer = null;
+        let fogosInterval = null;
+
+        function limparTimersTransicao() {
+            if (autoAvancoTimer) {
+                clearTimeout(autoAvancoTimer);
+                autoAvancoTimer = null;
+            }
+        }
 
         function montarTeclado() {
             const teclado = document.getElementById('tecladoNumerico');
@@ -1079,12 +1262,13 @@
 
         function atualizarVisor() {
             const visor = document.getElementById('respostaVisor');
-            visor.classList.remove('erro', 'acerto');
+            visor.classList.remove('tentativa', 'acerto');
             visor.innerText = respostaDigitada || '?';
         }
 
         function digitarNumero(n) {
             if (!modalidadeAtual) return;
+            if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
             if (respostaDigitada.length >= 6) return;
             respostaDigitada += String(n);
             atualizarVisor();
@@ -1092,6 +1276,7 @@
 
         function apagarNumero() {
             if (!modalidadeAtual) return;
+            if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
             if (respostaDigitada.length > 0) {
                 respostaDigitada = respostaDigitada.slice(0, -1);
                 atualizarVisor();
@@ -1100,7 +1285,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (!modalidadeAtual) return;
-            if (document.getElementById('telaVitoria')) return;
+            if (document.getElementById('telaVitoria') || document.getElementById('marcoCelebracao')) return;
             if (/^[0-9]$/.test(e.key)) {
                 digitarNumero(parseInt(e.key));
             } else if (e.key === 'Backspace') {
@@ -1111,15 +1296,19 @@
         });
 
         function renderizarPergunta() {
+            limparTimersTransicao();
+
             const questao = questoes[questaoAtual];
             const container = document.getElementById('perguntaContainer');
             const progressoFill = document.getElementById('progressoFill');
             const progressoTexto = document.getElementById('progressoTexto');
             const estrelasSpan = document.getElementById('estrelasCount');
+            const acertosSpan = document.getElementById('acertosCount');
 
             progressoTexto.textContent = `Questão ${questaoAtual + 1} / ${questoes.length}`;
             progressoFill.style.width = `${((questaoAtual + 1) / questoes.length) * 100}%`;
             estrelasSpan.textContent = estrelas;
+            acertosSpan.textContent = totalAcertos;
 
             const textoFala = questao.fala || questao.pergunta;
 
@@ -1156,68 +1345,181 @@
             html += `</div>`;
             container.innerHTML = html;
 
-            respostaDigitada = acertosPorQuestao[questaoAtual] ? String(questao.valor || questao.resposta) : '';
+            const jaAcertouEsta = !!acertosPorQuestao[questaoAtual];
+            respostaDigitada = jaAcertouEsta ? String(questao.valor || questao.resposta) : '';
             atualizarVisor();
-            if (acertosPorQuestao[questaoAtual]) {
+            if (jaAcertouEsta) {
                 document.getElementById('respostaVisor').classList.add('acerto');
             }
 
-            document.getElementById('feedback').innerHTML = '';
+            const feedback = document.getElementById('feedback');
+            feedback.innerHTML = '';
+            feedback.className = 'feedback';
+
+            // Só libera o botão Próxima se a criança já acertou esta questão
             document.getElementById('btnAnterior').disabled = questaoAtual === 0;
-            document.getElementById('btnProximo').disabled = questaoAtual + 1 >= questoes.length;
+            document.getElementById('btnProximo').disabled = !jaAcertouEsta || (questaoAtual + 1 >= questoes.length);
 
             falar(textoFala);
         }
 
+        function comemorarDezAcertos(qtdAcertos, callbackContinuar) {
+            tocarChuvaDePalmas();
+            falar(`Parabéns! Chuva de palmas para você! Você já acertou ${qtdAcertos} quantidades! Continue assim!`, 0.92);
+
+            // Chuva de fogos na tela por 3,5 segundos
+            if (fogosInterval) clearInterval(fogosInterval);
+            const fimFogos = Date.now() + 3500;
+            const coresFogos = ['#ff5722', '#ffd600', '#00e676', '#00b0ff', '#e040fb', '#ff1744'];
+
+            confetti({ particleCount: 70, spread: 80, origin: { x: 0.5, y: 0.45 }, colors: coresFogos, zIndex: 280 });
+
+            fogosInterval = setInterval(() => {
+                if (Date.now() > fimFogos) {
+                    clearInterval(fogosInterval);
+                    fogosInterval = null;
+                    return;
+                }
+                confetti({
+                    particleCount: 45,
+                    startVelocity: 32,
+                    spread: 360,
+                    ticks: 65,
+                    zIndex: 280,
+                    colors: coresFogos,
+                    origin: { x: 0.15 + Math.random() * 0.7, y: 0.15 + Math.random() * 0.35 }
+                });
+            }, 420);
+
+            const marcoHtml = `
+                <div class="marco-overlay" id="marcoCelebracao">
+                    <div class="marco-card">
+                        <div class="palmas-animadas">👏🎆👏</div>
+                        <h2>Chuva de Palmas!</h2>
+                        <p style="font-size: 19px; font-weight: 800; margin-bottom: 6px;">
+                            Você já acertou <span style="color: #2e7d32;">${qtdAcertos} quantidades</span>!
+                        </p>
+                        <p style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">
+                            Que conquista incrível! Continue brilhando com o dragãozinho! 🌟🐉
+                        </p>
+                        <button class="btn-reiniciar" onclick="fecharMarcoCelebracao()">Continuar Jogando ▶</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', marcoHtml);
+
+            window._acaoPosMarco = callbackContinuar;
+            autoAvancoTimer = setTimeout(() => {
+                fecharMarcoCelebracao();
+            }, 4300);
+        }
+
+        window.fecharMarcoCelebracao = function() {
+            limparTimersTransicao();
+            const marco = document.getElementById('marcoCelebracao');
+            if (marco) marco.remove();
+            if (typeof window._acaoPosMarco === 'function') {
+                const fn = window._acaoPosMarco;
+                window._acaoPosMarco = null;
+                fn();
+            }
+        };
+
         function verificarResposta() {
+            if (!modalidadeAtual) return;
+            if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
+
             const visor = document.getElementById('respostaVisor');
             const feedback = document.getElementById('feedback');
             const questao = questoes[questaoAtual];
             const valorCorreto = questao.valor || questao.resposta;
 
             if (respostaDigitada === '') {
-                feedback.innerHTML = '🐉 Digite um número no teclado abaixo!';
-                feedback.className = 'feedback erro';
-                falar('Digite um número!');
+                feedback.innerHTML = '🐉 Digite um número no teclado abaixo para responder!';
+                feedback.className = 'feedback incentivo';
+                falar('Digite um número no teclado para responder!');
                 return;
             }
 
             const respostaNum = parseInt(respostaDigitada, 10);
 
             if (respostaNum === valorCorreto) {
-                visor.classList.remove('erro');
+                limparTimersTransicao();
+                visor.classList.remove('tentativa');
                 visor.classList.add('acerto');
                 tocarSom('acerto.ogg', 'acerto');
 
+                const sortAcerto = sortearFrase(FRASES_ACERTO, ultimoIndiceAcerto);
+                ultimoIndiceAcerto = sortAcerto.indice;
+
+                // Sonoriza o valor exato seguido da frase de incentivo
+                falar(`${valorCorreto}! ${sortAcerto.texto}`, 0.92);
+
+                let atingiuMarcoDez = false;
+
                 if (!acertosPorQuestao[questaoAtual]) {
                     acertosPorQuestao[questaoAtual] = true;
+                    totalAcertos++;
                     estrelas += 10;
+                    document.getElementById('acertosCount').textContent = totalAcertos;
                     document.getElementById('estrelasCount').textContent = estrelas;
-                    confetti({ particleCount: 35, spread: 55, origin: { y: 0.7 }, colors: ['#ff8f00', '#2e7d32', '#00acc1'] });
+
+                    if (totalAcertos % 10 === 0 && totalAcertos > ultimoMarcoCelebrado) {
+                        ultimoMarcoCelebrado = totalAcertos;
+                        atingiuMarcoDez = true;
+                    } else {
+                        confetti({ particleCount: 32, spread: 55, origin: { y: 0.7 }, colors: ['#ff8f00', '#2e7d32', '#00acc1'] });
+                    }
                 }
 
-                feedback.innerHTML = '🎉 Muito bem! Resposta certa! +10 ⭐';
+                feedback.innerHTML = `🌟 <strong>${valorCorreto}</strong>! ${sortAcerto.texto} (+10 ⭐)`;
                 feedback.className = 'feedback acerto';
-                falar(`Muito bem! ${valorCorreto}!`);
 
-                if (questaoAtual + 1 >= questoes.length) {
-                    setTimeout(mostrarVitoria, 800);
+                const haProxima = questaoAtual + 1 < questoes.length;
+                document.getElementById('btnProximo').disabled = !haProxima;
+
+                const avancarOuFinalizar = () => {
+                    if (haProxima) {
+                        proximaQuestao();
+                    } else {
+                        mostrarVitoria();
+                    }
+                };
+
+                if (atingiuMarcoDez) {
+                    setTimeout(() => {
+                        comemorarDezAcertos(totalAcertos, avancarOuFinalizar);
+                    }, 900);
+                } else {
+                    autoAvancoTimer = setTimeout(avancarOuFinalizar, 2300);
                 }
             } else {
+                // NÃO AVANÇA PARA O PRÓXIMO NÚMERO ATÉ ACERTAR
+                limparTimersTransicao();
+                document.getElementById('btnProximo').disabled = !acertosPorQuestao[questaoAtual];
+
                 visor.classList.remove('acerto');
-                visor.classList.add('erro');
+                visor.classList.add('tentativa');
                 tocarSom('erro.ogg', 'erro');
-                feedback.innerHTML = `❌ Ops! Você digitou ${respostaNum}. Conte novamente e tente outra vez!`;
-                feedback.className = 'feedback erro';
-                falar('Ops! Conte novamente e tente outra vez.');
+
+                const sortErro = sortearFrase(FRASES_TENTAR_NOVAMENTE, ultimoIndiceErro);
+                ultimoIndiceErro = sortErro.indice;
+
+                falar(sortErro.texto, 0.92);
+
+                const dica = DICAS_DIDATICAS[modalidadeAtual] || '';
+                feedback.innerHTML = `💛 ${sortErro.texto}<br><span style="font-size: 13px; opacity: 0.9;">${dica}</span>`;
+                feedback.className = 'feedback incentivo';
+
                 setTimeout(() => {
                     respostaDigitada = '';
                     atualizarVisor();
-                }, 650);
+                }, 750);
             }
         }
 
         function proximaQuestao() {
+            if (!acertosPorQuestao[questaoAtual]) return;
             if (questaoAtual + 1 < questoes.length) {
                 questaoAtual++;
                 renderizarPergunta();
@@ -1232,6 +1534,8 @@
         }
 
         function mostrarVitoria() {
+            limparTimersTransicao();
+            tocarChuvaDePalmas();
             tocarSom('fim_jogo.ogg', 'acerto');
             falar('Parabéns! Você completou todas as missões do Reino das Quantidades!', 0.9);
 
@@ -1241,9 +1545,9 @@
                         <span style="font-size: 68px;">🏆🐉✨</span>
                         <h2>Parabéns!</h2>
                         <p style="font-size: 18px; font-weight: 700;">Você completou todas as missões de ${NOMES_MODOS[modalidadeAtual]}!</p>
-                        <p style="font-size: 26px; font-weight: 900; margin: 14px 0; color: #e65100;">⭐ ${estrelas} estrelas ⭐</p>
+                        <p style="font-size: 24px; font-weight: 900; margin: 14px 0; color: #e65100;">✅ ${totalAcertos} acertos • ⭐ ${estrelas} estrelas</p>
                         <button class="btn-reiniciar" onclick="reiniciarModalidade()">🔄 Jogar Novamente</button>
-                        <a href="index.html" class="btn-reiniciar" style="background: #ff7043; box-shadow: 0 4px 0 #d84315;">🐉 Ir para Trilha dos Números</a>
+                        <a href="index.html#etapa1" class="btn-reiniciar" style="background: #ff7043; box-shadow: 0 4px 0 #d84315;">🐉 Ir para Etapa 1 (Contar)</a>
                         <button class="btn-reiniciar" style="background: var(--turquoise); box-shadow: 0 4px 0 var(--turquoise-dark);" onclick="voltarModalidades()">🗺️ Escolher Outro Modo</button>
                     </div>
                 </div>
@@ -1253,9 +1557,12 @@
         }
 
         function voltarModalidades() {
+            limparTimersTransicao();
             const tela = document.getElementById('telaVitoria');
             if (tela) tela.remove();
-            window.speechSynthesis && window.speechSynthesis.cancel();
+            const marco = document.getElementById('marcoCelebracao');
+            if (marco) marco.remove();
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
             document.getElementById('areaJogo').style.display = 'none';
             modalidadeAtual = null;
         }
@@ -1274,6 +1581,8 @@
             questoes = [...exercicios[modalidade]];
             questaoAtual = 0;
             estrelas = 0;
+            totalAcertos = 0;
+            ultimoMarcoCelebrado = 0;
             acertosPorQuestao = {};
 
             document.getElementById('tituloModoJogo').innerText = NOMES_MODOS[modalidade];
