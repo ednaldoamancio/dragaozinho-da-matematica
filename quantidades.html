@@ -1077,17 +1077,81 @@
             return { texto: lista[idx], indice: idx };
         }
 
-        // ========== VOZ E EFEITOS SONOROS ==========
-        let speechSynthesisSupported = 'speechSynthesis' in window;
-        function falar(texto, rate = 0.9) {
-            if (!speechSynthesisSupported) return;
+        // ========== VOZ SINCRONIZADA E EFEITOS SONOROS ==========
+        const speechSynthesisSupported = 'speechSynthesis' in window;
+        let falaSegurancaTimer = null;
+        let delayFalaTimer = null;
+        window._utteranceAtual = null;
+
+        function cancelarFalaAtual() {
+            if (falaSegurancaTimer) {
+                clearTimeout(falaSegurancaTimer);
+                falaSegurancaTimer = null;
+            }
+            if (delayFalaTimer) {
+                clearTimeout(delayFalaTimer);
+                delayFalaTimer = null;
+            }
+            window._utteranceAtual = null;
+            if (speechSynthesisSupported) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+        }
+
+        function falar(texto, rate = 0.9, onFinish = null) {
+            cancelarFalaAtual();
+            const textoLimpo = String(texto);
+
+            let concluido = false;
+            const finalizarFala = () => {
+                if (concluido) return;
+                concluido = true;
+                if (falaSegurancaTimer) {
+                    clearTimeout(falaSegurancaTimer);
+                    falaSegurancaTimer = null;
+                }
+                window._utteranceAtual = null;
+                if (typeof onFinish === 'function') {
+                    onFinish();
+                }
+            };
+
+            // Tempo máximo de segurança proporcional ao tamanho da frase caso o navegador não dispare onend
+            const tempoSeguranca = Math.max(3200, textoLimpo.length * 105 + 1800);
+
+            if (!speechSynthesisSupported) {
+                if (typeof onFinish === 'function') {
+                    falaSegurancaTimer = setTimeout(finalizarFala, Math.max(2200, textoLimpo.length * 70));
+                }
+                return;
+            }
+
             try {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(String(texto));
+                const utterance = new SpeechSynthesisUtterance(textoLimpo);
                 utterance.lang = 'pt-BR';
                 utterance.rate = rate;
+                window._utteranceAtual = utterance;
+
+                utterance.onend = () => {
+                    finalizarFala();
+                };
+
+                utterance.onerror = () => {
+                    finalizarFala();
+                };
+
+                if (typeof onFinish === 'function') {
+                    falaSegurancaTimer = setTimeout(finalizarFala, tempoSeguranca);
+                }
+
                 window.speechSynthesis.speak(utterance);
-            } catch (e) {}
+            } catch (e) {
+                if (typeof onFinish === 'function') {
+                    falaSegurancaTimer = setTimeout(finalizarFala, 2400);
+                }
+            }
         }
 
         let audioCtx = null;
@@ -1287,12 +1351,15 @@
         let acertosPorQuestao = {};
         let autoAvancoTimer = null;
         let fogosInterval = null;
+        let transicionandoQuestao = false;
 
         function limparTimersTransicao() {
             if (autoAvancoTimer) {
                 clearTimeout(autoAvancoTimer);
                 autoAvancoTimer = null;
             }
+            cancelarFalaAtual();
+            transicionandoQuestao = false;
         }
 
         function montarTeclado() {
@@ -1312,7 +1379,7 @@
         }
 
         function digitarNumero(n) {
-            if (!modalidadeAtual) return;
+            if (!modalidadeAtual || transicionandoQuestao) return;
             if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
             if (respostaDigitada.length >= 7) return;
             respostaDigitada += String(n);
@@ -1320,7 +1387,7 @@
         }
 
         function apagarNumero() {
-            if (!modalidadeAtual) return;
+            if (!modalidadeAtual || transicionandoQuestao) return;
             if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
             if (respostaDigitada.length > 0) {
                 respostaDigitada = respostaDigitada.slice(0, -1);
@@ -1422,7 +1489,6 @@
 
         function comemorarDezAcertos(qtdAcertos, callbackContinuar) {
             tocarChuvaDePalmas();
-            falar(`Parabéns! Chuva de palmas para você! Você já acertou ${qtdAcertos} quantidades! Continue assim!`, 0.92);
 
             if (fogosInterval) clearInterval(fogosInterval);
             const fimFogos = Date.now() + 3500;
@@ -1465,9 +1531,17 @@
             document.body.insertAdjacentHTML('beforeend', marcoHtml);
 
             window._acaoPosMarco = callbackContinuar;
-            autoAvancoTimer = setTimeout(() => {
-                fecharMarcoCelebracao();
-            }, 4300);
+
+            // Fala a mensagem completa da chuva de palmas e só fecha após terminar de falar
+            falar(
+                `Parabéns! Chuva de palmas para você! Você já acertou ${qtdAcertos} quantidades! Continue assim!`,
+                0.92,
+                () => {
+                    autoAvancoTimer = setTimeout(() => {
+                        fecharMarcoCelebracao();
+                    }, 800);
+                }
+            );
         }
 
         window.fecharMarcoCelebracao = function() {
@@ -1482,7 +1556,7 @@
         };
 
         function verificarResposta() {
-            if (!modalidadeAtual) return;
+            if (!modalidadeAtual || transicionandoQuestao) return;
             if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
 
             const visor = document.getElementById('respostaVisor');
@@ -1501,14 +1575,14 @@
 
             if (respostaNum === valorCorreto) {
                 limparTimersTransicao();
+                transicionandoQuestao = true;
+
                 visor.classList.remove('tentativa');
                 visor.classList.add('acerto');
                 tocarSom('acerto.ogg', 'acerto');
 
                 const sortAcerto = sortearFrase(FRASES_ACERTO, ultimoIndiceAcerto);
                 ultimoIndiceAcerto = sortAcerto.indice;
-
-                falar(`${valorCorreto}! ${sortAcerto.texto}`, 0.92);
 
                 let atingiuMarcoDez = false;
 
@@ -1535,6 +1609,7 @@
                 document.getElementById('btnProximo').disabled = !haProxima;
 
                 const avancarOuFinalizar = () => {
+                    transicionandoQuestao = false;
                     if (haProxima) {
                         proximaQuestao();
                     } else {
@@ -1542,13 +1617,20 @@
                     }
                 };
 
-                if (atingiuMarcoDez) {
-                    setTimeout(() => {
-                        comemorarDezAcertos(totalAcertos, avancarOuFinalizar);
-                    }, 900);
-                } else {
-                    autoAvancoTimer = setTimeout(avancarOuFinalizar, 2300);
-                }
+                // Pequena pausa de 200ms para o toque de acerto não cobrir a voz,
+                // e aguarda o término completo da fala antes de avançar
+                delayFalaTimer = setTimeout(() => {
+                    delayFalaTimer = null;
+                    falar(`${valorFormatado}! ${sortAcerto.texto}`, 0.92, () => {
+                        if (atingiuMarcoDez) {
+                            autoAvancoTimer = setTimeout(() => {
+                                comemorarDezAcertos(totalAcertos, avancarOuFinalizar);
+                            }, 450);
+                        } else {
+                            autoAvancoTimer = setTimeout(avancarOuFinalizar, 550);
+                        }
+                    });
+                }, 200);
             } else {
                 // NÃO AVANÇA PARA O PRÓXIMO NÚMERO ATÉ ACERTAR
                 limparTimersTransicao();
@@ -1618,7 +1700,6 @@
             if (tela) tela.remove();
             const marco = document.getElementById('marcoCelebracao');
             if (marco) marco.remove();
-            if (window.speechSynthesis) window.speechSynthesis.cancel();
             document.getElementById('areaJogo').style.display = 'none';
             modalidadeAtual = null;
         }
