@@ -970,12 +970,20 @@
     </div>
 
     <script>
-        // ========== MÚSICA DE FUNDO (som.mp3) ==========
-        const musicaFundo = new Audio('som.mp3');
+        // ========== MÚSICA DE FUNDO AMBIENTE (voo_do_dragao.mp3) ==========
+        const VOLUME_MUSICA_AMBIENTE = 0.15;
+        const VOLUME_MUSICA_FALA = 0.07;
+
+        const musicaFundo = new Audio('voo_do_dragao.mp3');
         musicaFundo.loop = true;
-        musicaFundo.volume = 0.35;
+        musicaFundo.volume = VOLUME_MUSICA_AMBIENTE;
 
         let musicaAtiva = localStorage.getItem('musicaFundoAtiva') !== 'false';
+
+        function ajustarVolumeMusica(falando) {
+            if (!musicaFundo) return;
+            musicaFundo.volume = falando ? VOLUME_MUSICA_FALA : VOLUME_MUSICA_AMBIENTE;
+        }
 
         function atualizarBotoesMusica() {
             document.querySelectorAll('.musica-toggle-btn').forEach(btn => {
@@ -986,6 +994,7 @@
 
         function iniciarMusicaSeAtiva() {
             if (musicaAtiva && musicaFundo.paused) {
+                musicaFundo.volume = VOLUME_MUSICA_AMBIENTE;
                 musicaFundo.play().catch(() => {});
             }
         }
@@ -995,11 +1004,21 @@
             localStorage.setItem('musicaFundoAtiva', musicaAtiva);
             atualizarBotoesMusica();
             if (musicaAtiva) {
+                musicaFundo.volume = VOLUME_MUSICA_AMBIENTE;
                 musicaFundo.play().catch(() => {});
             } else {
                 musicaFundo.pause();
             }
         }
+
+        // Inicia a música ambiente suavemente na primeira interação com a página (se ativa)
+        function habilitarMusicaPrimeiraInteracao() {
+            iniciarMusicaSeAtiva();
+            document.removeEventListener('pointerdown', habilitarMusicaPrimeiraInteracao);
+            document.removeEventListener('keydown', habilitarMusicaPrimeiraInteracao);
+        }
+        document.addEventListener('pointerdown', habilitarMusicaPrimeiraInteracao, { once: true });
+        document.addEventListener('keydown', habilitarMusicaPrimeiraInteracao, { once: true });
 
         // ========== TEMA DIURNO / NOTURNO & ASSISTIVO ==========
         function aplicarTemaSalvo() {
@@ -1081,6 +1100,7 @@
         const speechSynthesisSupported = 'speechSynthesis' in window;
         let falaSegurancaTimer = null;
         let delayFalaTimer = null;
+        let speakStartTimer = null;
         window._utteranceAtual = null;
 
         function cancelarFalaAtual() {
@@ -1092,7 +1112,12 @@
                 clearTimeout(delayFalaTimer);
                 delayFalaTimer = null;
             }
+            if (speakStartTimer) {
+                clearTimeout(speakStartTimer);
+                speakStartTimer = null;
+            }
             window._utteranceAtual = null;
+            ajustarVolumeMusica(false);
             if (speechSynthesisSupported) {
                 try {
                     window.speechSynthesis.cancel();
@@ -1113,12 +1138,12 @@
                     falaSegurancaTimer = null;
                 }
                 window._utteranceAtual = null;
+                ajustarVolumeMusica(false);
                 if (typeof onFinish === 'function') {
                     onFinish();
                 }
             };
 
-            // Tempo máximo de segurança proporcional ao tamanho da frase caso o navegador não dispare onend
             const tempoSeguranca = Math.max(3200, textoLimpo.length * 105 + 1800);
 
             if (!speechSynthesisSupported) {
@@ -1128,30 +1153,43 @@
                 return;
             }
 
-            try {
-                const utterance = new SpeechSynthesisUtterance(textoLimpo);
-                utterance.lang = 'pt-BR';
-                utterance.rate = rate;
-                window._utteranceAtual = utterance;
+            // Pequena folga de 90ms após cancel() para evitar corte ou sobreposição no navegador
+            speakStartTimer = setTimeout(() => {
+                speakStartTimer = null;
+                try {
+                    const utterance = new SpeechSynthesisUtterance(textoLimpo);
+                    utterance.lang = 'pt-BR';
+                    utterance.rate = rate;
+                    window._utteranceAtual = utterance;
 
-                utterance.onend = () => {
-                    finalizarFala();
-                };
+                    utterance.onstart = () => {
+                        ajustarVolumeMusica(true);
+                    };
 
-                utterance.onerror = () => {
-                    finalizarFala();
-                };
+                    utterance.onend = () => {
+                        finalizarFala();
+                    };
 
-                if (typeof onFinish === 'function') {
-                    falaSegurancaTimer = setTimeout(finalizarFala, tempoSeguranca);
+                    utterance.onerror = () => {
+                        finalizarFala();
+                    };
+
+                    if (typeof onFinish === 'function') {
+                        falaSegurancaTimer = setTimeout(finalizarFala, tempoSeguranca);
+                    }
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {
+                    if (typeof onFinish === 'function') {
+                        falaSegurancaTimer = setTimeout(finalizarFala, 2400);
+                    }
                 }
+            }, 90);
+        }
 
-                window.speechSynthesis.speak(utterance);
-            } catch (e) {
-                if (typeof onFinish === 'function') {
-                    falaSegurancaTimer = setTimeout(finalizarFala, 2400);
-                }
-            }
+        function falarPerguntaManual(texto) {
+            pararSomAtual();
+            falar(texto);
         }
 
         let audioCtx = null;
@@ -1239,16 +1277,67 @@
         }
 
         let somAtual = null;
-        function tocarSom(arquivo, tipoReserva = null) {
-            if (!arquivo) return;
+        let introTimer = null;
+
+        function pararSomAtual() {
+            if (introTimer) {
+                clearTimeout(introTimer);
+                introTimer = null;
+            }
+            if (somAtual) {
+                somAtual.onended = null;
+                somAtual.onerror = null;
+                somAtual.pause();
+                somAtual.currentTime = 0;
+                somAtual = null;
+            }
+            ajustarVolumeMusica(false);
+        }
+
+        function tocarSom(arquivo, tipoReserva = null, onEndedCallback = null) {
+            pararSomAtual();
+            if (!arquivo) {
+                if (typeof onEndedCallback === 'function') onEndedCallback();
+                return;
+            }
+
+            let finalizado = false;
+            const concluir = () => {
+                if (finalizado) return;
+                finalizado = true;
+                ajustarVolumeMusica(false);
+                if (typeof onEndedCallback === 'function') {
+                    onEndedCallback();
+                }
+            };
+
             try {
-                if (somAtual) { somAtual.pause(); somAtual.currentTime = 0; }
-                somAtual = new Audio(arquivo);
-                somAtual.play().catch(() => {
+                const audio = new Audio(arquivo);
+                somAtual = audio;
+
+                audio.onplay = () => {
+                    if (onEndedCallback) ajustarVolumeMusica(true);
+                };
+
+                audio.onended = () => {
+                    if (somAtual === audio) somAtual = null;
+                    concluir();
+                };
+
+                audio.onerror = () => {
+                    if (somAtual === audio) somAtual = null;
                     if (tipoReserva) tocarBipReserva(tipoReserva);
+                    concluir();
+                };
+
+                audio.play().catch(() => {
+                    if (somAtual === audio) somAtual = null;
+                    if (tipoReserva) tocarBipReserva(tipoReserva);
+                    concluir();
                 });
             } catch (e) {
                 if (tipoReserva) tocarBipReserva(tipoReserva);
+                concluir();
             }
         }
 
@@ -1407,7 +1496,7 @@
             }
         });
 
-        function renderizarPergunta() {
+        function renderizarPergunta(silenciarFalaInicial = false) {
             limparTimersTransicao();
 
             const questao = questoes[questaoAtual];
@@ -1427,7 +1516,7 @@
             let html = `
                 <div class="pergunta-topo">
                     <div class="pergunta-texto">${questao.pergunta}</div>
-                    <button class="btn-falar" onclick="falar('${textoFala.replace(/'/g, "\\'")}')" title="Ouvir pergunta">🔊</button>
+                    <button class="btn-falar" onclick="falarPerguntaManual('${textoFala.replace(/'/g, "\\'")}')" title="Ouvir pergunta">🔊</button>
                 </div>
                 <div class="figuras-container">`;
 
@@ -1484,7 +1573,9 @@
             document.getElementById('btnAnterior').disabled = questaoAtual === 0;
             document.getElementById('btnProximo').disabled = !jaAcertouEsta || (questaoAtual + 1 >= questoes.length);
 
-            falar(textoFala);
+            if (!silenciarFalaInicial) {
+                falar(textoFala);
+            }
         }
 
         function comemorarDezAcertos(qtdAcertos, callbackContinuar) {
@@ -1532,7 +1623,6 @@
 
             window._acaoPosMarco = callbackContinuar;
 
-            // Fala a mensagem completa da chuva de palmas e só fecha após terminar de falar
             falar(
                 `Parabéns! Chuva de palmas para você! Você já acertou ${qtdAcertos} quantidades! Continue assim!`,
                 0.92,
@@ -1565,6 +1655,7 @@
             const valorCorreto = questao.valor || questao.resposta;
 
             if (respostaDigitada === '') {
+                pararSomAtual();
                 feedback.innerHTML = '🐉 Digite um número no teclado abaixo para responder!';
                 feedback.className = 'feedback incentivo';
                 falar('Digite um número no teclado para responder!');
@@ -1617,8 +1708,6 @@
                     }
                 };
 
-                // Pequena pausa de 200ms para o toque de acerto não cobrir a voz,
-                // e aguarda o término completo da fala antes de avançar
                 delayFalaTimer = setTimeout(() => {
                     delayFalaTimer = null;
                     falar(`${valorFormatado}! ${sortAcerto.texto}`, 0.92, () => {
@@ -1659,23 +1748,30 @@
         function proximaQuestao() {
             if (!acertosPorQuestao[questaoAtual]) return;
             if (questaoAtual + 1 < questoes.length) {
+                pararSomAtual();
                 questaoAtual++;
-                renderizarPergunta();
+                renderizarPergunta(false);
             }
         }
 
         function anteriorQuestao() {
             if (questaoAtual > 0) {
+                pararSomAtual();
                 questaoAtual--;
-                renderizarPergunta();
+                renderizarPergunta(false);
             }
         }
 
         function mostrarVitoria() {
             limparTimersTransicao();
+            pararSomAtual();
             tocarChuvaDePalmas();
             tocarSom('fim_jogo.ogg', 'acerto');
-            falar('Parabéns! Você completou todas as missões do Reino das Quantidades!', 0.9);
+
+            delayFalaTimer = setTimeout(() => {
+                delayFalaTimer = null;
+                falar('Parabéns! Você completou todas as missões do Reino das Quantidades!', 0.9);
+            }, 650);
 
             const vitoriaHtml = `
                 <div class="victory-overlay" id="telaVitoria">
@@ -1696,6 +1792,7 @@
 
         function voltarModalidades() {
             limparTimersTransicao();
+            pararSomAtual();
             const tela = document.getElementById('telaVitoria');
             if (tela) tela.remove();
             const marco = document.getElementById('marcoCelebracao');
@@ -1711,8 +1808,9 @@
         }
 
         function iniciarModalidade(modalidade) {
+            limparTimersTransicao();
+            pararSomAtual();
             iniciarMusicaSeAtiva();
-            tocarSom(`${modalidade}.mp3`);
 
             modalidadeAtual = modalidade;
             questoes = [...exercicios[modalidade]];
@@ -1725,7 +1823,23 @@
             document.getElementById('tituloModoJogo').innerText = NOMES_MODOS[modalidade];
             document.getElementById('areaJogo').style.display = 'flex';
             atualizarBotoesMusica();
-            renderizarPergunta();
+
+            // Renderiza a 1ª questão sem falar simultaneamente com o áudio do modo
+            renderizarPergunta(true);
+
+            const modoIniciado = modalidade;
+            const textoPrimeiraPergunta = questoes[0].fala || questoes[0].pergunta;
+
+            // Toca a abertura do modo (${modalidade}.mp3) e só inicia a pergunta quando terminar
+            tocarSom(`${modalidade}.mp3`, null, () => {
+                if (modalidadeAtual !== modoIniciado || questaoAtual !== 0) return;
+                introTimer = setTimeout(() => {
+                    introTimer = null;
+                    if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
+                        falar(textoPrimeiraPergunta);
+                    }
+                }, 250);
+            });
         }
 
         // ========== INICIALIZAÇÃO ==========
