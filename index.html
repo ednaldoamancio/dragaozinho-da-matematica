@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#ffd180">
+    <meta name="theme-color" id="metaThemeColor" content="#ffd180">
     <title>🐉 Dragãozinho da Matemática</title>
     
     <!-- Favicon e Manifest PWA -->
@@ -54,6 +54,29 @@
             --keypad-bg: linear-gradient(180deg, #16213e 0%, #0f172a 100%);
         }
 
+        /* ==================== TEMA NATALINO (2026) ==================== */
+        body.tema-natal {
+            --bg-gradient: radial-gradient(circle at 50% 0%, #143d30 0%, #0d2822 48%, #08181c 100%);
+            --header-bg: linear-gradient(90deg, #7f1218 0%, #b81d24 50%, #145a32 100%);
+            --card-bg: #102b24;
+            --brown: #fff8eb;
+            --brown-light: #ffd166;
+            --ruled-line: rgba(255, 209, 102, 0.08);
+            --margin-line: rgba(214, 40, 40, 0.38);
+            --track-bg: #3b2316;
+            --track-border: #ffd166;
+            --grid-bg: rgba(16, 43, 36, 0.88);
+            --cell-bg: #13382d;
+            --keypad-bg: linear-gradient(180deg, #12362a 0%, #0b211a 100%);
+        }
+
+        body.tema-natal.dark-mode {
+            --bg-gradient: radial-gradient(circle at 50% 0%, #0c241d 0%, #071614 55%, #040d0e 100%);
+            --header-bg: linear-gradient(90deg, #5c0c12 0%, #8a161e 50%, #0d3d22 100%);
+            --card-bg: #0c211b;
+            --grid-bg: rgba(12, 33, 27, 0.92);
+        }
+
         html, body { height: 100%; }
 
         body {
@@ -99,6 +122,70 @@
 
         @media (max-width: 600px) {
             body::after { display: none; }
+        }
+
+        /* CAMADA DE FLOCOS DE NEVE & LUZES NATALINAS */
+        #neveNatalLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+            display: none;
+        }
+
+        body.tema-natal:not(.assistivo) #neveNatalLayer {
+            display: block;
+        }
+
+        .floco-natal {
+            position: absolute;
+            top: -25px;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(203, 232, 255, 0.9);
+            animation: cairNeveNatal linear infinite;
+            opacity: 0.85;
+        }
+
+        @keyframes cairNeveNatal {
+            0% { transform: translateY(-25px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(22px) rotate(180deg); }
+            100% { transform: translateY(105vh) translateX(-16px) rotate(360deg); }
+        }
+
+        .cordao-natal {
+            display: none;
+            position: relative;
+            z-index: 45;
+            width: 100%;
+            height: 18px;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(8, 24, 20, 0.65);
+            border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+
+        body.tema-natal:not(.assistivo) .cordao-natal {
+            display: flex;
+        }
+
+        .lampada-natal {
+            width: 10px;
+            height: 12px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            animation: piscarNatal 1.5s infinite ease-in-out;
+        }
+
+        .lampada-v { background: #ff4d4d; box-shadow: 0 0 10px #ff3333; }
+        .lampada-d { background: #ffd166; box-shadow: 0 0 10px #ffbe0b; animation-delay: 0.38s; }
+        .lampada-g { background: #38e58c; box-shadow: 0 0 10px #2ec4b6; animation-delay: 0.76s; }
+        .lampada-a { background: #64dfdf; box-shadow: 0 0 10px #4cc9f0; animation-delay: 1.14s; }
+
+        @keyframes piscarNatal {
+            0%, 100% { opacity: 1; transform: scale(1.08); }
+            50% { opacity: 0.3; transform: scale(0.9); }
         }
 
         /* ======= MODO ASSISTIVO (ALTO CONTRASTE) ======= */
@@ -150,6 +237,7 @@
         }
 
         body.dark-mode .header { border-bottom-color: #4dd0e1; }
+        body.tema-natal .header { border-bottom-color: #ffd166; }
 
         .nav-grupo { display: flex; align-items: center; gap: 6px; }
 
@@ -178,11 +266,17 @@
         }
 
         body.dark-mode .btn-home { background: #16213e; border-color: #4dd0e1; }
+        body.tema-natal .btn-home { background: #102b24; border-color: #ffd166; }
 
         .btn-voltar {
             background: #ff7043;
             color: #ffffff;
             border: 2px solid #d84315;
+        }
+
+        body.tema-natal .btn-voltar {
+            background: #d62828;
+            border-color: #ffd166;
         }
 
         .btn-icon {
@@ -203,10 +297,42 @@
         }
 
         body.dark-mode .btn-icon { background: #16213e; border-color: #4dd0e1; }
+        body.tema-natal .btn-icon { background: #102b24; border-color: #ffd166; color: #fff8eb; }
         .btn-icon.musica-ativa { background: #c8e6c9; border-color: #2e7d32; }
         body.dark-mode .btn-icon.musica-ativa { background: #1b5e20; border-color: #69f0ae; }
+        body.tema-natal .btn-icon.musica-ativa { background: #1b6b46; border-color: #ffd166; }
         .btn-icon.musica-erro { background: #ffcdd2; border-color: #c62828; }
         .btn-icon:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Botão de alternância Modo Normal / Modo Natalino */
+        .btn-modo-tema {
+            font-family: 'Fredoka One', cursive;
+            font-size: 12.5px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: 2px solid #2e7d32;
+            background: #ffffff;
+            color: #1b5e20;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s, background 0.3s, color 0.3s;
+        }
+        .btn-modo-tema:active { transform: translateY(2px); box-shadow: none; }
+        body.dark-mode .btn-modo-tema {
+            background: #16213e;
+            border-color: #4dd0e1;
+            color: #4dd0e1;
+        }
+        body.tema-natal .btn-modo-tema {
+            background: linear-gradient(135deg, #d62828, #196f3d);
+            border-color: #ffd166;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
+        }
 
         .titulo-header {
             font-family: 'Patrick Hand', cursive;
@@ -235,9 +361,10 @@
             text-align: center;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 760px) {
             .titulo-header { display: none; }
             .btn-nav { font-size: 12px; padding: 5px 10px; }
+            .btn-modo-tema { font-size: 11.5px; padding: 5px 10px; }
             .btn-home { font-size: 16px; padding: 4px 8px; }
             .btn-icon { width: 33px; height: 33px; font-size: 16px; }
         }
@@ -272,12 +399,38 @@
             border-radius: 22px;
             padding: 14px 22px;
             box-shadow: 0 5px 0 rgba(255, 143, 0, 0.35);
+            position: relative;
         }
 
         body.dark-mode .cabecalho-trilha {
             background: rgba(22, 33, 62, 0.92);
             border-color: #4dd0e1;
             box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        body.tema-natal .cabecalho-trilha {
+            background: rgba(16, 43, 36, 0.92);
+            border-color: #ffd166;
+            box-shadow: 0 6px 0 #7f1218, 0 0 22px rgba(255, 209, 102, 0.25);
+        }
+
+        /* Dragãozinho Noel decorativo no cabeçalho quando em Modo Natalino */
+        .dragao-noel-emblema {
+            display: none;
+            width: 72px;
+            height: 72px;
+            margin: -6px auto 4px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+            animation: balancoNoel 2.8s ease-in-out infinite;
+        }
+
+        body.tema-natal .dragao-noel-emblema {
+            display: block;
+        }
+
+        @keyframes balancoNoel {
+            0%, 100% { transform: rotate(-4deg) translateY(0); }
+            50% { transform: rotate(4deg) translateY(-5px); }
         }
 
         .titulo-reino {
@@ -290,6 +443,7 @@
         }
 
         body.dark-mode .titulo-reino { color: #4dd0e1; text-shadow: none; }
+        body.tema-natal .titulo-reino { color: #ffd166; text-shadow: 2px 2px 0 #7f1218; }
 
         .subtitulo-magico {
             font-family: 'Patrick Hand', cursive;
@@ -322,6 +476,7 @@
             color: var(--brown);
             min-height: 230px;
             user-select: none;
+            position: relative;
         }
 
         .card-etapa.etapa-contar {
@@ -335,6 +490,12 @@
             border-color: #ff7043;
         }
 
+        body.tema-natal .card-etapa.etapa-contar {
+            background: linear-gradient(160deg, #7f1218 0%, #4a0b10 100%);
+            border-color: #ffd166;
+            box-shadow: 0 8px 0 #38070a, 0 0 18px rgba(255, 209, 102, 0.2);
+        }
+
         .card-etapa.etapa-quantificar {
             border: 4px solid #2e7d32;
             box-shadow: 0 8px 0 #1b5e20;
@@ -344,6 +505,26 @@
         body.dark-mode .card-etapa.etapa-quantificar {
             background: linear-gradient(180deg, #163329 0%, #1d4738 100%);
             border-color: #69f0ae;
+        }
+
+        body.tema-natal .card-etapa.etapa-quantificar {
+            background: linear-gradient(160deg, #145a32 0%, #0b331d 100%);
+            border-color: #ffd166;
+            box-shadow: 0 8px 0 #072112, 0 0 18px rgba(255, 209, 102, 0.2);
+        }
+
+        /* Filete de neve no topo dos cards no Modo Natalino */
+        body.tema-natal .card-etapa::before,
+        body.tema-natal .card-fase::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 18px;
+            right: 18px;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), rgba(203, 232, 255, 0.95), rgba(255, 255, 255, 0.92), transparent);
+            pointer-events: none;
         }
 
         .card-etapa:hover { transform: translateY(-5px); }
@@ -360,6 +541,8 @@
 
         .etapa-contar .badge-etapa { background: #e65100; }
         .etapa-quantificar .badge-etapa { background: #2e7d32; }
+        body.tema-natal .etapa-contar .badge-etapa { background: #d62828; border: 1px solid #ffd166; }
+        body.tema-natal .etapa-quantificar .badge-etapa { background: #1e8449; border: 1px solid #ffd166; }
 
         .emoji-etapa {
             font-size: clamp(48px, 9vw, 64px);
@@ -415,6 +598,12 @@
             box-shadow: 0 3px 0 #006064;
         }
 
+        body.tema-natal .btn-voltar-etapas {
+            background: #d62828;
+            border-color: #ffd166;
+            box-shadow: 0 3px 0 #7f1218;
+        }
+
         .btn-voltar-etapas:active { transform: translateY(2px); box-shadow: none; }
 
         .fases-grid {
@@ -441,10 +630,18 @@
             min-height: 155px;
             width: 100%;
             user-select: none;
+            position: relative;
         }
 
         body.dark-mode .card-fase { background: var(--card-bg); }
+        body.tema-natal .card-fase {
+            background: linear-gradient(155deg, #13382d 0%, #0d241e 100%);
+            border-color: #ffd166;
+            box-shadow: 0 6px 0 #7f1218, 0 0 16px rgba(255, 209, 102, 0.16);
+        }
+
         .card-fase:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--phase-color, var(--turquoise)); }
+        body.tema-natal .card-fase:hover { box-shadow: 0 10px 0 #7f1218, 0 0 24px rgba(255, 209, 102, 0.38); }
         .card-fase:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--phase-color, var(--turquoise)); }
 
         .emoji-fase { font-size: clamp(34px, 8vw, 44px); display: block; line-height: 1.1; }
@@ -461,6 +658,11 @@
             padding: 4px 14px;
             border-radius: 50px;
             white-space: nowrap;
+        }
+
+        body.tema-natal .range-fase {
+            background: #d62828;
+            border: 1px solid #ffd166;
         }
 
         /* ÁREA DO JOGO DA ETAPA 1 */
@@ -505,6 +707,7 @@
         }
 
         body.dark-mode .game-header { border-bottom-color: #4dd0e1; }
+        body.tema-natal .game-header { border-bottom-color: #ffd166; }
 
         .dragons-area {
             position: relative;
@@ -527,10 +730,17 @@
             box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
         }
 
+        body.tema-natal .dragons-area {
+            background: linear-gradient(180deg, #0d1f3c 0%, #1c3d6e 52%, #e8f4f8 52%, #cbe3ee 100%);
+            border-color: #ffd166;
+            box-shadow: 0 4px 0 #7f1218;
+        }
+
         .dragon-player { position: relative; transition: margin-left 0.7s ease-out; z-index: 5; }
         .dragon-player img { width: 110px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
         .dragon-cave { text-align: center; z-index: 5; }
         .cave-img { width: 120px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); border-radius: 12px; border: 3px solid #5d4037; }
+        body.tema-natal .cave-img { border-color: #ffd166; }
 
         .path-line {
             position: absolute;
@@ -561,6 +771,11 @@
             box-shadow: 0 0 10px rgba(255, 234, 0, 0.85);
         }
 
+        body.tema-natal .path-fill {
+            background: linear-gradient(90deg, #d62828 0%, #ffd166 55%, #2ec46b 100%);
+            border-color: #ffffff;
+        }
+
         .progress-container {
             position: relative;
             z-index: 10;
@@ -577,10 +792,13 @@
         }
 
         body.dark-mode .progress-container { background: #16213e; border-color: #4dd0e1; }
+        body.tema-natal .progress-container { background: #102b24; border-color: #ffd166; }
         .progress-text { font-family: 'Fredoka One', cursive; font-size: 14px; color: var(--brown); }
         .progress-bar { flex: 1; height: 14px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 10px; overflow: hidden; min-width: 100px; }
         body.dark-mode .progress-bar { background: #263238; border-color: #4dd0e1; }
+        body.tema-natal .progress-bar { background: #091a15; border-color: #ffd166; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, #00c853, #ff9100); transition: width 0.5s ease; }
+        body.tema-natal .progress-fill { background: linear-gradient(90deg, #d62828, #ffd166, #2ec46b); }
 
         .numero-atual-msg {
             position: relative;
@@ -599,6 +817,7 @@
         }
 
         body.dark-mode .numero-atual-msg { background: linear-gradient(90deg, #00838f, #00acc1); border-color: #4dd0e1; }
+        body.tema-natal .numero-atual-msg { background: linear-gradient(90deg, #b81d24, #d62828); border-color: #ffd166; box-shadow: 0 3px 0 #5c0c12; }
 
         .numbers-grid {
             position: relative;
@@ -617,6 +836,7 @@
         }
 
         body.dark-mode .numbers-grid { border-color: #4dd0e1; }
+        body.tema-natal .numbers-grid { border-color: #ffd166; }
 
         .number-cell {
             aspect-ratio: 1;
@@ -634,6 +854,7 @@
         }
 
         body.dark-mode .number-cell { border-color: #4dd0e1; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
+        body.tema-natal .number-cell { border-color: #ffd166; box-shadow: 0 3px 0 #091a15; }
 
         .number-cell.completed {
             background: linear-gradient(145deg, #2e7d32, #43a047);
@@ -641,6 +862,11 @@
             color: #ffffff;
             transform: scale(0.95);
             font-size: clamp(20px, 4vw, 30px) !important;
+        }
+
+        body.tema-natal .number-cell.completed {
+            background: linear-gradient(145deg, #196f3d, #2ec46b);
+            border-color: #ffd166;
         }
 
         .number-cell.current {
@@ -653,6 +879,12 @@
         }
 
         body.dark-mode .number-cell.current { background: #00acc1; color: #ffffff; border-color: #ffffff; }
+        body.tema-natal .number-cell.current {
+            background: linear-gradient(145deg, #d62828, #b81d24);
+            color: #ffffff;
+            border-color: #ffd166;
+            box-shadow: 0 0 14px rgba(255, 209, 102, 0.7);
+        }
         .number-cell.error { background: var(--erro); color: white; animation: shake 0.3s ease-in-out; }
 
         @keyframes shake {
@@ -674,6 +906,7 @@
         }
 
         body.dark-mode .keypad-container { border-top-color: #4dd0e1; }
+        body.tema-natal .keypad-container { border-top-color: #ffd166; }
 
         .keypad-btn {
             background: linear-gradient(180deg, #ffffff 0%, #fff3cd 100%);
@@ -698,6 +931,13 @@
             box-shadow: 0 4px 0 #00838f;
         }
 
+        body.tema-natal .keypad-btn {
+            background: linear-gradient(180deg, #b81d24 0%, #7f1218 100%);
+            color: #fff8eb;
+            border-color: #ffd166;
+            box-shadow: 0 4px 0 #4a080c;
+        }
+
         .keypad-btn:active { transform: translateY(3px); box-shadow: none; background: #00acc1; color: #ffffff; }
 
         .keypad-btn.btn-apagar {
@@ -707,6 +947,12 @@
             grid-column: span 5;
             font-size: clamp(16px, 4vw, 20px);
             box-shadow: 0 4px 0 #bf360c;
+        }
+
+        body.tema-natal .keypad-btn.btn-apagar {
+            background: linear-gradient(180deg, #2ec46b 0%, #196f3d 100%);
+            border-color: #ffd166;
+            box-shadow: 0 4px 0 #0d3d22;
         }
 
         .victory-overlay {
@@ -734,8 +980,11 @@
             box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
         }
 
+        body.tema-natal .victory-card { border-color: #ffd166; }
+
         .victory-card h2 { font-family: 'Fredoka One', cursive; font-size: 34px; color: #e65100; margin-bottom: 10px; }
         body.dark-mode .victory-card h2 { color: #4dd0e1; }
+        body.tema-natal .victory-card h2 { color: #ffd166; }
 
         .btn-reiniciar {
             background: var(--verde-dragao);
@@ -794,13 +1043,17 @@
 
     <div id="avisoAudio"></div>
 
+    <!-- Camada de Flocos de Neve (Modo Natalino) -->
+    <div id="neveNatalLayer" aria-hidden="true"></div>
+
     <header class="header">
         <div class="nav-grupo">
             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
             <a href="https://letramento-vogais.vercel.app/numeros.html" class="btn-nav btn-voltar">⬅️ Números</a>
         </div>
-        <span class="titulo-header">🐉 Dragãozinho da Matemática</span>
+        <span class="titulo-header" id="headerTituloPrincipal">🐉 Dragãozinho da Matemática</span>
         <div class="nav-grupo">
+            <button type="button" class="btn-modo-tema btn-toggle-natal" onclick="toggleModoNatalino()" title="Alternar entre Modo Normal e Modo Natalino">🎄 Natal</button>
             <button class="btn-icon musica-toggle-btn" onclick="toggleMusica()" title="Música de Fundo">🎵</button>
             <button class="btn-icon" id="btnAssistivo" title="Modo Alto Contraste">👁️</button>
             <button class="btn-icon" id="btnFullscreen" title="Tela Cheia">⛶</button>
@@ -808,25 +1061,49 @@
         </div>
     </header>
 
+    <!-- Cordão de luzes piscantes (Modo Natalino) -->
+    <div class="cordao-natal" id="cordaoNatalMenu" aria-hidden="true"></div>
+
     <div class="container" id="mainContainer">
         <!-- TELA INICIAL COM APENAS DOIS BOTÕES: ETAPA 1 E ETAPA 2 -->
         <div id="telaEtapas" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
             <div class="cabecalho-trilha">
-                <h1 class="titulo-reino">🐉 Dragãozinho da Matemática</h1>
-                <p class="subtitulo-magico">Escolha a etapa da sua aventura! ✨</p>
+                <!-- Ilustração SVG do Dragãozinho de Natal (exibida apenas no Modo Natalino) -->
+                <svg class="dragao-noel-emblema" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M22,58 Q6,44 18,34 Q28,44 30,54 Z" fill="#ffd166"/>
+                    <path d="M78,58 Q94,44 82,34 Q72,44 70,54 Z" fill="#ffd166"/>
+                    <circle cx="50" cy="68" r="20" fill="#2d9d62"/>
+                    <ellipse cx="50" cy="70" rx="11" ry="13" fill="#a8e6cf"/>
+                    <circle cx="50" cy="46" r="17" fill="#38b873"/>
+                    <circle cx="43" cy="45" r="3.8" fill="#fff"/>
+                    <circle cx="57" cy="45" r="3.8" fill="#fff"/>
+                    <circle cx="44" cy="45" r="1.9" fill="#111"/>
+                    <circle cx="58" cy="45" r="1.9" fill="#111"/>
+                    <path d="M44,52 Q50,57 56,52" stroke="#103b24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <rect x="34" y="58" width="32" height="7" rx="3.5" fill="#d62828"/>
+                    <rect x="41" y="58" width="5" height="7" fill="#fff"/>
+                    <rect x="53" y="58" width="5" height="7" fill="#fff"/>
+                    <path d="M58,63 L65,77 L57,78 L53,64 Z" fill="#d62828"/>
+                    <path d="M33,33 Q48,10 72,26 Q60,30 56,33 Z" fill="#d62828"/>
+                    <rect x="31" y="30" width="38" height="7" rx="3.5" fill="#ffffff"/>
+                    <circle cx="73" cy="27" r="5" fill="#ffffff"/>
+                </svg>
+
+                <h1 class="titulo-reino" id="tituloReinoMenu">🐉 Dragãozinho da Matemática</h1>
+                <p class="subtitulo-magico" id="subtituloReinoMenu">Escolha a etapa da sua aventura! ✨</p>
             </div>
 
             <div class="etapas-grid">
                 <button type="button" class="card-etapa etapa-contar" onclick="abrirEtapa1()">
                     <span class="badge-etapa">Etapa 1</span>
-                    <span class="emoji-etapa">🔢🐉</span>
+                    <span class="emoji-etapa" id="emojiEtapa1">🔢🐉</span>
                     <div class="titulo-etapa">Contar</div>
                     <p class="desc-etapa">Siga a sequência dos números de 0 a 299 até a caverna!</p>
                 </button>
 
                 <a href="quantidades.html" class="card-etapa etapa-quantificar">
                     <span class="badge-etapa">Etapa 2</span>
-                    <span class="emoji-etapa">🥚🏰</span>
+                    <span class="emoji-etapa" id="emojiEtapa2">🥚🏰</span>
                     <div class="titulo-etapa">Quantificar</div>
                     <p class="desc-etapa">Associe números a ovos, cestas e somas mágicas!</p>
                 </a>
@@ -838,10 +1115,10 @@
             <div class="cabecalho-trilha" style="margin-bottom: 14px;">
                 <div class="barra-topo-fases">
                     <button type="button" class="btn-voltar-etapas" onclick="voltarParaEtapas()">⬅️ Voltar às Etapas</button>
-                    <span style="font-family: 'Fredoka One', cursive; font-size: 15px; color: #e65100;">Etapa 1 • Sequência Numérica</span>
+                    <span id="labelSubEtapa1" style="font-family: 'Fredoka One', cursive; font-size: 15px; color: #e65100;">Etapa 1 • Sequência Numérica</span>
                 </div>
-                <h2 class="titulo-reino">🐉 Trilha dos Números</h2>
-                <p class="subtitulo-magico">Escolha uma fase e ajude o dragãozinho a chegar até a mamãe! 🏰✨</p>
+                <h2 class="titulo-reino" id="tituloTrilhaFases">🐉 Trilha dos Números</h2>
+                <p class="subtitulo-magico" id="subtituloTrilhaFases">Escolha uma fase e ajude o dragãozinho a chegar até a mamãe! 🏰✨</p>
             </div>
 
             <div class="fases-grid" id="fasesGrid"></div>
@@ -849,6 +1126,103 @@
     </div>
 
     <script>
+        // ========== MODO NORMAL vs MODO NATALINO (2026) ==========
+        let modoNatalino = localStorage.getItem('modoNatalQuantidades') === 'true';
+
+        function inicializarDecoracaoNatal() {
+            const neveLayer = document.getElementById('neveNatalLayer');
+            if (neveLayer && neveLayer.children.length === 0) {
+                const simbolos = ['❄', '❅', '❆', '•'];
+                for (let i = 0; i < 26; i++) {
+                    const floco = document.createElement('span');
+                    floco.className = 'floco-natal';
+                    floco.textContent = simbolos[i % simbolos.length];
+                    floco.style.left = (Math.random() * 100) + '%';
+                    floco.style.fontSize = (Math.random() * 12 + 10) + 'px';
+                    floco.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                    floco.style.animationDelay = (-Math.random() * 12) + 's';
+                    neveLayer.appendChild(floco);
+                }
+            }
+
+            ['cordaoNatalMenu', 'cordaoNatalJogo'].forEach(id => {
+                const cordao = document.getElementById(id);
+                if (!cordao) return;
+                const classes = ['lampada-v', 'lampada-d', 'lampada-g', 'lampada-a'];
+                const qtd = Math.max(14, Math.floor(window.innerWidth / 52));
+                cordao.innerHTML = '';
+                for (let i = 0; i < qtd; i++) {
+                    const lamp = document.createElement('span');
+                    lamp.className = 'lampada-natal ' + classes[i % classes.length];
+                    cordao.appendChild(lamp);
+                }
+            });
+        }
+
+        function aplicarModoNatalino() {
+            document.body.classList.toggle('tema-natal', modoNatalino);
+
+            document.querySelectorAll('.btn-toggle-natal').forEach(btn => {
+                btn.textContent = modoNatalino ? '🐉 Normal' : '🎄 Natal';
+                btn.title = modoNatalino ? 'Voltar ao Modo Normal' : 'Ativar Modo Natalino 2026';
+            });
+
+            const metaTheme = document.getElementById('metaThemeColor');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', modoNatalino ? '#b81d24' : '#ffd180');
+            }
+
+            const headerTitulo = document.getElementById('headerTituloPrincipal');
+            const tituloReino = document.getElementById('tituloReinoMenu');
+            const subtituloReino = document.getElementById('subtituloReinoMenu');
+            const labelSubEtapa1 = document.getElementById('labelSubEtapa1');
+            const tituloTrilhaFases = document.getElementById('tituloTrilhaFases');
+            const subtituloTrilhaFases = document.getElementById('subtituloTrilhaFases');
+            const emojiEtapa1 = document.getElementById('emojiEtapa1');
+            const emojiEtapa2 = document.getElementById('emojiEtapa2');
+
+            if (modoNatalino) {
+                if (headerTitulo) headerTitulo.textContent = '🎄 Dragãozinho da Matemática • Natal 2026';
+                if (tituloReino) tituloReino.textContent = '🎄 Dragãozinho da Matemática 🎅';
+                if (subtituloReino) subtituloReino.textContent = 'Escolha a etapa da sua aventura natalina mágica! 🎁❄️✨';
+                if (labelSubEtapa1) {
+                    labelSubEtapa1.textContent = '❄️ Etapa 1 • Trilha Natalina 2026';
+                    labelSubEtapa1.style.color = '#ffd166';
+                }
+                if (tituloTrilhaFases) tituloTrilhaFases.textContent = '🎄 Trilha Natalina dos Números';
+                if (subtituloTrilhaFases) subtituloTrilhaFases.textContent = 'Escolha uma fase e guie o Dragãozinho Noel pela neve até a caverna! 🎅🏰✨';
+                if (emojiEtapa1) emojiEtapa1.textContent = '🎄🐉';
+                if (emojiEtapa2) emojiEtapa2.textContent = '🎁🥚';
+            } else {
+                if (headerTitulo) headerTitulo.textContent = '🐉 Dragãozinho da Matemática';
+                if (tituloReino) tituloReino.textContent = '🐉 Dragãozinho da Matemática';
+                if (subtituloReino) subtituloReino.textContent = 'Escolha a etapa da sua aventura! ✨';
+                if (labelSubEtapa1) {
+                    labelSubEtapa1.textContent = 'Etapa 1 • Sequência Numérica';
+                    labelSubEtapa1.style.color = '#e65100';
+                }
+                if (tituloTrilhaFases) tituloTrilhaFases.textContent = '🐉 Trilha dos Números';
+                if (subtituloTrilhaFases) subtituloTrilhaFases.textContent = 'Escolha uma fase e ajude o dragãozinho a chegar até a mamãe! 🏰✨';
+                if (emojiEtapa1) emojiEtapa1.textContent = '🔢🐉';
+                if (emojiEtapa2) emojiEtapa2.textContent = '🥚🏰';
+            }
+        }
+
+        function toggleModoNatalino() {
+            modoNatalino = !modoNatalino;
+            localStorage.setItem('modoNatalQuantidades', modoNatalino);
+            aplicarModoNatalino();
+
+            if (modoNatalino && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 70,
+                    origin: { y: 0.4 },
+                    colors: ['#d62828', '#2ec46b', '#ffd166', '#ffffff']
+                });
+            }
+        }
+
         const GAME_PHASES = [
             { id: 1, start: 0, end: 49, color: '#0097a7', bgTint: '#e0f7fa', badgeText: '#ffffff' },
             { id: 2, start: 50, end: 99, color: '#1565c0', bgTint: '#e3f2fd', badgeText: '#ffffff' },
@@ -1100,6 +1474,8 @@
             tocarTrilha('inicial');
 
             montarLayoutJogo();
+            inicializarDecoracaoNatal();
+            aplicarModoNatalino();
             atualizarBotoesMusica();
             atualizarEstadoJogo();
         }
@@ -1122,13 +1498,16 @@
                             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
                             <button class="btn-nav btn-voltar" onclick="voltarMenu()">⬅️ Fases</button>
                         </div>
-                        <span class="titulo-header">🐉 Fase ${faseState.ativa.id} (${faseState.ativa.start} a ${faseState.ativa.end})</span>
+                        <span class="titulo-header">${modoNatalino ? '🎄' : '🐉'} Fase ${faseState.ativa.id} (${faseState.ativa.start} a ${faseState.ativa.end})</span>
                         <div class="nav-grupo">
+                            <button type="button" class="btn-modo-tema btn-toggle-natal" onclick="toggleModoNatalino()" title="Alternar entre Modo Normal e Modo Natalino">${modoNatalino ? '🐉 Normal' : '🎄 Natal'}</button>
                             <button class="btn-icon musica-toggle-btn ${musicaAtiva ? 'musica-ativa' : ''}" onclick="toggleMusica()" title="Música de Fundo">${musicaAtiva ? '🎵' : '🔇'}</button>
                             <button class="btn-icon" onclick="toggleAssistivo()" title="Modo Alto Contraste">👁️</button>
                             <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()" title="Alternar modo de leitura">${isDark ? '☀️' : '🌙'}</button>
                         </div>
                     </div>
+
+                    <div class="cordao-natal" id="cordaoNatalJogo" aria-hidden="true"></div>
                     
                     <div class="dragons-area">
                         <div class="path-line"></div>
@@ -1266,7 +1645,10 @@
             
             var duration = 5 * 1000;
             var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 300 };
+            var coresConfete = modoNatalino
+                ? ['#d62828', '#2ec46b', '#ffd166', '#ffffff']
+                : ['#ff8f00', '#ff5722', '#2e7d32', '#00acc1', '#ffd600'];
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 300, colors: coresConfete };
 
             var interval = setInterval(function() {
                 var timeLeft = animationEnd - Date.now();
@@ -1279,7 +1661,7 @@
             const vitoriaHtml = `
                 <div class="victory-overlay" id="victoryOverlay">
                     <div class="victory-card">
-                        <span style="font-size: 72px;">🏆🐲✨</span>
+                        <span style="font-size: 72px;">${modoNatalino ? '🎄🐉🎅' : '🏆🐲✨'}</span>
                         <h2>Fantástico!</h2>
                         <h3 style="margin-bottom: 18px;">Você completou a Fase ${faseState.ativa.id}!</h3>
                         <button class="btn-reiniciar" onclick="fecharOverlayVitoria(); iniciarFase(${faseState.ativa.id - 1})">🔄 Jogar Novamente</button>
@@ -1311,7 +1693,9 @@
         }
 
         window.onload = function() {
+            inicializarDecoracaoNatal();
             aplicarTemaSalvo();
+            aplicarModoNatalino();
             atualizarBotoesMusica();
             if (localStorage.getItem('modoAssistivo') === 'true') {
                 document.body.classList.add('assistivo');
@@ -1332,6 +1716,8 @@
                 }
             });
         };
+
+        window.addEventListener('resize', inicializarDecoracaoNatal);
     </script>
 </body>
 </html>
