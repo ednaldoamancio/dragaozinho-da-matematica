@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Dragãozinho da Matemática - Soma e Subtração</title>
   <style>
     :root {
@@ -33,34 +33,41 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
-      transition: background-color 0.3s, color 0.3s;
+      padding: 10px 12px;
+      gap: 8px;
     }
 
     .topbar {
       width: 100%;
-      max-width: 720px;
+      max-width: 900px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      flex-shrink: 0;
     }
 
     .badge {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     .theme-btn {
@@ -68,53 +75,96 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
     .card {
       width: 100%;
-      max-width: 720px;
+      max-width: 900px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 12px 14px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      gap: 8px;
+    }
+
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .question-box {
       text-align: center;
-      margin-bottom: 14px;
+      flex-shrink: 0;
     }
 
     .operation-text {
-      font-size: 2.3rem;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
       font-weight: 900;
       letter-spacing: 1px;
-      margin: 4px 0;
+      margin: 0;
+      line-height: 1.1;
     }
 
     .hint-text {
       color: var(--muted);
-      font-size: 0.98rem;
-      margin: 0;
+      font-size: clamp(0.8rem, 2.1vw, 0.95rem);
+      margin: 3px 0 0;
+      line-height: 1.25;
     }
 
-    /* Área visual dos ovos */
+    /* Área visual dos ovos: ocupa todo o espaço livre sem scroll */
     .visual-area {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
       background: var(--slot-bg);
       border: 2px dashed var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      min-height: 150px;
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Container interno que será redimensionado via CSS/JS */
+    .visual-content {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      width: 100%;
+      transform-origin: center center;
     }
 
     .group-block {
@@ -122,19 +172,19 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 14px;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.03);
-      min-width: 110px;
+      max-width: 100%;
     }
 
     .op-symbol {
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 900;
       color: var(--accent);
-      padding: 0 6px;
+      padding: 0 4px;
     }
 
     .egg-item {
@@ -143,29 +193,31 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
-      padding: 4px;
+      border-radius: 10px;
+      padding: 3px;
       transition: transform 0.2s, opacity 0.25s, box-shadow 0.2s;
       user-select: none;
     }
 
     .egg-item img {
-      width: 56px;
-      height: 56px;
+      width: var(--egg-u, 52px);
+      height: var(--egg-u, 52px);
       object-fit: contain;
       pointer-events: none;
+      display: block;
     }
 
     .egg-item.dezena img {
-      width: 72px;
-      height: 72px;
+      width: var(--egg-d, 68px);
+      height: var(--egg-d, 68px);
     }
 
     .egg-label {
-      font-size: 0.72rem;
+      font-size: calc(var(--egg-u, 52px) * 0.24);
       font-weight: 700;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 1px;
+      line-height: 1;
     }
 
     /* Destaque para itens clicáveis na subtração */
@@ -183,14 +235,14 @@
     .egg-item.to-subtract::after {
       content: "✕";
       position: absolute;
-      top: -6px;
-      right: -6px;
+      top: -5px;
+      right: -5px;
       background: var(--danger);
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 900;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -199,36 +251,39 @@
 
     .egg-item.removed {
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.3);
       pointer-events: none;
       width: 0;
+      height: 0;
       padding: 0;
       margin: 0;
       overflow: hidden;
+      border: none;
     }
 
     @keyframes pulse-remove {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
-      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
     }
 
     /* Campo de interrogação na soma */
     .target-add-box {
       border: 2px dashed var(--accent);
       background: rgba(16, 185, 129, 0.08);
-      min-width: 140px;
-      min-height: 92px;
-      padding: 10px;
-      border-radius: 14px;
+      min-width: 90px;
+      min-height: 64px;
+      padding: 8px;
+      border-radius: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      max-width: 100%;
     }
 
     .q-mark {
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 900;
       color: var(--accent);
     }
@@ -238,20 +293,21 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .add-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--slot-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 14px;
+      border-radius: 10px;
+      padding: 6px 12px;
       font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: transform 0.15s, border-color 0.2s;
     }
@@ -262,8 +318,8 @@
     }
 
     .add-btn img {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       object-fit: contain;
     }
 
@@ -276,17 +332,18 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .answer-input {
-      width: 120px;
-      font-size: 1.6rem;
+      width: 105px;
+      font-size: 1.4rem;
       font-weight: 800;
       text-align: center;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 8px;
+      border-radius: 10px;
       border: 2px solid var(--border);
       background: var(--slot-bg);
       color: var(--text);
@@ -301,9 +358,9 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 13px 24px;
-      font-size: 1.1rem;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
@@ -316,37 +373,14 @@
     .feedback {
       text-align: center;
       font-weight: 800;
-      font-size: 1.08rem;
-      margin-top: 14px;
-      min-height: 26px;
+      font-size: 0.95rem;
+      min-height: 20px;
+      flex-shrink: 0;
+      line-height: 1.2;
     }
 
     .feedback.ok { color: #10b981; }
     .feedback.err { color: #f59e0b; }
-
-    .mode-switch {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
   </style>
 </head>
 <body>
@@ -368,8 +402,10 @@
       <p class="hint-text" id="hintText"></p>
     </div>
 
-    <!-- Área visual com os ovos -->
-    <div class="visual-area" id="visualArea"></div>
+    <!-- Área visual sem rolagem com auto-ajuste -->
+    <div class="visual-area" id="visualArea">
+      <div class="visual-content" id="visualContent"></div>
+    </div>
 
     <!-- Botões opcionais (exibidos apenas na soma) -->
     <div class="add-controls" id="addControls" style="display: none;">
@@ -399,11 +435,10 @@
   </div>
 
   <script>
-    // Estado do jogo
-    let gameMode = "misto"; // "misto" | "sub" | "soma"
+    let gameMode = "misto";
     let score = 0;
     let current = {
-      type: "sub", // "sub" ou "soma"
+      type: "sub",
       a: 55,
       b: 3,
       answer: 52,
@@ -414,13 +449,13 @@
 
     const elOperation = document.getElementById("operationText");
     const elHint = document.getElementById("hintText");
-    const elVisual = document.getElementById("visualArea");
+    const elVisualArea = document.getElementById("visualArea");
+    const elVisualContent = document.getElementById("visualContent");
     const elAddControls = document.getElementById("addControls");
     const elInput = document.getElementById("answerInput");
     const elFeedback = document.getElementById("feedback");
     const elScore = document.getElementById("score");
 
-    // Alternar tema claro/escuro
     document.getElementById("themeToggle").addEventListener("click", function () {
       document.body.classList.toggle("light-mode");
       this.textContent = document.body.classList.contains("light-mode")
@@ -428,7 +463,6 @@
         : "☀️ Modo Claro";
     });
 
-    // Troca de modo (Misto, Subtração, Soma)
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
@@ -438,7 +472,40 @@
       });
     });
 
-    // Utilitário para criar imagem de 10 ovos ou 1 ovo
+    // Ajusta automaticamente o tamanho das imagens para que TUDO caiba na tela sem scroll
+    function fitVisualElements() {
+      const areaW = elVisualArea.clientWidth - 16;
+      const areaH = elVisualArea.clientHeight - 16;
+      if (areaW <= 0 || areaH <= 0) return;
+
+      // Começa com um tamanho confortável e vai reduzindo se passar da altura/largura
+      let sizeU = 60;
+      const minSizeU = 22;
+
+      elVisualContent.style.setProperty("--egg-u", sizeU + "px");
+      elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.28) + "px");
+
+      while (
+        sizeU > minSizeU &&
+        (elVisualContent.scrollHeight > areaH || elVisualContent.scrollWidth > areaW)
+      ) {
+        sizeU -= 2;
+        elVisualContent.style.setProperty("--egg-u", sizeU + "px");
+        elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.28) + "px");
+      }
+
+      // Garantia extra caso ainda passe por alguns pixels em telas muito pequenas
+      elVisualContent.style.transform = "scale(1)";
+      const contentH = elVisualContent.scrollHeight;
+      const contentW = elVisualContent.scrollWidth;
+      if (contentH > areaH || contentW > areaW) {
+        const scale = Math.min(areaW / contentW, areaH / contentH);
+        elVisualContent.style.transform = `scale(${Math.max(scale, 0.35)})`;
+      }
+    }
+
+    window.addEventListener("resize", () => requestAnimationFrame(fitVisualElements));
+
     function createEggEl(value, options = {}) {
       const div = document.createElement("div");
       const isDezena = value === 10;
@@ -448,6 +515,7 @@
       const img = document.createElement("img");
       img.src = isDezena ? "10_ovos.png" : "1_ovo.png";
       img.alt = isDezena ? "10 ovos" : "1 ovo";
+      img.addEventListener("load", () => requestAnimationFrame(fitVisualElements));
 
       const label = document.createElement("span");
       label.className = "egg-label";
@@ -458,7 +526,6 @@
       return div;
     }
 
-    // Gera uma nova pergunta aleatória
     function generateQuestion() {
       elFeedback.textContent = "";
       elFeedback.className = "feedback";
@@ -472,9 +539,8 @@
       }
 
       if (type === "sub") {
-        // Exemplo: 55 - 3 ou 46 - 12 (garante resultado >= 0)
-        const a = Math.floor(Math.random() * 45) + 15; // 15 a 59
-        const b = Math.floor(Math.random() * Math.min(18, a - 1)) + 1; // 1 a 18
+        const a = Math.floor(Math.random() * 45) + 15;
+        const b = Math.floor(Math.random() * Math.min(18, a - 1)) + 1;
         current = {
           type: "sub",
           a,
@@ -486,9 +552,8 @@
         };
         renderSubtraction();
       } else {
-        // Soma: sempre exibimos o maior valor na esquerda
-        const n1 = Math.floor(Math.random() * 35) + 10; // 10 a 44
-        const n2 = Math.floor(Math.random() * 20) + 2;  // 2 a 21
+        const n1 = Math.floor(Math.random() * 35) + 10;
+        const n2 = Math.floor(Math.random() * 20) + 2;
         const maior = Math.max(n1, n2);
         const menor = Math.min(n1, n2);
         current = {
@@ -503,37 +568,30 @@
         renderAddition();
       }
 
+      requestAnimationFrame(fitVisualElements);
       elInput.focus();
     }
 
-    // Renderiza a SUBTRAÇÃO com os itens exatos destacados para clique
     function renderSubtraction() {
       elAddControls.style.display = "none";
       elOperation.textContent = `${current.a} - ${current.b} = ?`;
       elHint.textContent = `Opcional: toque nos ${current.b} ovos marcados em vermelho para subtrair, ou digite a resposta direto.`;
 
-      elVisual.innerHTML = "";
+      elVisualContent.innerHTML = "";
 
-      // Decompõe o restante (o que fica) em dezenas e unidades
       const remain = current.a - current.b;
       const remainTens = Math.floor(remain / 10);
       const remainUnits = remain % 10;
 
-      // Decompõe o valor a ser subtraído (o que sai) em dezenas e unidades
       const subTens = Math.floor(current.b / 10);
       const subUnits = current.b % 10;
 
       const groupKeep = document.createElement("div");
       groupKeep.className = "group-block";
 
-      for (let i = 0; i < remainTens; i++) {
-        groupKeep.appendChild(createEggEl(10));
-      }
-      for (let i = 0; i < remainUnits; i++) {
-        groupKeep.appendChild(createEggEl(1));
-      }
+      for (let i = 0; i < remainTens; i++) groupKeep.appendChild(createEggEl(10));
+      for (let i = 0; i < remainUnits; i++) groupKeep.appendChild(createEggEl(1));
 
-      // Itens destacados para subtrair (somente estes podem ser clicados)
       for (let i = 0; i < subTens; i++) {
         const el = createEggEl(10, { toSubtract: true });
         el.addEventListener("click", () => handleSubtractClick(el, 10));
@@ -545,7 +603,8 @@
         groupKeep.appendChild(el);
       }
 
-      elVisual.appendChild(groupKeep);
+      elVisualContent.appendChild(groupKeep);
+      requestAnimationFrame(fitVisualElements);
     }
 
     function handleSubtractClick(el, value) {
@@ -559,19 +618,19 @@
       if (faltam > 0) {
         elHint.textContent = `Muito bem! Faltam retirar ${faltam} ovos marcados.`;
       } else {
-        elHint.textContent = `Pronto! Você retirou os ${current.toRemoveTotal} ovos. Agora conte os que ficaram e digite o valor.`;
+        elHint.textContent = `Pronto! Você retirou os ${current.toRemoveTotal} ovos. Conte os que ficaram e digite o valor.`;
       }
+
+      setTimeout(() => requestAnimationFrame(fitVisualElements), 220);
     }
 
-    // Renderiza a SOMA com o maior valor + campo "?"
     function renderAddition() {
       elAddControls.style.display = "flex";
       elOperation.textContent = `${current.a} + ${current.b} = ?`;
-      elHint.textContent = `Opcional: complete o campo "?" com ${current.b} ovos usando os botões +10 e +1, ou digite o total direto.`;
+      elHint.textContent = `Opcional: complete o campo "?" com ${current.b} ovos usando +10 e +1, ou digite o total direto.`;
 
-      elVisual.innerHTML = "";
+      elVisualContent.innerHTML = "";
 
-      // Bloco do valor maior
       const groupA = document.createElement("div");
       groupA.className = "group-block";
       const tensA = Math.floor(current.a / 10);
@@ -583,7 +642,6 @@
       plus.className = "op-symbol";
       plus.textContent = "+";
 
-      // Campo "?" onde a criança pode adicionar os ovos
       const targetBox = document.createElement("div");
       targetBox.className = "target-add-box";
       targetBox.id = "targetAddBox";
@@ -593,9 +651,10 @@
       qMark.textContent = "?";
       targetBox.appendChild(qMark);
 
-      elVisual.appendChild(groupA);
-      elVisual.appendChild(plus);
-      elVisual.appendChild(targetBox);
+      elVisualContent.appendChild(groupA);
+      elVisualContent.appendChild(plus);
+      elVisualContent.appendChild(targetBox);
+      requestAnimationFrame(fitVisualElements);
     }
 
     function addEggsToSum(value) {
@@ -603,7 +662,6 @@
       const box = document.getElementById("targetAddBox");
       if (!box) return;
 
-      // Impede ultrapassar o valor pedido (opcional: mantém focado na meta)
       if (current.addedValue + value > current.b) {
         elHint.textContent = `Atenção! Para somar ${current.b}, falta menos de ${value}. Tente adicionar +1.`;
         return;
@@ -622,6 +680,8 @@
       } else {
         elHint.textContent = `Perfeito! Você completou os ${current.b} ovos. Agora some tudo e digite o resultado!`;
       }
+
+      requestAnimationFrame(fitVisualElements);
     }
 
     document.getElementById("btnAdd10").addEventListener("click", () => addEggsToSum(10));
@@ -630,13 +690,11 @@
       if (current.type !== "soma") return;
       current.addedValue = 0;
       const box = document.getElementById("targetAddBox");
-      if (box) {
-        box.innerHTML = '<span class="q-mark">?</span>';
-      }
-      elHint.textContent = `Opcional: complete o campo "?" com ${current.b} ovos usando os botões +10 e +1.`;
+      if (box) box.innerHTML = '<span class="q-mark">?</span>';
+      elHint.textContent = `Opcional: complete o campo "?" com ${current.b} ovos usando +10 e +1.`;
+      requestAnimationFrame(fitVisualElements);
     });
 
-    // Verifica a resposta (funciona mesmo se a criança não usar o recurso visual)
     function checkAnswer() {
       const val = parseInt(elInput.value, 10);
       if (isNaN(val)) {
@@ -664,7 +722,6 @@
       if (e.key === "Enter") checkAnswer();
     });
 
-    // Inicia na primeira pergunta
     generateQuestion();
   </script>
 </body>
