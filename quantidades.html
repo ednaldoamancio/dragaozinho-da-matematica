@@ -1242,6 +1242,24 @@
                 </div>
             </div>
 
+            <div class="card-modalidade" data-modal="subtracao" style="--card-color: #e65100; --card-tint: #fff3e0;">
+                <span class="emoji-modalidade">➖🥚</span>
+                <div class="info-modalidade">
+                    <h2 class="titulo-modalidade">Subtração Fácil</h2>
+                    <span class="badge-modalidade">20 desafios</span>
+                    <p class="desc-modalidade">Subtrações até 99 (ex: 100 - 1)!</p>
+                </div>
+            </div>
+
+            <div class="card-modalidade" data-modal="misto" style="--card-color: #00897b; --card-tint: #e0f2f1;">
+                <span class="emoji-modalidade">➕➖</span>
+                <div class="info-modalidade">
+                    <h2 class="titulo-modalidade">Misto (+ e -)</h2>
+                    <span class="badge-modalidade">20 desafios</span>
+                    <p class="desc-modalidade">Desafios de soma e subtração!</p>
+                </div>
+            </div>
+
             <div class="card-modalidade" data-modal="centenas" style="--card-color: #1565c0; --card-tint: #e3f2fd;">
                 <span class="emoji-modalidade">💯🐉</span>
                 <div class="info-modalidade">
@@ -1491,16 +1509,18 @@
             "Não é esta a quantidade. Some os valores com calma e tente novamente!",
             "Tente novamente! Observe a plaquinha de cada grupo com atenção.",
             "Tente de novo! Você está quase lá!",
-            "Não foi desta vez, mas você está indo muito bem! Vamos somar outra vez?",
+            "Não foi desta vez, mas você está indo muito bem! Vamos tentar outra vez?",
             "Quase lá! Veja os números nas plaquinhas devagar e tente de novo.",
             "Boa tentativa! Olhe novamente cada quantidade e tente outra vez.",
             "Ainda não é esse número. Vamos tentar novamente!",
-            "Calma, você consegue! Some os grupos mais uma vez e tente de novo."
+            "Calma, você consegue! Faça a conta mais uma vez e tente de novo."
         ];
 
         const DICAS_DIDATICAS = {
             dezenas: "💡 Dica: observe as plaquinhas de 10 e 1 ovo e some as quantidades.",
             soma: "💡 Dica: junte os dois grupos de ovos com calma e tente outra vez.",
+            subtracao: "💡 Dica: parta do primeiro grupo de ovos e tire a quantidade do segundo grupo.",
+            misto: "💡 Dica: observe bem o sinal (+ para juntar, - para tirar) antes de responder!",
             centenas: "💡 Dica: some os grupos de 100, 10 e 1 ovo indicados nas plaquinhas.",
             milhares: "💡 Dica: observe a plaquinha de cada grupo (1.000, 100, 10 e 1) e some tudo.",
             milhoes: "💡 Dica: leia com atenção o valor na plaquinha de cada figura (10.000, 100.000 ou 1.000.000)."
@@ -1765,12 +1785,13 @@
         const NOMES_MODOS = {
             dezenas: '🥚 Dezenas e Unidades',
             soma: '➕ Soma Fácil',
+            subtracao: '➖ Subtração Fácil',
+            misto: '➕➖ Misto (Soma e Subtração)',
             centenas: '💯 Centenas',
             milhares: '🗺️ Milhares',
             milhoes: '👑 Até 1 Milhão'
         };
 
-        // Monta o texto e a fala da etapa Dezenas e Unidades seguindo a lógica aditiva (+1 unidade ou +10)
         function gerarTextoDezenaUnidade(valor) {
             if (valor === 1) {
                 return {
@@ -1797,7 +1818,6 @@
             const baseDezena = dezenas * 10;
 
             if (unidades === 0) {
-                // Ex: 20 = 10 + 10, 30 = 20 + 10, ...
                 const anteriorDezena = baseDezena - 10;
                 return {
                     pergunta: `${anteriorDezena} + 10 = ?`,
@@ -1818,30 +1838,106 @@
             };
         }
 
+        function embaralhar(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Gera 20 exercícios aleatórios fáceis de subtração com resultado até 99 (ex: 100 - 1 = 99)
+        function gerarExerciciosSubtracao(qtd = 20) {
+            const lista = [];
+            const usados = new Set();
+
+            // Garante que o exemplo clássico 100 - 1 = 99 apareça
+            lista.push({
+                a: 100,
+                b: 1,
+                op: '-',
+                pergunta: "100 - 1 = ?",
+                fala: "Quanto é 100 menos 1?",
+                resposta: 99
+            });
+            usados.add("100-1");
+
+            while (lista.length < qtd) {
+                const tipo = Math.floor(Math.random() * 4);
+                let a, b;
+
+                if (tipo === 0) {
+                    // Subtraindo unidades de uma dezena exata ou de 100 (ex: 100 - 5, 50 - 2)
+                    a = (Math.floor(Math.random() * 9) + 2) * 10; // 20 a 100
+                    b = Math.floor(Math.random() * 9) + 1;        // 1 a 9
+                } else if (tipo === 1) {
+                    // Subtraindo dezenas exatas (ex: 80 - 30, 90 - 40)
+                    a = (Math.floor(Math.random() * 9) + 2) * 10; // 20 a 100
+                    b = (Math.floor(Math.random() * (a / 10 - 1)) + 1) * 10;
+                } else if (tipo === 2) {
+                    // Subtraindo unidades sem "pedir emprestado" (ex: 47 - 4, 85 - 2)
+                    const d = Math.floor(Math.random() * 9) + 1;  // 1 a 9
+                    const u = Math.floor(Math.random() * 8) + 2;  // 2 a 9
+                    a = d * 10 + u;
+                    b = Math.floor(Math.random() * u) + 1;        // 1 a u
+                } else {
+                    // Subtraindo 10 ou 20 de qualquer número até 99 (ex: 64 - 10, 75 - 20)
+                    a = Math.floor(Math.random() * 80) + 20;      // 20 a 99
+                    b = (Math.floor(Math.random() * 2) + 1) * 10; // 10 ou 20
+                }
+
+                const resp = a - b;
+                const chave = `${a}-${b}`;
+                if (resp >= 0 && resp <= 99 && !usados.has(chave)) {
+                    usados.add(chave);
+                    lista.push({
+                        a,
+                        b,
+                        op: '-',
+                        pergunta: `${a} - ${b} = ?`,
+                        fala: `Quanto é ${a} menos ${b}?`,
+                        resposta: resp
+                    });
+                }
+            }
+            return embaralhar(lista);
+        }
+
+        // Gera 20 exercícios mistos (10 de soma + 10 de subtração) embaralhados
+        function gerarExerciciosMistos() {
+            const somas = exercicios.soma.map(q => ({ ...q, op: '+' }));
+            embaralhar(somas);
+            const subts = gerarExerciciosSubtracao(10);
+            const combinados = [...somas.slice(0, 10), ...subts];
+            return embaralhar(combinados);
+        }
+
         const exercicios = {
             dezenas: [],
             soma: [
-                { a: 10, b: 5, pergunta: "10 + 5 = ?", fala: "Quanto é 10 mais 5?", resposta: 15 },
-                { a: 20, b: 8, pergunta: "20 + 8 = ?", fala: "Quanto é 20 mais 8?", resposta: 28 },
-                { a: 35, b: 4, pergunta: "35 + 4 = ?", fala: "Quanto é 35 mais 4?", resposta: 39 },
-                { a: 42, b: 7, pergunta: "42 + 7 = ?", fala: "Quanto é 42 mais 7?", resposta: 49 },
-                { a: 50, b: 12, pergunta: "50 + 12 = ?", fala: "Quanto é 50 mais 12?", resposta: 62 },
-                { a: 63, b: 9, pergunta: "63 + 9 = ?", fala: "Quanto é 63 mais 9?", resposta: 72 },
-                { a: 71, b: 8, pergunta: "71 + 8 = ?", fala: "Quanto é 71 mais 8?", resposta: 79 },
-                { a: 84, b: 6, pergunta: "84 + 6 = ?", fala: "Quanto é 84 mais 6?", resposta: 90 },
-                { a: 90, b: 10, pergunta: "90 + 10 = ?", fala: "Quanto é 90 mais 10?", resposta: 100 },
-                { a: 15, b: 25, pergunta: "15 + 25 = ?", fala: "Quanto é 15 mais 25?", resposta: 40 },
-                { a: 30, b: 45, pergunta: "30 + 45 = ?", fala: "Quanto é 30 mais 45?", resposta: 75 },
-                { a: 52, b: 28, pergunta: "52 + 28 = ?", fala: "Quanto é 52 mais 28?", resposta: 80 },
-                { a: 67, b: 33, pergunta: "67 + 33 = ?", fala: "Quanto é 67 mais 33?", resposta: 100 },
-                { a: 44, b: 56, pergunta: "44 + 56 = ?", fala: "Quanto é 44 mais 56?", resposta: 100 },
-                { a: 28, b: 37, pergunta: "28 + 37 = ?", fala: "Quanto é 28 mais 37?", resposta: 65 },
-                { a: 19, b: 48, pergunta: "19 + 48 = ?", fala: "Quanto é 19 mais 48?", resposta: 67 },
-                { a: 73, b: 19, pergunta: "73 + 19 = ?", fala: "Quanto é 73 mais 19?", resposta: 92 },
-                { a: 55, b: 45, pergunta: "55 + 45 = ?", fala: "Quanto é 55 mais 45?", resposta: 100 },
-                { a: 81, b: 12, pergunta: "81 + 12 = ?", fala: "Quanto é 81 mais 12?", resposta: 93 },
-                { a: 36, b: 47, pergunta: "36 + 47 = ?", fala: "Quanto é 36 mais 47?", resposta: 83 }
+                { a: 10, b: 5, op: '+', pergunta: "10 + 5 = ?", fala: "Quanto é 10 mais 5?", resposta: 15 },
+                { a: 20, b: 8, op: '+', pergunta: "20 + 8 = ?", fala: "Quanto é 20 mais 8?", resposta: 28 },
+                { a: 35, b: 4, op: '+', pergunta: "35 + 4 = ?", fala: "Quanto é 35 mais 4?", resposta: 39 },
+                { a: 42, b: 7, op: '+', pergunta: "42 + 7 = ?", fala: "Quanto é 42 mais 7?", resposta: 49 },
+                { a: 50, b: 12, op: '+', pergunta: "50 + 12 = ?", fala: "Quanto é 50 mais 12?", resposta: 62 },
+                { a: 63, b: 9, op: '+', pergunta: "63 + 9 = ?", fala: "Quanto é 63 mais 9?", resposta: 72 },
+                { a: 71, b: 8, op: '+', pergunta: "71 + 8 = ?", fala: "Quanto é 71 mais 8?", resposta: 79 },
+                { a: 84, b: 6, op: '+', pergunta: "84 + 6 = ?", fala: "Quanto é 84 mais 6?", resposta: 90 },
+                { a: 90, b: 10, op: '+', pergunta: "90 + 10 = ?", fala: "Quanto é 90 mais 10?", resposta: 100 },
+                { a: 15, b: 25, op: '+', pergunta: "15 + 25 = ?", fala: "Quanto é 15 mais 25?", resposta: 40 },
+                { a: 30, b: 45, op: '+', pergunta: "30 + 45 = ?", fala: "Quanto é 30 mais 45?", resposta: 75 },
+                { a: 52, b: 28, op: '+', pergunta: "52 + 28 = ?", fala: "Quanto é 52 mais 28?", resposta: 80 },
+                { a: 67, b: 33, op: '+', pergunta: "67 + 33 = ?", fala: "Quanto é 67 mais 33?", resposta: 100 },
+                { a: 44, b: 56, op: '+', pergunta: "44 + 56 = ?", fala: "Quanto é 44 mais 56?", resposta: 100 },
+                { a: 28, b: 37, op: '+', pergunta: "28 + 37 = ?", fala: "Quanto é 28 mais 37?", resposta: 65 },
+                { a: 19, b: 48, op: '+', pergunta: "19 + 48 = ?", fala: "Quanto é 19 mais 48?", resposta: 67 },
+                { a: 73, b: 19, op: '+', pergunta: "73 + 19 = ?", fala: "Quanto é 73 mais 19?", resposta: 92 },
+                { a: 55, b: 45, op: '+', pergunta: "55 + 45 = ?", fala: "Quanto é 55 mais 45?", resposta: 100 },
+                { a: 81, b: 12, op: '+', pergunta: "81 + 12 = ?", fala: "Quanto é 81 mais 12?", resposta: 93 },
+                { a: 36, b: 47, op: '+', pergunta: "36 + 47 = ?", fala: "Quanto é 36 mais 47?", resposta: 83 }
             ],
+            subtracao: [],
+            misto: [],
             centenas: [],
             milhares: [],
             milhoes: []
@@ -1940,7 +2036,6 @@
                 return imgUnidade;
             }
             if (v < 10) {
-                // Ex: 2 => 1 + 1 | 3 => 1, 1 + 1 | 4 => 1, 1, 1 + 1
                 for (let i = 0; i < v - 1; i++) {
                     html += imgUnidade;
                 }
@@ -1955,7 +2050,6 @@
             const unidades = v % 10;
 
             if (unidades === 0) {
-                // Ex: 20 => 10 + 10 | 30 => 10, 10 + 10
                 for (let i = 0; i < dezenas - 1; i++) {
                     html += imgDezena;
                 }
@@ -1963,7 +2057,6 @@
                 return html;
             }
 
-            // Ex: 11 => 10 + 1 | 12 => 10 + 1, 1 | 21 => 10, 10 + 1
             for (let i = 0; i < dezenas; i++) {
                 html += imgDezena;
             }
@@ -2071,13 +2164,14 @@
                 </div>
                 <div class="figuras-container">`;
 
-            if (modalidadeAtual === 'soma') {
+            if (modalidadeAtual === 'soma' || modalidadeAtual === 'subtracao' || modalidadeAtual === 'misto') {
+                const simbolo = questao.op || (modalidadeAtual === 'subtracao' ? '-' : '+');
                 html += `
                     <div class="soma-wrapper">
                         <div class="soma-destaque">${questao.pergunta}</div>
                         <div class="figuras-container" style="margin: 2px 0;">
                             <div class="grupo-parcela">${gerarImagensValor(questao.a)}</div>
-                            <span class="sinal-soma">+</span>
+                            <span class="sinal-soma">${simbolo}</span>
                             <div class="grupo-parcela">${gerarImagensValor(questao.b)}</div>
                         </div>
                     </div>`;
@@ -2091,7 +2185,7 @@
             container.innerHTML = html;
 
             const jaAcertouEsta = !!acertosPorQuestao[questaoAtual];
-            respostaDigitada = jaAcertouEsta ? String(questao.valor || questao.resposta) : '';
+            respostaDigitada = jaAcertouEsta ? String(questao.valor !== undefined ? questao.valor : questao.resposta) : '';
             atualizarVisor();
             if (jaAcertouEsta) {
                 document.getElementById('respostaVisor').classList.add('acerto');
@@ -2185,7 +2279,7 @@
             const visor = document.getElementById('respostaVisor');
             const feedback = document.getElementById('feedback');
             const questao = questoes[questaoAtual];
-            const valorCorreto = questao.valor || questao.resposta;
+            const valorCorreto = questao.valor !== undefined ? questao.valor : questao.resposta;
 
             if (respostaDigitada === '') {
                 pararSomAtual();
@@ -2350,7 +2444,13 @@
             iniciarMusicaSeAtiva();
 
             modalidadeAtual = modalidade;
-            questoes = [...exercicios[modalidade]];
+            if (modalidade === 'subtracao') {
+                questoes = gerarExerciciosSubtracao(20);
+            } else if (modalidade === 'misto') {
+                questoes = gerarExerciciosMistos();
+            } else {
+                questoes = [...exercicios[modalidade]];
+            }
             questaoAtual = 0;
             estrelas = 0;
             totalAcertos = 0;
@@ -2389,6 +2489,24 @@
 
             if (modalidade === 'dezenas') {
                 falarIntro();
+            } else if (modalidade === 'subtracao') {
+                falar('Subtração fácil.', 0.92, () => {
+                    introTimer = setTimeout(() => {
+                        introTimer = null;
+                        if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
+                            falar(textoPrimeiraPergunta);
+                        }
+                    }, 250);
+                });
+            } else if (modalidade === 'misto') {
+                falar('Desafio misto de soma e subtração.', 0.92, () => {
+                    introTimer = setTimeout(() => {
+                        introTimer = null;
+                        if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
+                            falar(textoPrimeiraPergunta);
+                        }
+                    }, 250);
+                });
             } else {
                 tocarSom(`${modalidade}.mp3`, null, () => {
                     if (modalidadeAtual !== modoIniciado || questaoAtual !== 0) return;
