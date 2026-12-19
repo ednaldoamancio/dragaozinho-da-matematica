@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" id="metaThemeColor" content="#000000">
-    <title>✖️➗ Dragãozinho da Matemática - Etapa 3: Multiplicar e Dividir</title>
+    <title>✖️➗ Dragãozinho da Matemática - Etapa 3: Multiplicar e Dividir (Natal)</title>
 
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,23 +13,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         :root {
             --bg-color: #000000;
-            --header-bg: #111111;
-            --card-bg: #141414;
+            --header-bg: #0c0c0f;
+            --card-bg: #121216;
             --text-color: #f8fafc;
             --roxo: #9c27b0;
             --roxo-escuro: #6a1b9a;
             --verde: #43a047;
             --verde-escuro: #1b5e20;
+            --vermelho-natal: #dc2626;
+            --vermelho-escuro: #991b1b;
             --azul: #1e88e5;
             --laranja: #ffb300;
-            --box-bg: #111111;
-            --keypad-bg: #121212;
+            --box-bg: #0e0e12;
+            --keypad-bg: rgba(18, 18, 22, 0.85);
         }
 
         body.assistivo {
@@ -41,6 +42,7 @@
             color: #FFFF00 !important;
         }
         body.assistivo * { text-shadow: none !important; box-shadow: none !important; }
+        body.assistivo .christmas-lights { display: none !important; }
         body.assistivo .panel, body.assistivo .card-modo, body.assistivo .tab-btn, body.assistivo .ninho-card {
             background: #000 !important; border-color: #FFFF00 !important; color: #FFFF00 !important;
         }
@@ -65,23 +67,61 @@
             overflow: hidden;
         }
 
+        /* Pisca-pisca de Natal no topo sobre fundo preto */
+        .christmas-lights {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 3px 8px 4px;
+            background: #000000;
+            border-top: 2px solid #2d3748;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .light-bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 60% 60%;
+            position: relative;
+            animation: twinkle 1.2s infinite alternate;
+        }
+        .light-bulb::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 2px;
+            width: 6px;
+            height: 4px;
+            background: #374151;
+            border-radius: 2px 2px 0 0;
+        }
+        .light-bulb.red { background: #ff4d4d; box-shadow: 0 0 8px 2px rgba(255, 77, 77, 0.85); animation-delay: 0s; }
+        .light-bulb.green { background: #2ecc71; box-shadow: 0 0 8px 2px rgba(46, 204, 113, 0.85); animation-delay: 0.3s; }
+        .light-bulb.gold { background: #facc15; box-shadow: 0 0 8px 2px rgba(250, 204, 21, 0.85); animation-delay: 0.6s; }
+        .light-bulb.blue { background: #38bdf8; box-shadow: 0 0 8px 2px rgba(56, 189, 248, 0.85); animation-delay: 0.9s; }
+        @keyframes twinkle {
+            0% { opacity: 0.35; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.06); }
+        }
+
         .header {
-            padding: 6px 10px;
+            padding: 5px 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
             background: var(--header-bg);
-            border-bottom: 2px solid var(--roxo);
+            border-bottom: 2px solid var(--vermelho-natal);
             flex-shrink: 0;
         }
 
-        .nav-grupo { display: flex; align-items: center; gap: 5px; }
+        .nav-grupo { display: flex; align-items: center; gap: 4px; }
         .btn-nav {
             text-decoration: none;
             font-family: 'Fredoka One', cursive;
-            font-size: 12px;
-            padding: 5px 10px;
+            font-size: 11.5px;
+            padding: 5px 9px;
             border-radius: 50px;
             border: 2px solid var(--roxo-escuro);
             background: var(--roxo);
@@ -89,27 +129,31 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             white-space: nowrap;
         }
         .btn-nav:active { transform: translateY(1px); }
-        .btn-home { background: #1e1e1e; color: #fff; border-color: #00acc1; font-size: 15px; padding: 3px 8px; }
-        .btn-voltar { background: #e64a19; border-color: #bf360c; }
+        .btn-home { background: #1e1e1e; color: #fff; border-color: #00acc1; font-size: 14px; padding: 3px 7px; }
+        .btn-voltar { background: var(--vermelho-natal); border-color: var(--vermelho-escuro); }
         .btn-icon {
-            background: #1e1e1e;
+            background: #1a1a1f;
             color: #fff;
-            border: 2px solid var(--roxo);
+            border: 2px solid var(--vermelho-natal);
             border-radius: 50%;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
+            font-size: 14px;
             cursor: pointer;
             flex-shrink: 0;
         }
-        .titulo-header { font-family: 'Patrick Hand', cursive; font-size: 20px; font-weight: bold; white-space: nowrap; color: #e1bee7; }
+        .btn-icon.active {
+            border-color: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+        }
+        .titulo-header { font-family: 'Patrick Hand', cursive; font-size: 19px; font-weight: bold; white-space: nowrap; color: #fde68a; }
         @media (max-width: 720px) { .titulo-header { display: none; } }
 
         .main-fit {
@@ -120,7 +164,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 8px;
+            padding: 6px;
             overflow: hidden;
         }
 
@@ -130,9 +174,9 @@
             height: 100%;
             max-height: 100%;
             background: var(--box-bg);
-            border: 2px solid var(--roxo);
-            border-radius: 18px;
-            padding: 10px 12px;
+            border: 2px solid var(--verde);
+            border-radius: 16px;
+            padding: 8px 10px;
             display: flex;
             flex-direction: column;
             min-height: 0;
@@ -142,7 +186,7 @@
         .titulo-secao {
             font-family: 'Fredoka One', cursive;
             font-size: clamp(20px, 4vw, 28px);
-            color: #ce93d8;
+            color: #fde047;
             text-align: center;
             flex-shrink: 0;
         }
@@ -215,12 +259,12 @@
             font-size: clamp(16px, 3.5vw, 22px);
             padding: 12px 8px;
             border-radius: 14px;
-            border: 2px solid var(--roxo);
-            background: #1c1c1c;
+            border: 2px solid var(--vermelho-natal);
+            background: #1a1a1f;
             color: #ffffff;
             cursor: pointer;
         }
-        .tab-btn:hover { background: var(--roxo); }
+        .tab-btn:hover { background: var(--vermelho-natal); }
 
         /* ÁREA DO JOGO - SEM ROLAGEM */
         .game-screen {
@@ -246,14 +290,14 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #1c1c1c;
-            border: 2px solid #ff8f00;
+            background: #1a1a1f;
+            border: 2px solid #eab308;
             border-radius: 50px;
             padding: 3px 10px;
             flex-shrink: 0;
         }
         .progress-track { flex: 1; height: 10px; background: #333; border-radius: 10px; overflow: hidden; }
-        .progress-fill { height: 100%; background: linear-gradient(90deg, #9c27b0, #00acc1, #43a047); transition: width 0.3s ease; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #facc15, #22c55e); transition: width 0.3s ease; }
 
         .pergunta-topo {
             display: flex;
@@ -322,25 +366,25 @@
             gap: 3px;
             padding: 5px;
             border-radius: 12px;
-            border: 2px dashed #ba68c8;
-            background: #1a1021;
-            max-width: min(170px, 30vw);
+            border: 2px dashed #ef4444;
+            background: #1a1014;
+            max-width: min(175px, 32vw);
             max-height: 100%;
         }
         .grupo-ninho img.ovo-u {
-            width: clamp(18px, 3.8vw, 32px);
-            height: clamp(18px, 3.8vw, 32px);
+            width: clamp(20px, 4.2vw, 34px);
+            height: clamp(20px, 4.2vw, 34px);
             object-fit: contain;
         }
         .grupo-ninho img.ovo-d {
-            width: clamp(28px, 5.5vw, 48px);
-            height: clamp(28px, 5.5vw, 48px);
+            width: clamp(30px, 5.8vw, 50px);
+            height: clamp(30px, 5.8vw, 50px);
             object-fit: contain;
         }
         .sinal-op {
             font-family: 'Fredoka One', cursive;
             font-size: clamp(18px, 3.5vw, 28px);
-            color: #ce93d8;
+            color: #fde047;
         }
 
         /* DIVISÃO INTERATIVA: BANDEJA E NINHOS COMPACTOS */
@@ -368,9 +412,9 @@
             width: 100%;
             flex: 0 0 auto;
             max-height: 32%;
-            border: 2px dashed #ff8f00;
+            border: 2px dashed #f59e0b;
             border-radius: 12px;
-            background: #1a1a1a;
+            background: #18181b;
             padding: 4px;
             display: flex;
             flex-wrap: wrap;
@@ -385,21 +429,21 @@
             padding: 2px 4px;
             border-radius: 8px;
             border: 2px solid transparent;
-            background: #242424;
+            background: #242428;
             display: inline-flex;
             align-items: center;
             gap: 2px;
             user-select: none;
         }
         .ovo-movel img {
-            width: clamp(20px, 3.8vw, 30px);
-            height: clamp(20px, 3.8vw, 30px);
+            width: clamp(22px, 4vw, 32px);
+            height: clamp(22px, 4vw, 32px);
             object-fit: contain;
             pointer-events: none;
         }
-        .ovo-movel span { font-size: 10px; font-weight: 900; color: #fff; }
+        .ovo-movel span { font-size: 11px; font-weight: 900; color: #fff; }
         .ovo-movel.selecionado {
-            border-color: #ff5722;
+            border-color: #ef4444;
             background: #3d1d12;
         }
 
@@ -427,8 +471,8 @@
             min-height: 0;
             overflow: hidden;
         }
-        .ninho-card.alvo-hover { border-color: #ff5722; }
-        .ninho-titulo { font-family: 'Fredoka One', cursive; font-size: 11px; color: #81c784; flex-shrink: 0; }
+        .ninho-card.alvo-hover { border-color: #ef4444; }
+        .ninho-titulo { font-family: 'Fredoka One', cursive; font-size: 11px; color: #86efac; flex-shrink: 0; }
         .ninho-ovos {
             display: flex;
             flex-wrap: wrap;
@@ -441,13 +485,13 @@
             overflow: hidden;
         }
         .ninho-ovos img {
-            width: clamp(16px, 3vw, 24px);
-            height: clamp(16px, 3vw, 24px);
+            width: clamp(18px, 3.2vw, 26px);
+            height: clamp(18px, 3.2vw, 26px);
             object-fit: contain;
         }
-        .ninho-qtd { font-family: 'Fredoka One', cursive; font-size: 11px; background: #2e7d32; color: #fff; padding: 1px 8px; border-radius: 50px; flex-shrink: 0; }
+        .ninho-qtd { font-family: 'Fredoka One', cursive; font-size: 11px; background: #15803d; color: #fff; padding: 1px 8px; border-radius: 50px; flex-shrink: 0; }
 
-        /* VISOR, FEEDBACK E TECLADO COMPACTOS */
+        /* VISOR, FEEDBACK E TECLADO TRANSLÚCIDO COMPACTO */
         .resposta-barra {
             display: flex;
             align-items: center;
@@ -458,10 +502,10 @@
         }
         .resposta-visor {
             min-width: 100px;
-            height: 38px;
+            height: 36px;
             border-radius: 12px;
-            border: 2px solid var(--roxo);
-            background: #1c1c1c;
+            border: 2px solid #eab308;
+            background: #000000;
             color: #ffffff;
             font-family: 'Fredoka One', cursive;
             font-size: 22px;
@@ -469,33 +513,33 @@
             align-items: center;
             justify-content: center;
         }
-        .resposta-visor.acerto { background: #14361d; border-color: #43a047; color: #81c784; }
-        .resposta-visor.tentativa { background: #36250f; border-color: #ff9800; color: #ffd54f; }
+        .resposta-visor.acerto { background: #14361d; border-color: #22c55e; color: #86efac; }
+        .resposta-visor.tentativa { background: #36250f; border-color: #f59e0b; color: #fde68a; }
 
         .feedback-box {
-            min-height: 28px;
+            min-height: 26px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            font-size: clamp(12px, 2.3vw, 15px);
+            font-size: clamp(12px, 2.3vw, 14.5px);
             font-weight: 800;
             padding: 3px 10px;
             border-radius: 10px;
             flex-shrink: 0;
             margin-bottom: 4px;
         }
-        .feedback-box.acerto { background: #14361d; border: 2px solid #43a047; color: #a5d6a7; }
-        .feedback-box.incentivo { background: #36250f; border: 2px solid #ff9800; color: #ffe082; }
+        .feedback-box.acerto { background: #14361d; border: 2px solid #22c55e; color: #bbf7d0; }
+        .feedback-box.incentivo { background: #36250f; border: 2px solid #f59e0b; color: #fde68a; }
 
         .keypad-container {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 5px;
             padding: 6px;
             border-radius: 14px;
             background: var(--keypad-bg);
-            border: 2px solid var(--roxo);
+            border: 2px solid rgba(220, 38, 38, 0.7);
             flex-shrink: 0;
         }
         .keypad-btn {
@@ -503,26 +547,45 @@
             font-size: clamp(16px, 3.6vw, 20px);
             padding: 7px 2px;
             border-radius: 10px;
-            border: 2px solid var(--roxo-escuro);
-            background: #222222;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.12);
             color: #ffffff;
             cursor: pointer;
+            min-width: 0;
         }
-        .keypad-btn:active { transform: translateY(1px); }
-        .keypad-btn.btn-apagar { background: #d84315; border-color: #bf360c; color: #fff; font-size: 13px; }
-        .keypad-btn.btn-verificar { background: #2e7d32; border-color: #1b5e20; color: #fff; font-size: 14px; }
+        .keypad-btn:active { transform: translateY(1px); background: rgba(255, 255, 255, 0.26); }
+        .keypad-btn.btn-apagar { background: rgba(220, 38, 38, 0.35); border-color: #ef4444; color: #fecaca; font-size: 13px; }
+        .keypad-btn.btn-verificar { background: rgba(22, 163, 74, 0.45); border-color: #22c55e; color: #ecfdf5; font-size: 14px; }
     </style>
 </head>
 <body>
+
+    <!-- Pisca-pisca de Natal no topo -->
+    <div class="christmas-lights" aria-hidden="true">
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+        <span class="light-bulb gold"></span>
+        <span class="light-bulb blue"></span>
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+        <span class="light-bulb gold"></span>
+        <span class="light-bulb blue"></span>
+        <span class="light-bulb red"></span>
+        <span class="light-bulb green"></span>
+        <span class="light-bulb gold"></span>
+        <span class="light-bulb blue"></span>
+    </div>
 
     <header class="header">
         <div class="nav-grupo">
             <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Início">🏠</a>
             <a href="index.html" class="btn-nav btn-voltar">⬅️ Etapas</a>
-            <a href="quantidades.html" class="btn-nav" style="background: #2e7d32; border-color: #1b5e20;">🥚 Etapa 2</a>
+            <a href="quantidades.html" class="btn-nav" style="background: #15803d; border-color: #166534;">🥚 Etapa 2</a>
         </div>
-        <span class="titulo-header">✖️➗ Etapa 3 • Multiplicar e Dividir</span>
+        <span class="titulo-header">🎄✖️➗ Etapa 3 • Multiplicar e Dividir</span>
         <div class="nav-grupo">
+            <button type="button" class="btn-icon active" id="btnVoz" onclick="toggleVoz()" title="Ativar/Desativar Voz">🗣️</button>
+            <button type="button" class="btn-icon" id="btnMusica" onclick="toggleMusica()" title="Música de Natal">🎵</button>
             <button type="button" class="btn-icon" id="btnAssistivo" onclick="toggleAssistivo()" title="Alto Contraste">👁️</button>
             <button type="button" class="btn-icon" id="btnFullscreen" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
         </div>
@@ -531,25 +594,25 @@
     <main class="main-fit">
         <!-- MENU PRINCIPAL DA ETAPA 3 -->
         <div id="menuEtapa3" class="panel">
-            <h1 class="titulo-secao">✖️➗ Multiplicar e Dividir</h1>
+            <h1 class="titulo-secao">🎄✖️➗ Multiplicar e Dividir</h1>
             <p class="subtitulo-secao">Escolha o modo e pratique com os ovos do dragãozinho!</p>
 
             <div class="modos-grid">
-                <div class="card-modo" style="--c-cor: #9c27b0;" onclick="abrirSeletorModo('multiplicacao')">
+                <div class="card-modo" style="--c-cor: #dc2626;" onclick="abrirSeletorModo('multiplicacao')">
                     <span class="emoji">✖️🥚</span>
                     <h2>Tabuada Visual</h2>
                     <span class="badge-modo">1×1 até 10×10</span>
                     <p>Veja os grupos de ovos se somarem na ordem sequencial.</p>
                 </div>
 
-                <div class="card-modo" style="--c-cor: #43a047;" onclick="abrirSeletorModo('divisao')">
+                <div class="card-modo" style="--c-cor: #16a34a;" onclick="abrirSeletorModo('divisao')">
                     <span class="emoji">➗🪺</span>
                     <h2>Dividir Ovos</h2>
                     <span class="badge-modo">Arraste ou Toque</span>
                     <p>Mova os ovos para os ninhos iguais e conte cada ninho.</p>
                 </div>
 
-                <div class="card-modo" style="--c-cor: #1e88e5;" onclick="abrirSeletorModo('inverso')">
+                <div class="card-modo" style="--c-cor: #eab308;" onclick="abrirSeletorModo('inverso')">
                     <span class="emoji">🔄✨</span>
                     <h2>Misto (× e ÷)</h2>
                     <span class="badge-modo">Sequência Dupla</span>
@@ -562,7 +625,7 @@
         <div id="painelSeletorTabuada" class="panel" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
                 <button class="btn-nav btn-voltar" onclick="voltarMenuEtapa3()">⬅️ Modos</button>
-                <span id="tituloSeletorModo" style="font-family: 'Fredoka One', cursive; font-size: clamp(16px, 3.2vw, 22px); color: #ce93d8;">Escolha a tabuada (1 a 10)</span>
+                <span id="tituloSeletorModo" style="font-family: 'Fredoka One', cursive; font-size: clamp(16px, 3.2vw, 22px); color: #fde047;">Escolha a tabuada (1 a 10)</span>
                 <span></span>
             </div>
             <p class="subtitulo-secao" id="descSeletorModo">Toque no número para começar!</p>
@@ -574,8 +637,8 @@
             <div class="panel">
                 <div class="game-top">
                     <button class="btn-nav btn-voltar" onclick="voltarSeletor()">⬅️ Tabuadas</button>
-                    <span id="tituloJogoAtual" style="font-family: 'Fredoka One', cursive; font-size: clamp(14px, 3vw, 18px); color: #ce93d8;">Tabuada do 2</span>
-                    <span style="font-family: 'Fredoka One', cursive; font-size: 14px; color: #ffd54f;">⭐ <span id="estrelasSpan">0</span></span>
+                    <span id="tituloJogoAtual" style="font-family: 'Fredoka One', cursive; font-size: clamp(14px, 3vw, 18px); color: #fde047;">Tabuada do 2</span>
+                    <span style="font-family: 'Fredoka One', cursive; font-size: 14px; color: #facc15;">⭐ <span id="estrelasSpan">0</span></span>
                 </div>
 
                 <div class="progress-bar-wrap">
@@ -594,9 +657,9 @@
                 <div id="areaVisual"></div>
 
                 <div class="resposta-barra">
-                    <button class="btn-nav" style="background: #ffb300; color: #000; border-color: #ff8f00;" id="btnAnt" onclick="irAnterior()">◀ Ant.</button>
+                    <button class="btn-nav" style="background: #eab308; color: #000; border-color: #ca8a04;" id="btnAnt" onclick="irAnterior()">◀ Ant.</button>
                     <div id="respostaVisor" class="resposta-visor">?</div>
-                    <button class="btn-nav" style="background: #ffb300; color: #000; border-color: #ff8f00;" id="btnProx" onclick="irProximo()">Próx. ▶</button>
+                    <button class="btn-nav" style="background: #eab308; color: #000; border-color: #ca8a04;" id="btnProx" onclick="irProximo()">Próx. ▶</button>
                 </div>
 
                 <div id="feedbackBox" class="feedback-box"></div>
@@ -616,22 +679,94 @@
         let acertos = {};
         let falaAtual = '';
 
+        let vozAtiva = true;
+        let musicaTocando = false;
+        let musicaTimer = null;
+        let audioCtx = null;
+
         let ovoSelecionadoId = null;
         let ninhosEstado = [];
         let ovosOrigem = [];
 
-        function falar(texto, rate = 0.92) {
+        const elogios = [
+            "Muito bem! Você acertou!",
+            "Parabéns! Que inteligência!",
+            "Excelente trabalho! Continue assim!",
+            "Isso mesmo! Você arrasou!",
+            "Sensacional! Resposta certinha!"
+        ];
+
+        const incentivos = [
+            "Quase lá! Tente contar com calma e digite de novo.",
+            "Não tem problema! Olhe os ovos e tente mais uma vez.",
+            "Você consegue! Confira a conta e tente novamente."
+        ];
+
+        function falar(texto, rate = 0.94) {
             falaAtual = texto;
-            if (!('speechSynthesis' in window)) return;
+            if (!vozAtiva || !('speechSynthesis' in window)) return;
             try {
                 window.speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(String(texto));
                 u.lang = 'pt-BR';
                 u.rate = rate;
+                u.pitch = 1.05;
                 window.speechSynthesis.speak(u);
             } catch (e) {}
         }
         function ouvirPerguntaAtual() { if (falaAtual) falar(falaAtual); }
+
+        function toggleVoz() {
+            vozAtiva = !vozAtiva;
+            const btn = document.getElementById('btnVoz');
+            btn.innerText = vozAtiva ? '🗣️' : '🔇';
+            btn.classList.toggle('active', vozAtiva);
+            if (!vozAtiva && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        const jingleNotes = [
+            [659, 0.25], [659, 0.25], [659, 0.5],
+            [659, 0.25], [659, 0.25], [659, 0.5],
+            [659, 0.25], [784, 0.25], [523, 0.35], [587, 0.15], [659, 0.8],
+            [698, 0.25], [698, 0.25], [698, 0.35], [698, 0.15],
+            [698, 0.25], [659, 0.25], [659, 0.25], [659, 0.15], [659, 0.15],
+            [659, 0.25], [587, 0.25], [587, 0.25], [659, 0.25], [587, 0.5], [784, 0.5]
+        ];
+
+        function tocarLoopNatal() {
+            if (!musicaTocando) return;
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            let t = audioCtx.currentTime;
+            jingleNotes.forEach(([freq, dur]) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.032, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + dur - 0.02);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + dur);
+                t += dur + 0.04;
+            });
+
+            const totalMs = jingleNotes.reduce((acc, [, d]) => acc + (d + 0.04) * 1000, 0) + 600;
+            musicaTimer = setTimeout(tocarLoopNatal, totalMs);
+        }
+
+        function toggleMusica() {
+            musicaTocando = !musicaTocando;
+            const btn = document.getElementById('btnMusica');
+            btn.classList.toggle('active', musicaTocando);
+            if (musicaTocando) {
+                tocarLoopNatal();
+            } else {
+                clearTimeout(musicaTimer);
+            }
+        }
 
         function toggleAssistivo() {
             const a = document.body.classList.toggle('assistivo');
@@ -760,7 +895,7 @@
                 html += `</div>`;
                 area.innerHTML = html;
 
-                falar(`${q.a} vezes ${q.b}`);
+                falar(`Quanto é ${q.a} vezes ${q.b}?`);
             } else {
                 document.getElementById('tituloJogoAtual').innerText = `➗ Divisão por ${q.divisor}`;
                 eq.innerText = `${q.total} ÷ ${q.divisor} = ?`;
@@ -769,7 +904,7 @@
                 prepararEstadoDivisao(q.total, q.divisor);
                 desenharAreaDivisao(q.total, q.divisor);
 
-                falar(`${q.total} dividido por ${q.divisor}`);
+                falar(`Quanto é ${q.total} dividido por ${q.divisor}?`);
             }
         }
 
@@ -801,7 +936,7 @@
             let html = `
                 <div class="div-controles">
                     <button type="button" class="btn-acao-apoio" onclick="distribuirUmPorNinho()">✨ 1 em cada</button>
-                    <button type="button" class="btn-acao-apoio" style="background:#e64a19; border-color:#bf360c;" onclick="resetarDivisao()">🔄 Devolver</button>
+                    <button type="button" class="btn-acao-apoio" style="background:#dc2626; border-color:#991b1b;" onclick="resetarDivisao()">🔄 Devolver</button>
                     <span style="font-size:12px; font-weight:800;">Restam: <strong>${ovosOrigem.reduce((s, o) => s + o.valor, 0)}</strong></span>
                 </div>
                 <div class="bandeja-origem" id="bandejaOrigem">`;
@@ -935,19 +1070,17 @@
                     estrelas += 10;
                     document.getElementById('estrelasSpan').innerText = estrelas;
                 }
+                const elogio = elogios[Math.floor(Math.random() * elogios.length)];
                 const msg = q.tipo === 'mult'
-                    ? `${q.a} vezes ${q.b} igual a ${q.resp}.`
-                    : `${q.total} dividido por ${q.divisor} igual a ${q.resp}.`;
-                fb.innerText = `🌟 ${q.tipo === 'mult' ? `${q.a} × ${q.b} = ${q.resp}` : `${q.total} ÷ ${q.divisor} = ${q.resp}`}`;
+                    ? `${elogio} ${q.a} vezes ${q.b} igual a ${q.resp}.`
+                    : `${elogio} ${q.total} dividido por ${q.divisor} igual a ${q.resp}.`;
+                fb.innerText = `🌟 ${elogio} (${q.tipo === 'mult' ? `${q.a} × ${q.b} = ${q.resp}` : `${q.total} ÷ ${q.divisor} = ${q.resp}`})`;
                 fb.className = 'feedback-box acerto';
                 falar(msg);
-                confetti({ particleCount: 50, spread: 65, origin: { y: 0.6 } });
                 document.getElementById('btnProx').disabled = (indiceAtual + 1 >= questoes.length);
             } else {
                 visor.className = 'resposta-visor tentativa';
-                const dica = q.tipo === 'mult'
-                    ? 'Tente de novo! Conte os ovos.'
-                    : 'Tente de novo! Conte um ninho.';
+                const dica = incentivos[Math.floor(Math.random() * incentivos.length)];
                 fb.innerText = '💛 ' + dica;
                 fb.className = 'feedback-box incentivo';
                 falar(dica);
