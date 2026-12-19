@@ -9,7 +9,7 @@
       --bg: #000000;
       --card: rgba(18, 22, 30, 0.94);
       --text: #f9fafb;
-      --muted: #9ca3af;
+      --muted: #e5e7eb;
       --accent: #10b981;
       --accent-hover: #059669;
       --danger: #ef4444;
@@ -39,7 +39,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 6px 6px;
+      padding: 0 4px 6px;
       gap: 4px;
     }
 
@@ -110,6 +110,7 @@
       gap: 4px;
       flex-shrink: 0;
       flex-wrap: nowrap;
+      padding: 0 2px;
     }
 
     .badge {
@@ -145,7 +146,6 @@
       color: #6ee7b7;
     }
 
-    /* Cartão principal com altura exata restante */
     .card {
       width: 100%;
       max-width: 900px;
@@ -156,7 +156,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 6px 8px;
+      padding: 6px;
       gap: 5px;
       overflow: hidden;
     }
@@ -170,7 +170,7 @@
 
     .mode-btn {
       background: transparent;
-      color: var(--muted);
+      color: #9ca3af;
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px 9px;
@@ -191,7 +191,7 @@
     }
 
     .operation-text {
-      font-size: clamp(1.25rem, 3.8vw, 2rem);
+      font-size: clamp(1.3rem, 4vw, 2rem);
       font-weight: 900;
       letter-spacing: 0.5px;
       margin: 0;
@@ -200,12 +200,12 @@
 
     .hint-text {
       color: #cbd5e1;
-      font-size: clamp(0.68rem, 2vw, 0.85rem);
+      font-size: clamp(0.7rem, 2vw, 0.86rem);
       margin: 1px 0 0;
       line-height: 1.15;
     }
 
-    /* Área visual dos ovos: encolhe livremente para NUNCA esconder o teclado */
+    /* Área visual ocupando o máximo de espaço possível */
     .visual-area {
       flex: 1 1 0;
       min-height: 60px;
@@ -213,7 +213,7 @@
       background: var(--slot-bg);
       border: 2px dashed #374151;
       border-radius: 10px;
-      padding: 4px;
+      padding: 6px 4px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -226,9 +226,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      align-content: center;
+      gap: 8px;
       width: 100%;
-      transform-origin: center center;
     }
 
     .group-block {
@@ -236,16 +236,24 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid #263040;
-      background: rgba(255, 255, 255, 0.02);
+      align-content: center;
+      gap: 8px;
+      width: 100%;
       max-width: 100%;
+      padding: 2px;
+    }
+
+    .group-block.half-group {
+      width: auto;
+      max-width: 100%;
+      border: 1px solid #263040;
+      border-radius: 10px;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .op-symbol {
-      font-size: 1.35rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--accent);
       padding: 0 2px;
@@ -257,30 +265,31 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 7px;
-      padding: 2px;
+      border-radius: 10px;
+      padding: 3px;
       transition: transform 0.2s, opacity 0.25s, box-shadow 0.2s;
       user-select: none;
     }
 
     .egg-item img {
-      width: var(--egg-u, 42px);
-      height: var(--egg-u, 42px);
+      width: var(--egg-u, 64px);
+      height: var(--egg-u, 64px);
       object-fit: contain;
       pointer-events: none;
       display: block;
     }
 
     .egg-item.dezena img {
-      width: var(--egg-d, 54px);
-      height: var(--egg-d, 54px);
+      width: var(--egg-d, 78px);
+      height: var(--egg-d, 78px);
     }
 
     .egg-label {
-      font-size: calc(var(--egg-u, 42px) * 0.24);
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 1px;
+      font-size: clamp(11px, calc(var(--egg-u, 64px) * 0.24), 17px);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      margin-top: 2px;
       line-height: 1;
     }
 
@@ -294,18 +303,19 @@
     .egg-item.to-subtract::after {
       content: "✕";
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: -5px;
+      right: -5px;
       background: var(--danger);
       color: #fff;
-      font-size: 0.58rem;
+      font-size: 0.65rem;
       font-weight: 900;
-      width: 14px;
-      height: 14px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 2;
     }
 
     .egg-item.removed {
@@ -328,20 +338,20 @@
     .target-add-box {
       border: 2px dashed var(--accent);
       background: rgba(16, 185, 129, 0.08);
-      min-width: 68px;
-      min-height: 46px;
-      padding: 4px;
-      border-radius: 8px;
+      min-width: 80px;
+      min-height: 58px;
+      padding: 6px;
+      border-radius: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       max-width: 100%;
     }
 
     .q-mark {
-      font-size: 1.4rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--accent);
     }
@@ -351,35 +361,35 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .add-btn {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: var(--slot-bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
     .add-btn img {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       object-fit: contain;
     }
 
     .add-btn.reset-btn {
-      color: var(--muted);
+      color: #9ca3af;
     }
 
-    /* Painel inferior SEMPRE visível (resposta + teclado) */
+    /* Painel inferior SEMPRE visível */
     .bottom-panel {
       display: flex;
       flex-direction: column;
@@ -422,7 +432,7 @@
     .feedback.ok { color: #34d399; }
     .feedback.err { color: #fbbf24; }
 
-    /* Teclado numérico em 6 colunas (2 linhas compactas, 100% visível no celular) */
+    /* Teclado numérico em 6 colunas (2 linhas compactas) */
     .numpad {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -506,7 +516,7 @@
       <p class="hint-text" id="hintText"></p>
     </div>
 
-    <!-- Área visual sem rolagem com auto-ajuste -->
+    <!-- Área visual com auto-ajuste de altura para imagens bem grandes -->
     <div class="visual-area" id="visualArea">
       <div class="visual-content" id="visualContent"></div>
     </div>
@@ -734,34 +744,22 @@
       }
     });
 
-    // Auto-escala rigorosa para caber todos os ovos sem empurrar o teclado
+    // Auto-escala focada na altura: deixa os ovos BEM GRANDES no celular
     function fitVisualElements() {
-      const areaW = elVisualArea.clientWidth - 10;
-      const areaH = elVisualArea.clientHeight - 10;
-      if (areaW <= 0 || areaH <= 0) return;
+      const areaH = elVisualArea.clientHeight - 14;
+      if (areaH <= 0) return;
 
-      elVisualContent.style.transform = "scale(1)";
-
-      let sizeU = 54;
-      const minSizeU = 18;
+      let sizeU = 88;
+      const minSizeU = 30;
 
       elVisualContent.style.setProperty("--egg-u", sizeU + "px");
-      elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.25) + "px");
+      elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.18) + "px");
 
-      while (
-        sizeU > minSizeU &&
-        (elVisualContent.scrollHeight > areaH || elVisualContent.scrollWidth > areaW)
-      ) {
+      // Reduz apenas se passar da altura disponível da caixa
+      while (sizeU > minSizeU && elVisualContent.offsetHeight > areaH) {
         sizeU -= 2;
         elVisualContent.style.setProperty("--egg-u", sizeU + "px");
-        elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.25) + "px");
-      }
-
-      const contentH = elVisualContent.scrollHeight;
-      const contentW = elVisualContent.scrollWidth;
-      if (contentH > areaH || contentW > areaW) {
-        const scale = Math.min(areaW / contentW, areaH / contentH);
-        elVisualContent.style.transform = `scale(${Math.max(scale, 0.3)})`;
+        elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.18) + "px");
       }
     }
 
@@ -884,7 +882,7 @@
         speak(msg);
       }
 
-      setTimeout(() => requestAnimationFrame(fitVisualElements), 180);
+      setTimeout(() => requestAnimationFrame(fitVisualElements), 200);
     }
 
     function renderAddition() {
@@ -895,7 +893,7 @@
       elVisualContent.innerHTML = "";
 
       const groupA = document.createElement("div");
-      groupA.className = "group-block";
+      groupA.className = "group-block half-group";
       const tensA = Math.floor(current.a / 10);
       const unitsA = current.a % 10;
       for (let i = 0; i < tensA; i++) groupA.appendChild(createEggEl(10));
