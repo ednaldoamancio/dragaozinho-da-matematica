@@ -1,2550 +1,671 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" id="metaThemeColor" content="#ffd180">
-    <title>🥚 Dragãozinho da Matemática - Etapa 2: Quantificar</title>
-
-    <!-- Favicon e Manifest PWA -->
-    <link rel="icon" type="image/png" href="icon-192.png">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="manifest" href="manifest.json">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        :root {
-            --bg-gradient: linear-gradient(180deg, #cceef5 0%, #fbe6c2 52%, #f8cfa9 100%);
-            --header-bg: linear-gradient(90deg, #ffd180 0%, #ffe57f 50%, #b2ebf2 100%);
-            --card-bg: #fffdf7;
-            --brown: #4e342e;
-            --brown-light: #6d4c41;
-            --coral: #ff5722;
-            --turquoise: #00acc1;
-            --turquoise-dark: #00838f;
-            --verde-dragao: #2e7d32;
-            --verde-escuro: #1b5e20;
-            --erro: #e65100;
-            --ruled-line: rgba(0, 151, 167, 0.16);
-            --margin-line: rgba(244, 67, 54, 0.35);
-            --box-bg: rgba(255, 253, 247, 0.92);
-            --keypad-bg: linear-gradient(180deg, #ffe0b2 0%, #ffcc80 100%);
-        }
-
-        body.dark-mode {
-            --bg-gradient: linear-gradient(180deg, #10162f 0%, #1b2447 55%, #241b44 100%);
-            --header-bg: linear-gradient(90deg, #16213e 0%, #1f2b52 50%, #16213e 0%);
-            --card-bg: #16213e;
-            --brown: #f8fafc;
-            --brown-light: #4dd0e1;
-            --ruled-line: rgba(77, 208, 225, 0.08);
-            --margin-line: rgba(255, 112, 67, 0.25);
-            --box-bg: rgba(22, 33, 62, 0.92);
-            --keypad-bg: linear-gradient(180deg, #16213e 0%, #0f172a 100%);
-        }
-
-        /* ==================== TEMA NATALINO (2026) ==================== */
-        body.tema-natal {
-            --bg-gradient: radial-gradient(circle at 50% 0%, #143d30 0%, #0d2822 48%, #08181c 100%);
-            --header-bg: linear-gradient(90deg, #7f1218 0%, #b81d24 50%, #145a32 100%);
-            --card-bg: #102b24;
-            --brown: #fff8eb;
-            --brown-light: #ffd166;
-            --ruled-line: rgba(255, 209, 102, 0.08);
-            --margin-line: rgba(214, 40, 40, 0.38);
-            --box-bg: rgba(16, 43, 36, 0.92);
-            --keypad-bg: linear-gradient(180deg, #12362a 0%, #0b211a 100%);
-        }
-
-        body.tema-natal.dark-mode {
-            --bg-gradient: radial-gradient(circle at 50% 0%, #0c241d 0%, #071614 55%, #040d0e 100%);
-            --header-bg: linear-gradient(90deg, #5c0c12 0%, #8a161e 50%, #0d3d22 100%);
-            --card-bg: #0c211b;
-            --box-bg: rgba(12, 33, 27, 0.94);
-        }
-
-        html, body { height: 100%; }
-
-        body {
-            font-family: 'Nunito', sans-serif;
-            background: var(--bg-gradient);
-            color: var(--brown);
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            transition: background 0.4s ease, color 0.4s ease;
-        }
-
-        /* FOLHA DE CADERNO PAUTADA */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 31px,
-                var(--ruled-line) 31px,
-                var(--ruled-line) 32px
-            );
-            background-size: 100% 32px;
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 28px;
-            width: 2px;
-            background: var(--margin-line);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        @media (max-width: 600px) {
-            body::after { display: none; }
-        }
-
-        /* CAMADA DE FLOCOS DE NEVE & LUZES NATALINAS */
-        #neveNatalLayer {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-            overflow: hidden;
-            display: none;
-        }
-
-        body.tema-natal:not(.assistivo) #neveNatalLayer {
-            display: block;
-        }
-
-        .floco-natal {
-            position: absolute;
-            top: -25px;
-            color: #ffffff;
-            text-shadow: 0 0 8px rgba(203, 232, 255, 0.9);
-            animation: cairNeveNatal linear infinite;
-            opacity: 0.85;
-        }
-
-        @keyframes cairNeveNatal {
-            0% { transform: translateY(-25px) translateX(0px) rotate(0deg); }
-            50% { transform: translateY(50vh) translateX(22px) rotate(180deg); }
-            100% { transform: translateY(105vh) translateX(-16px) rotate(360deg); }
-        }
-
-        .cordao-natal {
-            display: none;
-            position: relative;
-            z-index: 45;
-            width: 100%;
-            height: 18px;
-            justify-content: space-around;
-            align-items: center;
-            background: rgba(8, 24, 20, 0.65);
-            border-bottom: 1px solid rgba(255, 209, 102, 0.35);
-            pointer-events: none;
-            flex-shrink: 0;
-        }
-
-        body.tema-natal:not(.assistivo) .cordao-natal {
-            display: flex;
-        }
-
-        .lampada-natal {
-            width: 10px;
-            height: 12px;
-            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-            animation: piscarNatal 1.5s infinite ease-in-out;
-        }
-
-        .lampada-v { background: #ff4d4d; box-shadow: 0 0 10px #ff3333; }
-        .lampada-d { background: #ffd166; box-shadow: 0 0 10px #ffbe0b; animation-delay: 0.38s; }
-        .lampada-g { background: #38e58c; box-shadow: 0 0 10px #2ec4b6; animation-delay: 0.76s; }
-        .lampada-a { background: #64dfdf; box-shadow: 0 0 10px #4cc9f0; animation-delay: 1.14s; }
-
-        @keyframes piscarNatal {
-            0%, 100% { opacity: 1; transform: scale(1.08); }
-            50% { opacity: 0.3; transform: scale(0.9); }
-        }
-
-        /* ======= MODO ASSISTIVO (ALTO CONTRASTE) ======= */
-        body.assistivo {
-            background: #000000 !important;
-            --bg-gradient: #000000;
-            --header-bg: #000000;
-            --card-bg: #000000;
-            --box-bg: #000000;
-            --brown: #FFFF00;
-            --brown-light: #FFFF00;
-            --turquoise: #FFFF00;
-            color: #FFFF00 !important;
-        }
-        body.assistivo::before,
-        body.assistivo::after { display: none !important; }
-        body.assistivo * { text-shadow: none !important; box-shadow: none !important; }
-        body.assistivo .cabecalho-trilha,
-        body.assistivo .card-modalidade,
-        body.assistivo .pergunta-card,
-        body.assistivo .progress-container,
-        body.assistivo .game-area,
-        body.assistivo .marco-card { background: #000 !important; border-color: #FFFF00 !important; color: #FFFF00 !important; }
-        body.assistivo .titulo-modalidade,
-        body.assistivo .pergunta-texto,
-        body.assistivo .sinal-soma { color: #FFFF00 !important; }
-        body.assistivo .badge-modalidade { background: #FFFF00 !important; color: #000 !important; }
-        body.assistivo .btn-nav,
-        body.assistivo .btn-icon,
-        body.assistivo .btn-falar { background: #000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
-        body.assistivo .resposta-visor { background: #000 !important; color: #FFFF00 !important; border: 3px solid #FFFF00 !important; }
-        body.assistivo .keypad-container { background: #000 !important; }
-        body.assistivo .keypad-btn { background: #000 !important; color: #FFFF00 !important; border: 3px solid #FFFF00 !important; }
-        body.assistivo .keypad-btn.btn-apagar { border-color: #ff4444 !important; color: #ff4444 !important; }
-        body.assistivo .keypad-btn.btn-verificar { background: #00FF00 !important; color: #000 !important; border-color: #00FF00 !important; }
-
-        /* HEADER */
-        .header {
-            position: relative;
-            z-index: 50;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            border-bottom: 3px solid #2e7d32;
-            background: var(--header-bg);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-            flex-shrink: 0;
-        }
-
-        body.dark-mode .header { border-bottom-color: #4dd0e1; }
-        body.tema-natal .header { border-bottom-color: #ffd166; }
-
-        .nav-grupo { display: flex; align-items: center; gap: 6px; }
-
-        .btn-nav {
-            text-decoration: none;
-            font-family: 'Fredoka One', cursive;
-            font-size: 13px;
-            padding: 6px 13px;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-            box-shadow: 0 3px 0 rgba(78, 52, 46, 0.3);
-        }
-
-        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
-        .btn-nav:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        .btn-home {
-            background: #ffffff;
-            border: 2px solid #00acc1;
-            font-size: 18px;
-            padding: 4px 10px;
-        }
-
-        body.dark-mode .btn-home { background: #16213e; border-color: #4dd0e1; }
-        body.tema-natal .btn-home { background: #102b24; border-color: #ffd166; }
-
-        .btn-voltar {
-            background: #ff7043;
-            color: #ffffff;
-            border: 2px solid #d84315;
-        }
-        body.tema-natal .btn-voltar {
-            background: #d62828;
-            border-color: #ffd166;
-        }
-
-        .btn-etapa1 {
-            background: #00838f;
-            color: #ffffff;
-            border: 2px solid #006064;
-        }
-        body.tema-natal .btn-etapa1 {
-            background: #1b6b46;
-            border-color: #ffd166;
-        }
-
-        .btn-icon {
-            background: #ffffff;
-            border: 2px solid #00acc1;
-            color: var(--brown);
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 3px 0 rgba(78, 52, 46, 0.3);
-            transition: transform 0.15s, background 0.2s;
-        }
-
-        body.dark-mode .btn-icon { background: #16213e; border-color: #4dd0e1; }
-        body.tema-natal .btn-icon { background: #102b24; border-color: #ffd166; color: #fff8eb; }
-        .btn-icon.musica-ativa { background: #c8e6c9; border-color: #2e7d32; }
-        body.dark-mode .btn-icon.musica-ativa { background: #1b5e20; border-color: #69f0ae; }
-        body.tema-natal .btn-icon.musica-ativa { background: #1b6b46; border-color: #ffd166; }
-        .btn-icon:active { transform: translateY(2px); box-shadow: none; }
-
-        /* Botão de alternância Modo Normal / Modo Natalino */
-        .btn-modo-tema {
-            font-family: 'Fredoka One', cursive;
-            font-size: 12.5px;
-            padding: 6px 12px;
-            border-radius: 50px;
-            border: 2px solid #2e7d32;
-            background: #ffffff;
-            color: #1b5e20;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            white-space: nowrap;
-            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
-            transition: transform 0.15s, background 0.3s, color 0.3s;
-        }
-        .btn-modo-tema:active { transform: translateY(2px); box-shadow: none; }
-        body.dark-mode .btn-modo-tema {
-            background: #16213e;
-            border-color: #4dd0e1;
-            color: #4dd0e1;
-        }
-        body.tema-natal .btn-modo-tema {
-            background: linear-gradient(135deg, #d62828, #196f3d);
-            border-color: #ffd166;
-            color: #ffffff;
-            box-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
-        }
-
-        .titulo-header {
-            font-family: 'Patrick Hand', cursive;
-            font-size: 23px;
-            font-weight: bold;
-            color: var(--brown);
-            white-space: nowrap;
-        }
-
-        @media (max-width: 860px) {
-            .titulo-header { display: none; }
-            .btn-nav { font-size: 12px; padding: 5px 10px; }
-            .btn-modo-tema { font-size: 11.5px; padding: 5px 10px; }
-            .btn-home { font-size: 16px; padding: 4px 8px; }
-            .btn-icon { width: 33px; height: 33px; font-size: 16px; }
-        }
-
-        /* MENU DE MODALIDADES */
-        .container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            z-index: 10;
-            overflow-y: auto;
-            overflow-x: hidden;
-            -webkit-overflow-scrolling: touch;
-            padding: 16px 16px 36px 16px;
-            min-height: 0;
-        }
-
-        .cabecalho-trilha {
-            text-align: center;
-            margin-bottom: 18px;
-            max-width: 920px;
-            width: 100%;
-            background: var(--box-bg);
-            border: 3px solid #2e7d32;
-            border-radius: 22px;
-            padding: 14px 22px;
-            box-shadow: 0 5px 0 rgba(46, 125, 50, 0.35);
-            position: relative;
-        }
-
-        body.dark-mode .cabecalho-trilha {
-            border-color: #4dd0e1;
-            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
-        }
-
-        body.tema-natal .cabecalho-trilha {
-            border-color: #ffd166;
-            box-shadow: 0 6px 0 #7f1218, 0 0 22px rgba(255, 209, 102, 0.25);
-        }
-
-        /* Dragãozinho Noel decorativo no cabeçalho quando em Modo Natalino */
-        .dragao-noel-emblema {
-            display: none;
-            width: 72px;
-            height: 72px;
-            margin: -6px auto 4px;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
-            animation: balancoNoel 2.8s ease-in-out infinite;
-        }
-
-        body.tema-natal .dragao-noel-emblema {
-            display: block;
-        }
-
-        @keyframes balancoNoel {
-            0%, 100% { transform: rotate(-4deg) translateY(0); }
-            50% { transform: rotate(4deg) translateY(-5px); }
-        }
-
-        .etapa-pill {
-            display: inline-block;
-            background: #2e7d32;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 3px 12px;
-            border-radius: 50px;
-            margin-bottom: 6px;
-        }
-
-        body.tema-natal .etapa-pill {
-            background: #d62828;
-            border: 1px solid #ffd166;
-        }
-
-        .titulo-reino {
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(24px, 5vw, 34px);
-            color: #2e7d32;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-            text-shadow: 2px 2px 0 rgba(200, 230, 201, 0.9);
-        }
-
-        body.dark-mode .titulo-reino { color: #69f0ae; text-shadow: none; }
-        body.tema-natal .titulo-reino {
-            color: #ffd166;
-            text-shadow: 2px 2px 0 #7f1218;
-        }
-
-        .subtitulo-magico {
-            font-family: 'Patrick Hand', cursive;
-            font-size: clamp(18px, 4vw, 22px);
-            color: var(--brown);
-        }
-
-        .modalidades-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            max-width: 920px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .card-modalidade {
-            background: var(--card-tint, var(--card-bg));
-            border-radius: 22px;
-            border: 3px solid var(--card-color, var(--turquoise));
-            box-shadow: 0 6px 0 var(--card-color, var(--turquoise));
-            padding: 18px 14px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 168px;
-            user-select: none;
-            position: relative;
-        }
-
-        body.dark-mode .card-modalidade { background: var(--card-bg); }
-
-        body.tema-natal .card-modalidade {
-            background: linear-gradient(155deg, #13382d 0%, #0d241e 100%);
-            border-color: #ffd166;
-            box-shadow: 0 6px 0 #7f1218, 0 0 16px rgba(255, 209, 102, 0.16);
-        }
-
-        /* Filete de neve no topo dos cards no Modo Natalino */
-        body.tema-natal .card-modalidade::before {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: 16px;
-            right: 16px;
-            height: 6px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), rgba(203, 232, 255, 0.95), rgba(255, 255, 255, 0.9), transparent);
-            pointer-events: none;
-        }
-
-        .card-modalidade:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--card-color, var(--turquoise)); }
-        body.tema-natal .card-modalidade:hover { box-shadow: 0 10px 0 #7f1218, 0 0 24px rgba(255, 209, 102, 0.4); }
-        .card-modalidade:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--card-color, var(--turquoise)); }
-
-        .emoji-modalidade { font-size: clamp(36px, 7vw, 46px); line-height: 1.1; }
-
-        .titulo-modalidade {
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(18px, 3.8vw, 21px);
-            color: var(--brown);
-        }
-
-        .badge-modalidade {
-            font-family: 'Nunito', sans-serif;
-            font-size: 13px;
-            font-weight: 800;
-            background: var(--card-color, var(--turquoise));
-            color: #ffffff;
-            padding: 4px 14px;
-            border-radius: 50px;
-        }
-
-        body.tema-natal .badge-modalidade {
-            background: #d62828;
-            border: 1px solid #ffd166;
-        }
-
-        .desc-modalidade {
-            font-size: 14px;
-            font-weight: 700;
-            opacity: 0.9;
-        }
-
-        /* ÁREA DO JOGO */
-        .game-area {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: var(--bg-gradient);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .game-area::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 31px,
-                var(--ruled-line) 31px,
-                var(--ruled-line) 32px
-            );
-            background-size: 100% 32px;
-        }
-
-        .game-header {
-            position: relative;
-            z-index: 10;
-            flex-shrink: 0;
-            background: var(--header-bg);
-            border-bottom: 3px solid #2e7d32;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-        }
-
-        body.dark-mode .game-header { border-bottom-color: #4dd0e1; }
-        body.tema-natal .game-header { border-bottom-color: #ffd166; }
-
-        /* BARRA DE PROGRESSO E ESTRELAS */
-        .progress-container {
-            position: relative;
-            z-index: 10;
-            flex-shrink: 0;
-            margin: 8px 14px 4px 14px;
-            background: #fff3cd;
-            border: 3px solid #ff8f00;
-            border-radius: 50px;
-            padding: 5px 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        body.dark-mode .progress-container { background: #16213e; border-color: #4dd0e1; }
-        body.tema-natal .progress-container { background: #102b24; border-color: #ffd166; }
-
-        .progress-text {
-            font-family: 'Fredoka One', cursive;
-            font-size: 14px;
-            color: var(--brown);
-            white-space: nowrap;
-        }
-
-        .progress-bar {
-            flex: 1;
-            height: 14px;
-            background: #d7ccc8;
-            border: 2px solid #8d6e63;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        body.dark-mode .progress-bar { background: #263238; border-color: #4dd0e1; }
-        body.tema-natal .progress-bar { background: #091a15; border-color: #ffd166; }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #00c853, #ff9100);
-            transition: width 0.4s ease;
-        }
-
-        body.tema-natal .progress-fill {
-            background: linear-gradient(90deg, #d62828, #ffd166, #2ec46b);
-        }
-
-        .estrelas-badge {
-            font-family: 'Fredoka One', cursive;
-            font-size: 14px;
-            background: #ff8f00;
-            color: #ffffff;
-            padding: 2px 12px;
-            border-radius: 50px;
-            white-space: nowrap;
-        }
-
-        body.tema-natal .estrelas-badge {
-            background: #d62828;
-            border: 1px solid #ffd166;
-        }
-
-        /* ÁREA DA PERGUNTA E FIGURAS */
-        .pergunta-card {
-            position: relative;
-            z-index: 10;
-            flex: 1;
-            margin: 4px 14px;
-            background: var(--box-bg);
-            border: 3px solid #ff8f00;
-            border-radius: 20px;
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            overflow-y: auto;
-            min-height: 0;
-        }
-
-        body.dark-mode .pergunta-card { border-color: #4dd0e1; }
-        body.tema-natal .pergunta-card {
-            border-color: #ffd166;
-            box-shadow: 0 0 22px rgba(255, 209, 102, 0.16);
-        }
-
-        .pergunta-topo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .pergunta-texto {
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(20px, 4.5vw, 27px);
-            color: #e65100;
-            text-align: center;
-        }
-
-        body.dark-mode .pergunta-texto { color: #ffd54f; }
-        body.tema-natal .pergunta-texto { color: #ffd166; text-shadow: 2px 2px 0 #7f1218; }
-
-        .btn-falar {
-            background: #00acc1;
-            color: #ffffff;
-            border: 2px solid #006064;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            font-size: 18px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 0 #006064;
-        }
-
-        body.tema-natal .btn-falar {
-            background: #d62828;
-            border-color: #ffd166;
-            box-shadow: 0 3px 0 #7f1218;
-        }
-
-        .btn-falar:active { transform: translateY(2px); box-shadow: none; }
-
-        .figuras-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 8px 0;
-            width: 100%;
-        }
-
-        .sinal-soma {
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(30px, 6.5vw, 46px);
-            color: #e65100;
-            line-height: 1;
-            padding: 0 4px;
-            user-select: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        body.dark-mode .sinal-soma { color: #4dd0e1; }
-        body.tema-natal .sinal-soma { color: #ffd166; text-shadow: 2px 2px 0 #7f1218; }
-
-        .grupo-parcela {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            padding: 6px 10px;
-            border-radius: 16px;
-            border: 2px dashed rgba(255, 143, 0, 0.45);
-            background: rgba(255, 248, 225, 0.55);
-        }
-
-        body.dark-mode .grupo-parcela {
-            border-color: rgba(77, 208, 225, 0.45);
-            background: rgba(30, 45, 82, 0.45);
-        }
-
-        body.tema-natal .grupo-parcela {
-            border-color: rgba(255, 209, 102, 0.5);
-            background: rgba(13, 36, 30, 0.65);
-        }
-
-        .soma-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-        }
-
-        .item-quantidade {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 5px;
-            border-radius: 14px;
-            border: 2px solid transparent;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-        }
-
-        .item-milhao {
-            background: rgba(198, 40, 40, 0.12);
-            border-color: #c62828;
-        }
-
-        .item-centena-milhar {
-            background: rgba(0, 131, 143, 0.12);
-            border-color: #00838f;
-        }
-
-        .item-dezena-milhar {
-            background: rgba(46, 125, 50, 0.12);
-            border-color: #2e7d32;
-        }
-
-        .item-milhar {
-            background: rgba(123, 31, 162, 0.12);
-            border-color: #7b1fa2;
-        }
-
-        .item-centena {
-            background: rgba(21, 101, 192, 0.12);
-            border-color: #1565c0;
-        }
-
-        .item-dezena {
-            background: rgba(230, 81, 0, 0.12);
-            border-color: #ef6c00;
-        }
-
-        .item-unidade {
-            background: rgba(109, 76, 65, 0.12);
-            border-color: #6d4c41;
-        }
-
-        body.tema-natal .item-quantidade {
-            background: rgba(255, 255, 255, 0.08);
-            box-shadow: 0 0 10px rgba(255, 209, 102, 0.2);
-        }
-
-        .item-milhao img,
-        .item-centena-milhar img,
-        .item-dezena-milhar img,
-        .item-milhar img,
-        .item-centena img,
-        .item-dezena img {
-            width: clamp(78px, 14vw, 114px);
-            height: auto;
-            border-radius: 10px;
-            display: block;
-        }
-
-        .item-unidade img {
-            width: clamp(54px, 10vw, 76px);
-            height: auto;
-            border-radius: 10px;
-            display: block;
-        }
-
-        .soma-destaque {
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(28px, 7vw, 46px);
-            color: var(--brown);
-            background: #fff3cd;
-            border: 3px dashed #ff8f00;
-            padding: 10px 24px;
-            border-radius: 22px;
-        }
-
-        body.dark-mode .soma-destaque {
-            background: #1e2d52;
-            border-color: #4dd0e1;
-        }
-
-        body.tema-natal .soma-destaque {
-            background: #0d241e;
-            border-color: #ffd166;
-            color: #ffd166;
-        }
-
-        /* VISOR DE RESPOSTA + NAVEGAÇÃO ENTRE QUESTÕES */
-        .resposta-barra {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            width: 100%;
-            margin-top: 4px;
-        }
-
-        .resposta-visor {
-            min-width: 155px;
-            height: 48px;
-            padding: 0 16px;
-            border-radius: 14px;
-            border: 3px solid #ff7043;
-            background: #ffffff;
-            color: #4e342e;
-            font-family: 'Fredoka One', cursive;
-            font-size: 26px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
-            transition: all 0.2s ease;
-        }
-
-        body.dark-mode .resposta-visor {
-            background: #0f172a;
-            color: #ffffff;
-            border-color: #4dd0e1;
-        }
-
-        body.tema-natal .resposta-visor {
-            background: #091a15;
-            color: #fff8eb;
-            border-color: #d62828;
-            box-shadow: 0 0 12px rgba(255, 209, 102, 0.35);
-        }
-
-        .resposta-visor.tentativa {
-            border-color: #ff8f00;
-            background: #fff8e1;
-            color: #e65100;
-            animation: shake 0.35s ease-in-out;
-        }
-
-        .resposta-visor.acerto {
-            border-color: var(--verde-dragao);
-            background: #e8f5e9;
-            color: var(--verde-dragao);
-            transform: scale(1.06);
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
-        }
-
-        .btn-questao {
-            background: #ffd54f;
-            color: #4e342e;
-            border: 2px solid #f57f17;
-            box-shadow: 0 3px 0 #f57f17;
-        }
-
-        body.tema-natal .btn-questao {
-            background: #ffd166;
-            color: #3a1608;
-            border-color: #ffffff;
-            box-shadow: 0 3px 0 #8c161c;
-        }
-
-        /* FEEDBACK DIDÁTICO E ACOLHEDOR */
-        .feedback {
-            font-family: 'Nunito', sans-serif;
-            font-size: clamp(14px, 3.4vw, 16px);
-            font-weight: 800;
-            min-height: 28px;
-            text-align: center;
-            margin-top: 6px;
-            padding: 4px 14px;
-            border-radius: 14px;
-            transition: all 0.25s ease;
-        }
-
-        .feedback.acerto {
-            background: #e8f5e9;
-            border: 2px solid #43a047;
-            color: #1b5e20;
-        }
-
-        body.dark-mode .feedback.acerto,
-        body.tema-natal .feedback.acerto {
-            background: rgba(27, 94, 32, 0.55);
-            border-color: #69f0ae;
-            color: #69f0ae;
-        }
-
-        .feedback.incentivo {
-            background: #fff3e0;
-            border: 2px solid #ff9800;
-            color: #bf360c;
-        }
-
-        body.dark-mode .feedback.incentivo,
-        body.tema-natal .feedback.incentivo {
-            background: rgba(184, 29, 36, 0.45);
-            border-color: #ffd166;
-            color: #ffe89e;
-        }
-
-        /* TECLADO NUMÉRICO NA TELA */
-        .keypad-container {
-            position: relative;
-            z-index: 10;
-            flex-shrink: 0;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 7px;
-            padding: 8px 12px 12px 12px;
-            background: var(--keypad-bg);
-            border-top: 3px solid #ff7043;
-        }
-
-        body.dark-mode .keypad-container { border-top-color: #4dd0e1; }
-        body.tema-natal .keypad-container { border-top-color: #ffd166; }
-
-        .keypad-btn {
-            background: linear-gradient(180deg, #ffffff 0%, #fff3cd 100%);
-            color: #4e342e;
-            font-family: 'Fredoka One', cursive;
-            font-size: clamp(19px, 4.8vw, 25px);
-            padding: 7px 4px;
-            border-radius: 12px;
-            border: 2px solid #e65100;
-            cursor: pointer;
-            transition: transform 0.1s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 0 #e65100;
-        }
-
-        body.dark-mode .keypad-btn {
-            background: linear-gradient(180deg, #1e2d52 0%, #16213e 100%);
-            color: #ffffff;
-            border-color: #4dd0e1;
-            box-shadow: 0 4px 0 #00838f;
-        }
-
-        body.tema-natal .keypad-btn {
-            background: linear-gradient(180deg, #b81d24 0%, #7f1218 100%);
-            color: #fff8eb;
-            border-color: #ffd166;
-            box-shadow: 0 4px 0 #4a080c;
-        }
-
-        .keypad-btn:active { transform: translateY(3px); box-shadow: none; background: #00acc1; color: #ffffff; }
-
-        .keypad-btn.btn-apagar {
-            background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
-            border-color: #bf360c;
-            color: #ffffff;
-            grid-column: span 2;
-            font-size: clamp(15px, 3.8vw, 19px);
-            box-shadow: 0 4px 0 #bf360c;
-        }
-
-        body.tema-natal .keypad-btn.btn-apagar {
-            background: linear-gradient(180deg, #f4a261 0%, #c86d1f 100%);
-            border-color: #ffd166;
-            color: #1c1004;
-            box-shadow: 0 4px 0 #6e3809;
-        }
-
-        .keypad-btn.btn-verificar {
-            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
-            border-color: #1b5e20;
-            color: #ffffff;
-            grid-column: span 3;
-            font-size: clamp(16px, 4vw, 20px);
-            box-shadow: 0 4px 0 #1b5e20;
-        }
-
-        body.tema-natal .keypad-btn.btn-verificar {
-            background: linear-gradient(180deg, #2ec46b 0%, #196f3d 100%);
-            border-color: #ffd166;
-            box-shadow: 0 4px 0 #0d3d22;
-        }
-
-        /* OVERLAY DE CELEBRAÇÃO A CADA 10 ACERTOS (CHUVA DE PALMAS E FOGOS) */
-        .marco-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 15, 36, 0.72);
-            z-index: 250;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .marco-card {
-            background: var(--card-bg);
-            color: var(--brown);
-            border: 4px solid #ff8f00;
-            border-radius: 28px;
-            padding: 26px 24px;
-            text-align: center;
-            width: 90%;
-            max-width: 410px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-            animation: popCelebracao 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        body.tema-natal .marco-card {
-            border-color: #ffd166;
-        }
-
-        @keyframes popCelebracao {
-            0% { transform: scale(0.75); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .palmas-animadas {
-            font-size: 56px;
-            display: inline-block;
-            animation: baterPalmas 0.55s ease-in-out infinite alternate;
-        }
-
-        @keyframes baterPalmas {
-            0% { transform: scale(0.92) rotate(-6deg); }
-            100% { transform: scale(1.12) rotate(6deg); }
-        }
-
-        .marco-card h2 {
-            font-family: 'Fredoka One', cursive;
-            font-size: 30px;
-            color: #e65100;
-            margin: 8px 0;
-        }
-
-        body.dark-mode .marco-card h2,
-        body.tema-natal .marco-card h2 { color: #ffd54f; }
-
-        /* TELA DE VITÓRIA FINAL */
-        .victory-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 260;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        .victory-card {
-            background: var(--card-bg);
-            color: var(--brown);
-            border: 4px solid #ff8f00;
-            border-radius: 28px;
-            padding: 28px 24px;
-            text-align: center;
-            width: 90%;
-            max-width: 430px;
-            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
-        }
-
-        body.tema-natal .victory-card { border-color: #ffd166; }
-
-        .victory-card h2 { font-family: 'Fredoka One', cursive; font-size: 32px; color: #2e7d32; margin-bottom: 8px; }
-        body.dark-mode .victory-card h2 { color: #69f0ae; }
-        body.tema-natal .victory-card h2 { color: #ffd166; }
-
-        .btn-reiniciar {
-            background: var(--verde-dragao);
-            border: none;
-            padding: 13px 22px;
-            border-radius: 50px;
-            font-family: 'Fredoka One', cursive;
-            font-size: 17px;
-            color: white;
-            cursor: pointer;
-            margin-top: 10px;
-            width: 100%;
-            box-shadow: 0 4px 0 var(--verde-escuro);
-            transition: transform 0.2s;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-reiniciar:active { transform: translateY(3px); box-shadow: none; }
-
-        @media (max-width: 540px) {
-            .modalidades-grid { grid-template-columns: 1fr; gap: 12px; }
-            .card-modalidade {
-                min-height: 94px;
-                flex-direction: row;
-                justify-content: flex-start;
-                text-align: left;
-                padding: 14px 16px;
-                gap: 14px;
-            }
-            .info-modalidade { align-items: flex-start; }
-        }
-
-        .info-modalidade {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .pergunta-card::-webkit-scrollbar,
-        .container::-webkit-scrollbar { width: 6px; }
-        .pergunta-card::-webkit-scrollbar-thumb,
-        .container::-webkit-scrollbar-thumb { background: #ff8f00; border-radius: 10px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragãozinho da Matemática - Soma e Subtração</title>
+  <style>
+    :root {
+      --bg: #111827;
+      --card: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --border: #374151;
+      --slot-bg: #111827;
+    }
+
+    body.light-mode {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --border: #cbd5e1;
+      --slot-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-box {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .operation-text {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 4px 0;
+    }
+
+    .hint-text {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    /* Área visual dos ovos */
+    .visual-area {
+      background: var(--slot-bg);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .group-block {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      min-width: 110px;
+    }
+
+    .op-symbol {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      padding: 0 6px;
+    }
+
+    .egg-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 4px;
+      transition: transform 0.2s, opacity 0.25s, box-shadow 0.2s;
+      user-select: none;
+    }
+
+    .egg-item img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .egg-item.dezena img {
+      width: 72px;
+      height: 72px;
+    }
+
+    .egg-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Destaque para itens clicáveis na subtração */
+    .egg-item.to-subtract {
+      border: 2px dashed var(--danger);
+      background: rgba(239, 68, 68, 0.14);
+      cursor: pointer;
+      animation: pulse-remove 1.3s infinite;
+    }
+
+    .egg-item.to-subtract:hover {
+      transform: scale(1.08);
+    }
+
+    .egg-item.to-subtract::after {
+      content: "✕";
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .egg-item.removed {
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+      width: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    @keyframes pulse-remove {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    /* Campo de interrogação na soma */
+    .target-add-box {
+      border: 2px dashed var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+      min-width: 140px;
+      min-height: 92px;
+      padding: 10px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .q-mark {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    /* Controles opcionais para adicionar na soma */
+    .add-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slot-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .add-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .add-btn img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .add-btn.reset-btn {
+      color: var(--muted);
+    }
+
+    /* Área de resposta */
+    .answer-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .answer-input {
+      width: 120px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--slot-bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-check {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 24px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-check:hover {
+      background: var(--accent-hover);
+    }
+
+    .feedback {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin-top: 14px;
+      min-height: 26px;
+    }
+
+    .feedback.ok { color: #10b981; }
+    .feedback.err { color: #f59e0b; }
+
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Camada de Flocos de Neve (Modo Natalino) -->
-    <div id="neveNatalLayer" aria-hidden="true"></div>
+  <div class="topbar">
+    <div class="badge">⭐ Pontos: <span id="score">0</span></div>
+    <button class="theme-btn" id="themeToggle">☀️ Modo Claro</button>
+  </div>
 
-    <header class="header">
-        <div class="nav-grupo">
-            <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
-            <a href="https://letramento-vogais.vercel.app/numeros.html" class="btn-nav btn-voltar">⬅️ Números</a>
-            <a href="index.html" class="btn-nav btn-etapa1">🐉 Etapas</a>
-        </div>
-        <span class="titulo-header" id="headerTituloPrincipal">🥚 Etapa 2 • Reino das Quantidades</span>
-        <div class="nav-grupo">
-            <button type="button" class="btn-modo-tema btn-toggle-natal" onclick="toggleModoNatalino()" title="Alternar entre Modo Normal e Modo Natalino">🎄 Natal</button>
-            <button class="btn-icon musica-toggle-btn" onclick="toggleMusica()" title="Música de Fundo">🎵</button>
-            <button class="btn-icon" id="btnAssistivo" title="Modo Alto Contraste">👁️</button>
-            <button class="btn-icon" id="btnFullscreen" title="Tela Cheia">⛶</button>
-            <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()" id="themeIcon" title="Alternar modo de leitura">🌙</button>
-        </div>
-    </header>
-
-    <!-- Cordão de luzes piscantes (Modo Natalino) -->
-    <div class="cordao-natal" id="cordaoNatalMenu" aria-hidden="true"></div>
-
-    <div class="container" id="menuModalidades">
-        <div class="cabecalho-trilha">
-            <!-- Ilustração SVG do Dragãozinho de Natal (exibida apenas no Modo Natalino) -->
-            <svg class="dragao-noel-emblema" viewBox="0 0 100 100" aria-hidden="true">
-                <path d="M22,58 Q6,44 18,34 Q28,44 30,54 Z" fill="#ffd166"/>
-                <path d="M78,58 Q94,44 82,34 Q72,44 70,54 Z" fill="#ffd166"/>
-                <circle cx="50" cy="68" r="20" fill="#2d9d62"/>
-                <ellipse cx="50" cy="70" rx="11" ry="13" fill="#a8e6cf"/>
-                <circle cx="50" cy="46" r="17" fill="#38b873"/>
-                <circle cx="43" cy="45" r="3.8" fill="#fff"/>
-                <circle cx="57" cy="45" r="3.8" fill="#fff"/>
-                <circle cx="44" cy="45" r="1.9" fill="#111"/>
-                <circle cx="58" cy="45" r="1.9" fill="#111"/>
-                <path d="M44,52 Q50,57 56,52" stroke="#103b24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                <rect x="34" y="58" width="32" height="7" rx="3.5" fill="#d62828"/>
-                <rect x="41" y="58" width="5" height="7" fill="#fff"/>
-                <rect x="53" y="58" width="5" height="7" fill="#fff"/>
-                <path d="M58,63 L65,77 L57,78 L53,64 Z" fill="#d62828"/>
-                <path d="M33,33 Q48,10 72,26 Q60,30 56,33 Z" fill="#d62828"/>
-                <rect x="31" y="30" width="38" height="7" rx="3.5" fill="#ffffff"/>
-                <circle cx="73" cy="27" r="5" fill="#ffffff"/>
-            </svg>
-
-            <span class="etapa-pill" id="etapaPillTexto">Etapa 2 • Associar Números a Quantidades</span>
-            <h1 class="titulo-reino" id="tituloReinoMenu">🥚 Reino das Quantidades</h1>
-            <p class="subtitulo-magico" id="subtituloReinoMenu">Escolha um desafio, observe a plaquinha de cada grupo de ovos e digite a quantidade total! 🐉✨</p>
-        </div>
-
-        <div class="modalidades-grid">
-            <div class="card-modalidade" data-modal="dezenas" style="--card-color: #0097a7; --card-tint: #e0f7fa;">
-                <span class="emoji-modalidade">🥚🔟</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Dezenas e Unidades</h2>
-                    <span class="badge-modalidade">1 a 100</span>
-                    <p class="desc-modalidade">Some grupos de 10 e 1 ovo!</p>
-                </div>
-            </div>
-
-            <div class="card-modalidade" data-modal="soma" style="--card-color: #2e7d32; --card-tint: #e8f5e9;">
-                <span class="emoji-modalidade">➕🐲</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Soma Fácil</h2>
-                    <span class="badge-modalidade">20 desafios</span>
-                    <p class="desc-modalidade">Junte dezenas e unidades!</p>
-                </div>
-            </div>
-
-            <div class="card-modalidade" data-modal="subtracao" style="--card-color: #e65100; --card-tint: #fff3e0;">
-                <span class="emoji-modalidade">➖🥚</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Subtração Fácil</h2>
-                    <span class="badge-modalidade">20 desafios</span>
-                    <p class="desc-modalidade">Subtrações até 99 (ex: 100 - 1)!</p>
-                </div>
-            </div>
-
-            <div class="card-modalidade" data-modal="misto" style="--card-color: #00897b; --card-tint: #e0f2f1;">
-                <span class="emoji-modalidade">➕➖</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Misto (+ e -)</h2>
-                    <span class="badge-modalidade">20 desafios</span>
-                    <p class="desc-modalidade">Desafios de soma e subtração!</p>
-                </div>
-            </div>
-
-            <div class="card-modalidade" data-modal="centenas" style="--card-color: #1565c0; --card-tint: #e3f2fd;">
-                <span class="emoji-modalidade">💯🐉</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Centenas</h2>
-                    <span class="badge-modalidade">100 a 1.000</span>
-                    <p class="desc-modalidade">Quantidades de 100, 10 e 1 ovo!</p>
-                </div>
-            </div>
-
-            <div class="card-modalidade" data-modal="milhares" style="--card-color: #7b1fa2; --card-tint: #f3e5f5;">
-                <span class="emoji-modalidade">🗺️✨</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Milhares</h2>
-                    <span class="badge-modalidade">1.000 a 10.000</span>
-                    <p class="desc-modalidade">Quantidades de 1.000 a 10.000 ovos!</p>
-                </div>
-            </div>
-
-            <div class="card-modalidade" data-modal="milhoes" style="--card-color: #c62828; --card-tint: #ffebee;">
-                <span class="emoji-modalidade">👑🏔️</span>
-                <div class="info-modalidade">
-                    <h2 class="titulo-modalidade">Até 1 Milhão</h2>
-                    <span class="badge-modalidade">10.000 a 1.000.000</span>
-                    <p class="desc-modalidade">10.000, 100.000 e 1.000.000 de ovos!</p>
-                </div>
-            </div>
-        </div>
+  <div class="card">
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="misto">Exercício Misto</button>
+      <button class="mode-btn" data-mode="sub">Só Subtração</button>
+      <button class="mode-btn" data-mode="soma">Só Soma</button>
     </div>
 
-    <!-- ÁREA DO JOGO -->
-    <div id="areaJogo" class="game-area">
-        <div class="game-header">
-            <div class="nav-grupo">
-                <a href="https://letramento-vogais.vercel.app/index.html" class="btn-nav btn-home" title="Página Inicial">🏠</a>
-                <button class="btn-nav btn-voltar" onclick="voltarModalidades()">⬅️ Modos</button>
-                <a href="index.html" class="btn-nav btn-etapa1">🐉 Etapas</a>
-            </div>
-            <span class="titulo-header" id="tituloModoJogo">🥚 Reino das Quantidades</span>
-            <div class="nav-grupo">
-                <button type="button" class="btn-modo-tema btn-toggle-natal" onclick="toggleModoNatalino()" title="Alternar entre Modo Normal e Modo Natalino">🎄 Natal</button>
-                <button class="btn-icon musica-toggle-btn" onclick="toggleMusica()" title="Música de Fundo">🎵</button>
-                <button class="btn-icon" onclick="toggleAssistivo()" title="Modo Alto Contraste">👁️</button>
-                <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()" title="Alternar modo de leitura">🌙</button>
-            </div>
-        </div>
-
-        <div class="cordao-natal" id="cordaoNatalJogo" aria-hidden="true"></div>
-
-        <div class="progress-container">
-            <span class="progress-text" id="progressoTexto">Questão 1 / 10</span>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressoFill" style="width: 0%"></div>
-            </div>
-            <span class="estrelas-badge" title="Acertos e Estrelas">✅ <span id="acertosCount">0</span> • ⭐ <span id="estrelasCount">0</span></span>
-        </div>
-
-        <div class="pergunta-card">
-            <div id="perguntaContainer" style="width: 100%; display: flex; flex-direction: column; align-items: center;"></div>
-
-            <div class="resposta-barra">
-                <button id="btnAnterior" class="btn-nav btn-questao" onclick="anteriorQuestao()" disabled>◀ Anterior</button>
-                <div id="respostaVisor" class="resposta-visor">?</div>
-                <button id="btnProximo" class="btn-nav btn-questao" onclick="proximaQuestao()" disabled>Próxima ▶</button>
-            </div>
-
-            <div id="feedback" class="feedback"></div>
-        </div>
-
-        <div class="keypad-container" id="tecladoNumerico"></div>
+    <div class="question-box">
+      <div class="operation-text" id="operationText">55 - 3 = ?</div>
+      <p class="hint-text" id="hintText"></p>
     </div>
 
-    <script>
-        // ========== MODO NORMAL vs MODO NATALINO (2026) ==========
-        let modoNatalino = localStorage.getItem('modoNatalQuantidades') === 'true';
+    <!-- Área visual com os ovos -->
+    <div class="visual-area" id="visualArea"></div>
 
-        function inicializarDecoracaoNatal() {
-            const neveLayer = document.getElementById('neveNatalLayer');
-            if (neveLayer && neveLayer.children.length === 0) {
-                const simbolos = ['❄', '❅', '❆', '•'];
-                for (let i = 0; i < 26; i++) {
-                    const floco = document.createElement('span');
-                    floco.className = 'floco-natal';
-                    floco.textContent = simbolos[i % simbolos.length];
-                    floco.style.left = (Math.random() * 100) + '%';
-                    floco.style.fontSize = (Math.random() * 12 + 10) + 'px';
-                    floco.style.animationDuration = (Math.random() * 8 + 8) + 's';
-                    floco.style.animationDelay = (-Math.random() * 12) + 's';
-                    neveLayer.appendChild(floco);
-                }
-            }
+    <!-- Botões opcionais (exibidos apenas na soma) -->
+    <div class="add-controls" id="addControls" style="display: none;">
+      <button class="add-btn" id="btnAdd10">
+        <img src="10_ovos.png" alt="10 ovos" /> +10
+      </button>
+      <button class="add-btn" id="btnAdd1">
+        <img src="1_ovo.png" alt="1 ovo" /> +1
+      </button>
+      <button class="add-btn reset-btn" id="btnResetAdd">Limpar (?)</button>
+    </div>
 
-            ['cordaoNatalMenu', 'cordaoNatalJogo'].forEach(id => {
-                const cordao = document.getElementById(id);
-                if (!cordao) return;
-                const classes = ['lampada-v', 'lampada-d', 'lampada-g', 'lampada-a'];
-                const qtd = Math.max(14, Math.floor(window.innerWidth / 52));
-                cordao.innerHTML = '';
-                for (let i = 0; i < qtd; i++) {
-                    const lamp = document.createElement('span');
-                    lamp.className = 'lampada-natal ' + classes[i % classes.length];
-                    cordao.appendChild(lamp);
-                }
-            });
-        }
+    <!-- Resposta sempre liberada (recurso visual é opcional) -->
+    <div class="answer-row">
+      <input
+        type="number"
+        inputmode="numeric"
+        class="answer-input"
+        id="answerInput"
+        placeholder="?"
+        autocomplete="off"
+      />
+      <button class="btn-check" id="btnCheck">Verificar</button>
+    </div>
 
-        function aplicarModoNatalino() {
-            document.body.classList.toggle('tema-natal', modoNatalino);
+    <div class="feedback" id="feedback"></div>
+  </div>
 
-            document.querySelectorAll('.btn-toggle-natal').forEach(btn => {
-                btn.textContent = modoNatalino ? '🐉 Normal' : '🎄 Natal';
-                btn.title = modoNatalino ? 'Voltar ao Modo Normal' : 'Ativar Modo Natalino 2026';
-            });
+  <script>
+    // Estado do jogo
+    let gameMode = "misto"; // "misto" | "sub" | "soma"
+    let score = 0;
+    let current = {
+      type: "sub", // "sub" ou "soma"
+      a: 55,
+      b: 3,
+      answer: 52,
+      addedValue: 0,
+      removedCount: 0,
+      toRemoveTotal: 3
+    };
 
-            const metaTheme = document.getElementById('metaThemeColor');
-            if (metaTheme) {
-                metaTheme.setAttribute('content', modoNatalino ? '#b81d24' : '#ffd180');
-            }
+    const elOperation = document.getElementById("operationText");
+    const elHint = document.getElementById("hintText");
+    const elVisual = document.getElementById("visualArea");
+    const elAddControls = document.getElementById("addControls");
+    const elInput = document.getElementById("answerInput");
+    const elFeedback = document.getElementById("feedback");
+    const elScore = document.getElementById("score");
 
-            const headerTitulo = document.getElementById('headerTituloPrincipal');
-            const etapaPill = document.getElementById('etapaPillTexto');
-            const tituloReino = document.getElementById('tituloReinoMenu');
-            const subtituloReino = document.getElementById('subtituloReinoMenu');
+    // Alternar tema claro/escuro
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      document.body.classList.toggle("light-mode");
+      this.textContent = document.body.classList.contains("light-mode")
+        ? "🌙 Modo Noturno"
+        : "☀️ Modo Claro";
+    });
 
-            if (modoNatalino) {
-                if (headerTitulo) headerTitulo.textContent = '🎄 Etapa 2 • Reino das Quantidades (Natal 2026)';
-                if (etapaPill) etapaPill.textContent = '❄️ Edição Especial • Natal Encantado 2026 ❄️';
-                if (tituloReino) tituloReino.textContent = '🎄 Reino das Quantidades 🎅';
-                if (subtituloReino) subtituloReino.textContent = 'Ajude o Dragãozinho Noel a contar os ovos mágicos deste Natal! 🎁🐉✨';
-            } else {
-                if (headerTitulo) headerTitulo.textContent = '🥚 Etapa 2 • Reino das Quantidades';
-                if (etapaPill) etapaPill.textContent = 'Etapa 2 • Associar Números a Quantidades';
-                if (tituloReino) tituloReino.textContent = '🥚 Reino das Quantidades';
-                if (subtituloReino) subtituloReino.textContent = 'Escolha um desafio, observe a plaquinha de cada grupo de ovos e digite a quantidade total! 🐉✨';
-            }
-        }
+    // Troca de modo (Misto, Subtração, Soma)
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        gameMode = btn.dataset.mode;
+        generateQuestion();
+      });
+    });
 
-        function toggleModoNatalino() {
-            modoNatalino = !modoNatalino;
-            localStorage.setItem('modoNatalQuantidades', modoNatalino);
-            aplicarModoNatalino();
+    // Utilitário para criar imagem de 10 ovos ou 1 ovo
+    function createEggEl(value, options = {}) {
+      const div = document.createElement("div");
+      const isDezena = value === 10;
+      div.className = "egg-item" + (isDezena ? " dezena" : "");
+      if (options.toSubtract) div.classList.add("to-subtract");
 
-            if (modoNatalino && typeof confetti === 'function') {
-                confetti({
-                    particleCount: 45,
-                    spread: 70,
-                    origin: { y: 0.4 },
-                    colors: ['#d62828', '#2ec46b', '#ffd166', '#ffffff']
-                });
-            }
-        }
+      const img = document.createElement("img");
+      img.src = isDezena ? "10_ovos.png" : "1_ovo.png";
+      img.alt = isDezena ? "10 ovos" : "1 ovo";
 
-        // ========== MÚSICA DE FUNDO AMBIENTE (voo_do_dragao.mp3) ==========
-        const VOLUME_MUSICA_AMBIENTE = 0.15;
-        const VOLUME_MUSICA_FALA = 0.07;
+      const label = document.createElement("span");
+      label.className = "egg-label";
+      label.textContent = isDezena ? "10" : "1";
 
-        const musicaFundo = new Audio('voo_do_dragao.mp3');
-        musicaFundo.loop = true;
-        musicaFundo.volume = VOLUME_MUSICA_AMBIENTE;
+      div.appendChild(img);
+      div.appendChild(label);
+      return div;
+    }
 
-        let musicaAtiva = localStorage.getItem('musicaFundoAtiva') !== 'false';
+    // Gera uma nova pergunta aleatória
+    function generateQuestion() {
+      elFeedback.textContent = "";
+      elFeedback.className = "feedback";
+      elInput.value = "";
+      current.addedValue = 0;
+      current.removedCount = 0;
 
-        function ajustarVolumeMusica(falando) {
-            if (!musicaFundo) return;
-            musicaFundo.volume = falando ? VOLUME_MUSICA_FALA : VOLUME_MUSICA_AMBIENTE;
-        }
+      let type = gameMode;
+      if (type === "misto") {
+        type = Math.random() < 0.5 ? "sub" : "soma";
+      }
 
-        function atualizarBotoesMusica() {
-            document.querySelectorAll('.musica-toggle-btn').forEach(btn => {
-                btn.innerText = musicaAtiva ? '🎵' : '🔇';
-                btn.classList.toggle('musica-ativa', musicaAtiva);
-            });
-        }
-
-        function iniciarMusicaSeAtiva() {
-            if (musicaAtiva && musicaFundo.paused) {
-                musicaFundo.volume = VOLUME_MUSICA_AMBIENTE;
-                musicaFundo.play().catch(() => {});
-            }
-        }
-
-        function toggleMusica() {
-            musicaAtiva = !musicaAtiva;
-            localStorage.setItem('musicaFundoAtiva', musicaAtiva);
-            atualizarBotoesMusica();
-            if (musicaAtiva) {
-                musicaFundo.volume = VOLUME_MUSICA_AMBIENTE;
-                musicaFundo.play().catch(() => {});
-            } else {
-                musicaFundo.pause();
-            }
-        }
-
-        function habilitarMusicaPrimeiraInteracao() {
-            iniciarMusicaSeAtiva();
-            document.removeEventListener('pointerdown', habilitarMusicaPrimeiraInteracao);
-            document.removeEventListener('keydown', habilitarMusicaPrimeiraInteracao);
-        }
-        document.addEventListener('pointerdown', habilitarMusicaPrimeiraInteracao, { once: true });
-        document.addEventListener('keydown', habilitarMusicaPrimeiraInteracao, { once: true });
-
-        // ========== TEMA DIURNO / NOTURNO & ASSISTIVO ==========
-        function aplicarTemaSalvo() {
-            if (localStorage.getItem('temaEscuro') === 'true') {
-                document.body.classList.add('dark-mode');
-            }
-            if (localStorage.getItem('modoAssistivo') === 'true') {
-                document.body.classList.add('assistivo');
-            }
-            atualizarIconeTema();
-        }
-
-        function atualizarIconeTema() {
-            const isDark = document.body.classList.contains('dark-mode');
-            document.querySelectorAll('.theme-toggle-icon, #themeIcon').forEach(el => {
-                el.innerText = isDark ? '☀️' : '🌙';
-            });
-        }
-
-        function toggleTheme() {
-            const isDark = document.body.classList.toggle('dark-mode');
-            localStorage.setItem('temaEscuro', isDark);
-            atualizarIconeTema();
-        }
-
-        function toggleAssistivo() {
-            document.body.classList.toggle('assistivo');
-            localStorage.setItem('modoAssistivo', document.body.classList.contains('assistivo'));
-        }
-
-        // ========== FRASES DIDÁTICAS E NÃO DEPRECIATIVAS ==========
-        const FRASES_ACERTO = [
-            "Muito bem!",
-            "Isso mesmo, você acertou!",
-            "Excelente contagem!",
-            "Parabéns, contou direitinho!",
-            "Maravilha, continue assim!",
-            "Você mandou muito bem!",
-            "Perfeito! Resposta certa!",
-            "Que legal, você conseguiu!",
-            "Brilhante! Acertou em cheio!",
-            "Show! Você está cada vez melhor!",
-            "Fantástico! Que bela contagem!"
-        ];
-
-        const FRASES_TENTAR_NOVAMENTE = [
-            "Continue tentando! Você consegue!",
-            "Não é esta a quantidade. Some os valores com calma e tente novamente!",
-            "Tente novamente! Observe a plaquinha de cada grupo com atenção.",
-            "Tente de novo! Você está quase lá!",
-            "Não foi desta vez, mas você está indo muito bem! Vamos tentar outra vez?",
-            "Quase lá! Veja os números nas plaquinhas devagar e tente de novo.",
-            "Boa tentativa! Olhe novamente cada quantidade e tente outra vez.",
-            "Ainda não é esse número. Vamos tentar novamente!",
-            "Calma, você consegue! Faça a conta mais uma vez e tente de novo."
-        ];
-
-        const DICAS_DIDATICAS = {
-            dezenas: "💡 Dica: observe as plaquinhas de 10 e 1 ovo e some as quantidades.",
-            soma: "💡 Dica: junte os dois grupos de ovos com calma e tente outra vez.",
-            subtracao: "💡 Dica: parta do primeiro grupo de ovos e tire a quantidade do segundo grupo.",
-            misto: "💡 Dica: observe bem o sinal (+ para juntar, - para tirar) antes de responder!",
-            centenas: "💡 Dica: some os grupos de 100, 10 e 1 ovo indicados nas plaquinhas.",
-            milhares: "💡 Dica: observe a plaquinha de cada grupo (1.000, 100, 10 e 1) e some tudo.",
-            milhoes: "💡 Dica: leia com atenção o valor na plaquinha de cada figura (10.000, 100.000 ou 1.000.000)."
+      if (type === "sub") {
+        // Exemplo: 55 - 3 ou 46 - 12 (garante resultado >= 0)
+        const a = Math.floor(Math.random() * 45) + 15; // 15 a 59
+        const b = Math.floor(Math.random() * Math.min(18, a - 1)) + 1; // 1 a 18
+        current = {
+          type: "sub",
+          a,
+          b,
+          answer: a - b,
+          removedCount: 0,
+          toRemoveTotal: b,
+          addedValue: 0
         };
-
-        let ultimoIndiceAcerto = -1;
-        let ultimoIndiceErro = -1;
-
-        function sortearFrase(lista, ultimoIndice) {
-            if (lista.length <= 1) return { texto: lista[0], indice: 0 };
-            let idx;
-            do {
-                idx = Math.floor(Math.random() * lista.length);
-            } while (idx === ultimoIndice);
-            return { texto: lista[idx], indice: idx };
-        }
-
-        // ========== VOZ SINCRONIZADA E EFEITOS SONOROS ==========
-        const speechSynthesisSupported = 'speechSynthesis' in window;
-        let falaSegurancaTimer = null;
-        let delayFalaTimer = null;
-        let speakStartTimer = null;
-        window._utteranceAtual = null;
-
-        function cancelarFalaAtual() {
-            if (falaSegurancaTimer) {
-                clearTimeout(falaSegurancaTimer);
-                falaSegurancaTimer = null;
-            }
-            if (delayFalaTimer) {
-                clearTimeout(delayFalaTimer);
-                delayFalaTimer = null;
-            }
-            if (speakStartTimer) {
-                clearTimeout(speakStartTimer);
-                speakStartTimer = null;
-            }
-            window._utteranceAtual = null;
-            ajustarVolumeMusica(false);
-            if (speechSynthesisSupported) {
-                try {
-                    window.speechSynthesis.cancel();
-                } catch (e) {}
-            }
-        }
-
-        function falar(texto, rate = 0.9, onFinish = null) {
-            cancelarFalaAtual();
-            const textoLimpo = String(texto);
-
-            let concluido = false;
-            const finalizarFala = () => {
-                if (concluido) return;
-                concluido = true;
-                if (falaSegurancaTimer) {
-                    clearTimeout(falaSegurancaTimer);
-                    falaSegurancaTimer = null;
-                }
-                window._utteranceAtual = null;
-                ajustarVolumeMusica(false);
-                if (typeof onFinish === 'function') {
-                    onFinish();
-                }
-            };
-
-            const tempoSeguranca = Math.max(3200, textoLimpo.length * 105 + 1800);
-
-            if (!speechSynthesisSupported) {
-                if (typeof onFinish === 'function') {
-                    falaSegurancaTimer = setTimeout(finalizarFala, Math.max(2200, textoLimpo.length * 70));
-                }
-                return;
-            }
-
-            speakStartTimer = setTimeout(() => {
-                speakStartTimer = null;
-                try {
-                    const utterance = new SpeechSynthesisUtterance(textoLimpo);
-                    utterance.lang = 'pt-BR';
-                    utterance.rate = rate;
-                    window._utteranceAtual = utterance;
-
-                    utterance.onstart = () => {
-                        ajustarVolumeMusica(true);
-                    };
-
-                    utterance.onend = () => {
-                        finalizarFala();
-                    };
-
-                    utterance.onerror = () => {
-                        finalizarFala();
-                    };
-
-                    if (typeof onFinish === 'function') {
-                        falaSegurancaTimer = setTimeout(finalizarFala, tempoSeguranca);
-                    }
-
-                    window.speechSynthesis.speak(utterance);
-                } catch (e) {
-                    if (typeof onFinish === 'function') {
-                        falaSegurancaTimer = setTimeout(finalizarFala, 2400);
-                    }
-                }
-            }, 90);
-        }
-
-        function falarPerguntaManual(texto) {
-            pararSomAtual();
-            falar(texto);
-        }
-
-        let audioCtx = null;
-        function obterAudioContext() {
-            if (!audioCtx) {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (Ctx) audioCtx = new Ctx();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
-
-        function tocarBipReserva(tipo) {
-            try {
-                const ctx = obterAudioContext();
-                if (!ctx) return;
-
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-
-                if (tipo === 'acerto') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
-                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.22);
-                } else if (tipo === 'erro') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(330, ctx.currentTime);
-                    osc.frequency.setValueAtTime(293.66, ctx.currentTime + 0.14);
-                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.28);
-                }
-            } catch (e) {}
-        }
-
-        function tocarChuvaDePalmas() {
-            try {
-                const ctx = obterAudioContext();
-                if (!ctx) return;
-
-                const totalPalmas = 38;
-
-                for (let i = 0; i < totalPalmas; i++) {
-                    const inicio = ctx.currentTime + (i * 0.075) + (Math.random() * 0.03);
-                    const tamanhoBuffer = Math.floor(ctx.sampleRate * 0.09);
-                    const buffer = ctx.createBuffer(1, tamanhoBuffer, ctx.sampleRate);
-                    const dados = buffer.getChannelData(0);
-
-                    for (let j = 0; j < tamanhoBuffer; j++) {
-                        dados[j] = (Math.random() * 2 - 1) * Math.exp(-j / (ctx.sampleRate * 0.022));
-                    }
-
-                    const fonte = ctx.createBufferSource();
-                    fonte.buffer = buffer;
-
-                    const filtro = ctx.createBiquadFilter();
-                    filtro.type = 'bandpass';
-                    filtro.frequency.value = 950 + Math.random() * 750;
-                    filtro.Q.value = 1.4;
-
-                    const ganho = ctx.createGain();
-                    const envelope = Math.sin((i / totalPalmas) * Math.PI);
-                    ganho.gain.setValueAtTime(0.01, inicio);
-                    ganho.gain.linearRampToValueAtTime(0.18 * (0.4 + envelope), inicio + 0.008);
-                    ganho.gain.exponentialRampToValueAtTime(0.001, inicio + 0.085);
-
-                    fonte.connect(filtro);
-                    filtro.connect(ganho);
-                    ganho.connect(ctx.destination);
-
-                    fonte.start(inicio);
-                    fonte.stop(inicio + 0.09);
-                }
-            } catch (e) {}
-        }
-
-        let somAtual = null;
-        let introTimer = null;
-
-        function pararSomAtual() {
-            if (introTimer) {
-                clearTimeout(introTimer);
-                introTimer = null;
-            }
-            if (somAtual) {
-                somAtual.onended = null;
-                somAtual.onerror = null;
-                somAtual.pause();
-                somAtual.currentTime = 0;
-                somAtual = null;
-            }
-            ajustarVolumeMusica(false);
-        }
-
-        function tocarSom(arquivo, tipoReserva = null, onEndedCallback = null) {
-            pararSomAtual();
-            if (!arquivo) {
-                if (typeof onEndedCallback === 'function') onEndedCallback();
-                return;
-            }
-
-            let finalizado = false;
-            const concluir = () => {
-                if (finalizado) return;
-                finalizado = true;
-                ajustarVolumeMusica(false);
-                if (typeof onEndedCallback === 'function') {
-                    onEndedCallback();
-                }
-            };
-
-            try {
-                const audio = new Audio(arquivo);
-                somAtual = audio;
-
-                audio.onplay = () => {
-                    if (onEndedCallback) ajustarVolumeMusica(true);
-                };
-
-                audio.onended = () => {
-                    if (somAtual === audio) somAtual = null;
-                    concluir();
-                };
-
-                audio.onerror = () => {
-                    if (somAtual === audio) somAtual = null;
-                    if (tipoReserva) tocarBipReserva(tipoReserva);
-                    concluir();
-                };
-
-                audio.play().catch(() => {
-                    if (somAtual === audio) somAtual = null;
-                    if (tipoReserva) tocarBipReserva(tipoReserva);
-                    concluir();
-                });
-            } catch (e) {
-                if (tipoReserva) tocarBipReserva(tipoReserva);
-                concluir();
-            }
-        }
-
-        // ========== BANCO DE QUESTÕES ==========
-        const NOMES_MODOS = {
-            dezenas: '🥚 Dezenas e Unidades',
-            soma: '➕ Soma Fácil',
-            subtracao: '➖ Subtração Fácil',
-            misto: '➕➖ Misto (Soma e Subtração)',
-            centenas: '💯 Centenas',
-            milhares: '🗺️ Milhares',
-            milhoes: '👑 Até 1 Milhão'
+        renderSubtraction();
+      } else {
+        // Soma: sempre exibimos o maior valor na esquerda
+        const n1 = Math.floor(Math.random() * 35) + 10; // 10 a 44
+        const n2 = Math.floor(Math.random() * 20) + 2;  // 2 a 21
+        const maior = Math.max(n1, n2);
+        const menor = Math.min(n1, n2);
+        current = {
+          type: "soma",
+          a: maior,
+          b: menor,
+          answer: maior + menor,
+          addedValue: 0,
+          removedCount: 0,
+          toRemoveTotal: 0
         };
-
-        function gerarTextoDezenaUnidade(valor) {
-            if (valor === 1) {
-                return {
-                    pergunta: 'Quantos ovos o dragão tem?',
-                    fala: 'Quantos ovos o dragão tem?'
-                };
-            }
-            if (valor < 10) {
-                const anterior = valor - 1;
-                const palavraAnterior = anterior === 1 ? 'ovo' : 'ovos';
-                return {
-                    pergunta: `${anterior} + 1 = ?`,
-                    fala: `${anterior} ${palavraAnterior} mais 1 ovo são quantos?`
-                };
-            }
-            if (valor === 10) {
-                return {
-                    pergunta: 'Quantos ovos o dragão tem?',
-                    fala: 'Quantos ovos o dragão tem?'
-                };
-            }
-            const dezenas = Math.floor(valor / 10);
-            const unidades = valor % 10;
-            const baseDezena = dezenas * 10;
-
-            if (unidades === 0) {
-                const anteriorDezena = baseDezena - 10;
-                return {
-                    pergunta: `${anteriorDezena} + 10 = ?`,
-                    fala: `${anteriorDezena} ovos mais 10 ovos são quantos?`
-                };
-            }
-
-            if (unidades === 1) {
-                return {
-                    pergunta: `${baseDezena} + 1 = ?`,
-                    fala: `${baseDezena} mais 1 é quanto?`
-                };
-            }
-
-            return {
-                pergunta: `${baseDezena} + ${unidades} = ?`,
-                fala: `${baseDezena} ovos mais ${unidades} ovos são quanto?`
-            };
-        }
-
-        function embaralhar(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-
-        // Gera 20 exercícios aleatórios fáceis de subtração com resultado até 99 (ex: 100 - 1 = 99)
-        function gerarExerciciosSubtracao(qtd = 20) {
-            const lista = [];
-            const usados = new Set();
-
-            // Garante que o exemplo clássico 100 - 1 = 99 apareça
-            lista.push({
-                a: 100,
-                b: 1,
-                op: '-',
-                pergunta: "100 - 1 = ?",
-                fala: "Quanto é 100 menos 1?",
-                resposta: 99
-            });
-            usados.add("100-1");
-
-            while (lista.length < qtd) {
-                const tipo = Math.floor(Math.random() * 4);
-                let a, b;
-
-                if (tipo === 0) {
-                    // Subtraindo unidades de uma dezena exata ou de 100 (ex: 100 - 5, 50 - 2)
-                    a = (Math.floor(Math.random() * 9) + 2) * 10; // 20 a 100
-                    b = Math.floor(Math.random() * 9) + 1;        // 1 a 9
-                } else if (tipo === 1) {
-                    // Subtraindo dezenas exatas (ex: 80 - 30, 90 - 40)
-                    a = (Math.floor(Math.random() * 9) + 2) * 10; // 20 a 100
-                    b = (Math.floor(Math.random() * (a / 10 - 1)) + 1) * 10;
-                } else if (tipo === 2) {
-                    // Subtraindo unidades sem "pedir emprestado" (ex: 47 - 4, 85 - 2)
-                    const d = Math.floor(Math.random() * 9) + 1;  // 1 a 9
-                    const u = Math.floor(Math.random() * 8) + 2;  // 2 a 9
-                    a = d * 10 + u;
-                    b = Math.floor(Math.random() * u) + 1;        // 1 a u
-                } else {
-                    // Subtraindo 10 ou 20 de qualquer número até 99 (ex: 64 - 10, 75 - 20)
-                    a = Math.floor(Math.random() * 80) + 20;      // 20 a 99
-                    b = (Math.floor(Math.random() * 2) + 1) * 10; // 10 ou 20
-                }
-
-                const resp = a - b;
-                const chave = `${a}-${b}`;
-                if (resp >= 0 && resp <= 99 && !usados.has(chave)) {
-                    usados.add(chave);
-                    lista.push({
-                        a,
-                        b,
-                        op: '-',
-                        pergunta: `${a} - ${b} = ?`,
-                        fala: `Quanto é ${a} menos ${b}?`,
-                        resposta: resp
-                    });
-                }
-            }
-            return embaralhar(lista);
-        }
-
-        // Gera 20 exercícios mistos (10 de soma + 10 de subtração) embaralhados
-        function gerarExerciciosMistos() {
-            const somas = exercicios.soma.map(q => ({ ...q, op: '+' }));
-            embaralhar(somas);
-            const subts = gerarExerciciosSubtracao(10);
-            const combinados = [...somas.slice(0, 10), ...subts];
-            return embaralhar(combinados);
-        }
-
-        const exercicios = {
-            dezenas: [],
-            soma: [
-                { a: 10, b: 5, op: '+', pergunta: "10 + 5 = ?", fala: "Quanto é 10 mais 5?", resposta: 15 },
-                { a: 20, b: 8, op: '+', pergunta: "20 + 8 = ?", fala: "Quanto é 20 mais 8?", resposta: 28 },
-                { a: 35, b: 4, op: '+', pergunta: "35 + 4 = ?", fala: "Quanto é 35 mais 4?", resposta: 39 },
-                { a: 42, b: 7, op: '+', pergunta: "42 + 7 = ?", fala: "Quanto é 42 mais 7?", resposta: 49 },
-                { a: 50, b: 12, op: '+', pergunta: "50 + 12 = ?", fala: "Quanto é 50 mais 12?", resposta: 62 },
-                { a: 63, b: 9, op: '+', pergunta: "63 + 9 = ?", fala: "Quanto é 63 mais 9?", resposta: 72 },
-                { a: 71, b: 8, op: '+', pergunta: "71 + 8 = ?", fala: "Quanto é 71 mais 8?", resposta: 79 },
-                { a: 84, b: 6, op: '+', pergunta: "84 + 6 = ?", fala: "Quanto é 84 mais 6?", resposta: 90 },
-                { a: 90, b: 10, op: '+', pergunta: "90 + 10 = ?", fala: "Quanto é 90 mais 10?", resposta: 100 },
-                { a: 15, b: 25, op: '+', pergunta: "15 + 25 = ?", fala: "Quanto é 15 mais 25?", resposta: 40 },
-                { a: 30, b: 45, op: '+', pergunta: "30 + 45 = ?", fala: "Quanto é 30 mais 45?", resposta: 75 },
-                { a: 52, b: 28, op: '+', pergunta: "52 + 28 = ?", fala: "Quanto é 52 mais 28?", resposta: 80 },
-                { a: 67, b: 33, op: '+', pergunta: "67 + 33 = ?", fala: "Quanto é 67 mais 33?", resposta: 100 },
-                { a: 44, b: 56, op: '+', pergunta: "44 + 56 = ?", fala: "Quanto é 44 mais 56?", resposta: 100 },
-                { a: 28, b: 37, op: '+', pergunta: "28 + 37 = ?", fala: "Quanto é 28 mais 37?", resposta: 65 },
-                { a: 19, b: 48, op: '+', pergunta: "19 + 48 = ?", fala: "Quanto é 19 mais 48?", resposta: 67 },
-                { a: 73, b: 19, op: '+', pergunta: "73 + 19 = ?", fala: "Quanto é 73 mais 19?", resposta: 92 },
-                { a: 55, b: 45, op: '+', pergunta: "55 + 45 = ?", fala: "Quanto é 55 mais 45?", resposta: 100 },
-                { a: 81, b: 12, op: '+', pergunta: "81 + 12 = ?", fala: "Quanto é 81 mais 12?", resposta: 93 },
-                { a: 36, b: 47, op: '+', pergunta: "36 + 47 = ?", fala: "Quanto é 36 mais 47?", resposta: 83 }
-            ],
-            subtracao: [],
-            misto: [],
-            centenas: [],
-            milhares: [],
-            milhoes: []
-        };
-
-        for (let i = 1; i <= 100; i++) {
-            const textos = gerarTextoDezenaUnidade(i);
-            exercicios.dezenas.push({
-                pergunta: textos.pergunta,
-                fala: textos.fala,
-                valor: i
-            });
-        }
-
-        const valoresCentenas = [
-            100, 120, 150, 200, 235, 300, 340, 412, 450, 500,
-            560, 625, 650, 700, 780, 815, 850, 900, 945, 1000
-        ];
-        valoresCentenas.forEach(v => {
-            exercicios.centenas.push({
-                pergunta: 'Quantos ovos há ao todo?',
-                fala: 'Quantos ovos há ao todo?',
-                valor: v
-            });
-        });
-
-        const valoresMilhares = [
-            1000, 1200, 1500, 2000, 2350, 3000, 3400, 4120, 4500, 5000,
-            5600, 6250, 6500, 7000, 7800, 8150, 8500, 9000, 9450, 10000
-        ];
-        valoresMilhares.forEach(v => {
-            exercicios.milhares.push({
-                pergunta: 'Quantos ovos há ao todo?',
-                fala: 'Quantos ovos há ao todo?',
-                valor: v
-            });
-        });
-
-        const valoresMilhoes = [
-            10000, 15000, 20000, 34000, 50000,
-            75000, 100000, 120000, 150000, 200000,
-            235000, 300000, 450000, 500000, 640000,
-            750000, 825000, 900000, 123456, 1000000
-        ];
-        valoresMilhoes.forEach(v => {
-            exercicios.milhoes.push({
-                pergunta: 'Quantos ovos há ao todo?',
-                fala: 'Quantos ovos há ao todo?',
-                valor: v
-            });
-        });
-
-        // ========== RENDERIZAÇÃO DE IMAGENS DE QUANTIDADE ==========
-        function gerarImagensValor(v) {
-            let html = '';
-            const milhoes        = Math.floor(v / 1000000);
-            const centenasMilhar = Math.floor((v % 1000000) / 100000);
-            const dezenasMilhar  = Math.floor((v % 100000) / 10000);
-            const milhares       = Math.floor((v % 10000) / 1000);
-            const centenas       = Math.floor((v % 1000) / 100);
-            const dezenas        = Math.floor((v % 100) / 10);
-            const unidades       = v % 10;
-
-            for (let i = 0; i < milhoes; i++) {
-                html += `<div class="item-quantidade item-milhao"><img src="1000000_ovos.png" alt="1.000.000 de ovos"></div>`;
-            }
-            for (let i = 0; i < centenasMilhar; i++) {
-                html += `<div class="item-quantidade item-centena-milhar"><img src="100000_ovos.png" alt="100.000 ovos"></div>`;
-            }
-            for (let i = 0; i < dezenasMilhar; i++) {
-                html += `<div class="item-quantidade item-dezena-milhar"><img src="10000_ovos.png" alt="10.000 ovos"></div>`;
-            }
-            for (let i = 0; i < milhares; i++) {
-                html += `<div class="item-quantidade item-milhar"><img src="1000_ovos.png" alt="1.000 ovos"></div>`;
-            }
-            for (let i = 0; i < centenas; i++) {
-                html += `<div class="item-quantidade item-centena"><img src="100_ovos.png" alt="100 ovos"></div>`;
-            }
-            for (let i = 0; i < dezenas; i++) {
-                html += `<div class="item-quantidade item-dezena"><img src="10_ovos.png" alt="10 ovos"></div>`;
-            }
-            for (let i = 0; i < unidades; i++) {
-                html += `<div class="item-quantidade item-unidade"><img src="1_ovo.png" alt="1 ovo"></div>`;
-            }
-            return html;
-        }
-
-        function gerarFigurasDezenasUnidades(v) {
-            const imgDezena = `<div class="item-quantidade item-dezena"><img src="10_ovos.png" alt="10 ovos"></div>`;
-            const imgUnidade = `<div class="item-quantidade item-unidade"><img src="1_ovo.png" alt="1 ovo"></div>`;
-            const sinalMais = `<span class="sinal-soma">+</span>`;
-
-            let html = '';
-
-            if (v === 1) {
-                return imgUnidade;
-            }
-            if (v < 10) {
-                for (let i = 0; i < v - 1; i++) {
-                    html += imgUnidade;
-                }
-                html += sinalMais + imgUnidade;
-                return html;
-            }
-            if (v === 10) {
-                return imgDezena;
-            }
-
-            const dezenas = Math.floor(v / 10);
-            const unidades = v % 10;
-
-            if (unidades === 0) {
-                for (let i = 0; i < dezenas - 1; i++) {
-                    html += imgDezena;
-                }
-                html += sinalMais + imgDezena;
-                return html;
-            }
-
-            for (let i = 0; i < dezenas; i++) {
-                html += imgDezena;
-            }
-            html += sinalMais;
-            for (let i = 0; i < unidades; i++) {
-                html += imgUnidade;
-            }
-            return html;
-        }
-
-        // ========== ESTADO DO JOGO ==========
-        let modalidadeAtual = null;
-        let questaoAtual = 0;
-        let questoes = [];
-        let estrelas = 0;
-        let totalAcertos = 0;
-        let ultimoMarcoCelebrado = 0;
-        let respostaDigitada = '';
-        let acertosPorQuestao = {};
-        let autoAvancoTimer = null;
-        let fogosInterval = null;
-        let transicionandoQuestao = false;
-
-        function obterCoresConfete() {
-            return modoNatalino
-                ? ['#d62828', '#2ec46b', '#ffd166', '#ffffff']
-                : ['#ff8f00', '#2e7d32', '#00acc1'];
-        }
-
-        function limparTimersTransicao() {
-            if (autoAvancoTimer) {
-                clearTimeout(autoAvancoTimer);
-                autoAvancoTimer = null;
-            }
-            cancelarFalaAtual();
-            transicionandoQuestao = false;
-        }
-
-        function montarTeclado() {
-            const teclado = document.getElementById('tecladoNumerico');
-            let html = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n =>
-                `<button class="keypad-btn" onclick="digitarNumero(${n})">${n}</button>`
-            ).join('');
-            html += `<button class="keypad-btn btn-apagar" onclick="apagarNumero()">⌫ APAGAR</button>`;
-            html += `<button class="keypad-btn btn-verificar" onclick="verificarResposta()">✓ VERIFICAR</button>`;
-            teclado.innerHTML = html;
-        }
-
-        function atualizarVisor() {
-            const visor = document.getElementById('respostaVisor');
-            visor.classList.remove('tentativa', 'acerto');
-            visor.innerText = respostaDigitada || '?';
-        }
-
-        function digitarNumero(n) {
-            if (!modalidadeAtual || transicionandoQuestao) return;
-            if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
-            if (respostaDigitada.length >= 7) return;
-            respostaDigitada += String(n);
-            atualizarVisor();
-        }
-
-        function apagarNumero() {
-            if (!modalidadeAtual || transicionandoQuestao) return;
-            if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
-            if (respostaDigitada.length > 0) {
-                respostaDigitada = respostaDigitada.slice(0, -1);
-                atualizarVisor();
-            }
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (!modalidadeAtual) return;
-            if (document.getElementById('telaVitoria') || document.getElementById('marcoCelebracao')) return;
-            if (/^[0-9]$/.test(e.key)) {
-                digitarNumero(parseInt(e.key, 10));
-            } else if (e.key === 'Backspace') {
-                apagarNumero();
-            } else if (e.key === 'Enter') {
-                verificarResposta();
-            }
-        });
-
-        function renderizarPergunta(silenciarFalaInicial = false) {
-            limparTimersTransicao();
-
-            const questao = questoes[questaoAtual];
-            const container = document.getElementById('perguntaContainer');
-            const progressoFill = document.getElementById('progressoFill');
-            const progressoTexto = document.getElementById('progressoTexto');
-            const estrelasSpan = document.getElementById('estrelasCount');
-            const acertosSpan = document.getElementById('acertosCount');
-
-            progressoTexto.textContent = `Questão ${questaoAtual + 1} / ${questoes.length}`;
-            progressoFill.style.width = `${((questaoAtual + 1) / questoes.length) * 100}%`;
-            estrelasSpan.textContent = estrelas;
-            acertosSpan.textContent = totalAcertos;
-
-            const textoFala = questao.fala || questao.pergunta;
-
-            let html = `
-                <div class="pergunta-topo">
-                    <div class="pergunta-texto">${questao.pergunta}</div>
-                    <button class="btn-falar" onclick="falarPerguntaManual('${textoFala.replace(/'/g, "\\'")}')" title="Ouvir pergunta">🔊</button>
-                </div>
-                <div class="figuras-container">`;
-
-            if (modalidadeAtual === 'soma' || modalidadeAtual === 'subtracao' || modalidadeAtual === 'misto') {
-                const simbolo = questao.op || (modalidadeAtual === 'subtracao' ? '-' : '+');
-                html += `
-                    <div class="soma-wrapper">
-                        <div class="soma-destaque">${questao.pergunta}</div>
-                        <div class="figuras-container" style="margin: 2px 0;">
-                            <div class="grupo-parcela">${gerarImagensValor(questao.a)}</div>
-                            <span class="sinal-soma">${simbolo}</span>
-                            <div class="grupo-parcela">${gerarImagensValor(questao.b)}</div>
-                        </div>
-                    </div>`;
-            } else if (modalidadeAtual === 'dezenas') {
-                html += gerarFigurasDezenasUnidades(questao.valor);
-            } else {
-                html += gerarImagensValor(questao.valor);
-            }
-
-            html += `</div>`;
-            container.innerHTML = html;
-
-            const jaAcertouEsta = !!acertosPorQuestao[questaoAtual];
-            respostaDigitada = jaAcertouEsta ? String(questao.valor !== undefined ? questao.valor : questao.resposta) : '';
-            atualizarVisor();
-            if (jaAcertouEsta) {
-                document.getElementById('respostaVisor').classList.add('acerto');
-            }
-
-            const feedback = document.getElementById('feedback');
-            feedback.innerHTML = '';
-            feedback.className = 'feedback';
-
-            document.getElementById('btnAnterior').disabled = questaoAtual === 0;
-            document.getElementById('btnProximo').disabled = !jaAcertouEsta || (questaoAtual + 1 >= questoes.length);
-
-            if (!silenciarFalaInicial) {
-                falar(textoFala);
-            }
-        }
-
-        function comemorarDezAcertos(qtdAcertos, callbackContinuar) {
-            tocarChuvaDePalmas();
-
-            if (fogosInterval) clearInterval(fogosInterval);
-            const fimFogos = Date.now() + 3500;
-            const coresFogos = modoNatalino
-                ? ['#d62828', '#2ec46b', '#ffd166', '#ffffff']
-                : ['#ff5722', '#ffd600', '#00e676', '#00b0ff', '#e040fb', '#ff1744'];
-
-            confetti({ particleCount: 70, spread: 80, origin: { x: 0.5, y: 0.45 }, colors: coresFogos, zIndex: 280 });
-
-            fogosInterval = setInterval(() => {
-                if (Date.now() > fimFogos) {
-                    clearInterval(fogosInterval);
-                    fogosInterval = null;
-                    return;
-                }
-                confetti({
-                    particleCount: 45,
-                    startVelocity: 32,
-                    spread: 360,
-                    ticks: 65,
-                    zIndex: 280,
-                    colors: coresFogos,
-                    origin: { x: 0.15 + Math.random() * 0.7, y: 0.15 + Math.random() * 0.35 }
-                });
-            }, 420);
-
-            const marcoHtml = `
-                <div class="marco-overlay" id="marcoCelebracao">
-                    <div class="marco-card">
-                        <div class="palmas-animadas">${modoNatalino ? '👏🎄👏' : '👏🎆👏'}</div>
-                        <h2>Chuva de Palmas!</h2>
-                        <p style="font-size: 19px; font-weight: 800; margin-bottom: 6px;">
-                            Você já acertou <span style="color: ${modoNatalino ? '#ffd166' : '#2e7d32'};">${qtdAcertos} quantidades</span>!
-                        </p>
-                        <p style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">
-                            Que conquista incrível! Continue brilhando com o dragãozinho! ${modoNatalino ? '🎅🐉' : '🌟🐉'}
-                        </p>
-                        <button class="btn-reiniciar" onclick="fecharMarcoCelebracao()">Continuar Jogando ▶</button>
-                    </div>
-                </div>
-            `;
-            document.body.insertAdjacentHTML('beforeend', marcoHtml);
-
-            window._acaoPosMarco = callbackContinuar;
-
-            falar(
-                `Parabéns! Chuva de palmas para você! Você já acertou ${qtdAcertos} quantidades! Continue assim!`,
-                0.92,
-                () => {
-                    autoAvancoTimer = setTimeout(() => {
-                        fecharMarcoCelebracao();
-                    }, 800);
-                }
-            );
-        }
-
-        window.fecharMarcoCelebracao = function() {
-            limparTimersTransicao();
-            const marco = document.getElementById('marcoCelebracao');
-            if (marco) marco.remove();
-            if (typeof window._acaoPosMarco === 'function') {
-                const fn = window._acaoPosMarco;
-                window._acaoPosMarco = null;
-                fn();
-            }
-        };
-
-        function verificarResposta() {
-            if (!modalidadeAtual || transicionandoQuestao) return;
-            if (document.getElementById('marcoCelebracao') || document.getElementById('telaVitoria')) return;
-
-            const visor = document.getElementById('respostaVisor');
-            const feedback = document.getElementById('feedback');
-            const questao = questoes[questaoAtual];
-            const valorCorreto = questao.valor !== undefined ? questao.valor : questao.resposta;
-
-            if (respostaDigitada === '') {
-                pararSomAtual();
-                feedback.innerHTML = '🐉 Digite um número no teclado abaixo para responder!';
-                feedback.className = 'feedback incentivo';
-                falar('Digite um número no teclado para responder!');
-                return;
-            }
-
-            const respostaNum = parseInt(respostaDigitada, 10);
-
-            if (respostaNum === valorCorreto) {
-                limparTimersTransicao();
-                transicionandoQuestao = true;
-
-                visor.classList.remove('tentativa');
-                visor.classList.add('acerto');
-                tocarSom('acerto.ogg', 'acerto');
-
-                const sortAcerto = sortearFrase(FRASES_ACERTO, ultimoIndiceAcerto);
-                ultimoIndiceAcerto = sortAcerto.indice;
-
-                let atingiuMarcoDez = false;
-
-                if (!acertosPorQuestao[questaoAtual]) {
-                    acertosPorQuestao[questaoAtual] = true;
-                    totalAcertos++;
-                    estrelas += 10;
-                    document.getElementById('acertosCount').textContent = totalAcertos;
-                    document.getElementById('estrelasCount').textContent = estrelas;
-
-                    if (totalAcertos % 10 === 0 && totalAcertos > ultimoMarcoCelebrado) {
-                        ultimoMarcoCelebrado = totalAcertos;
-                        atingiuMarcoDez = true;
-                    } else {
-                        confetti({ particleCount: 32, spread: 55, origin: { y: 0.7 }, colors: obterCoresConfete() });
-                    }
-                }
-
-                const valorFormatado = valorCorreto.toLocaleString('pt-BR');
-                feedback.innerHTML = `🌟 <strong>${valorFormatado}</strong>! ${sortAcerto.texto} (+10 ⭐)`;
-                feedback.className = 'feedback acerto';
-
-                const haProxima = questaoAtual + 1 < questoes.length;
-                document.getElementById('btnProximo').disabled = !haProxima;
-
-                const avancarOuFinalizar = () => {
-                    transicionandoQuestao = false;
-                    if (haProxima) {
-                        proximaQuestao();
-                    } else {
-                        mostrarVitoria();
-                    }
-                };
-
-                delayFalaTimer = setTimeout(() => {
-                    delayFalaTimer = null;
-                    falar(`${valorFormatado}! ${sortAcerto.texto}`, 0.92, () => {
-                        if (atingiuMarcoDez) {
-                            autoAvancoTimer = setTimeout(() => {
-                                comemorarDezAcertos(totalAcertos, avancarOuFinalizar);
-                            }, 450);
-                        } else {
-                            autoAvancoTimer = setTimeout(avancarOuFinalizar, 550);
-                        }
-                    });
-                }, 200);
-            } else {
-                limparTimersTransicao();
-                document.getElementById('btnProximo').disabled = !acertosPorQuestao[questaoAtual];
-
-                visor.classList.remove('acerto');
-                visor.classList.add('tentativa');
-                tocarSom('erro.ogg', 'erro');
-
-                const sortErro = sortearFrase(FRASES_TENTAR_NOVAMENTE, ultimoIndiceErro);
-                ultimoIndiceErro = sortErro.indice;
-
-                falar(sortErro.texto, 0.92);
-
-                const dica = DICAS_DIDATICAS[modalidadeAtual] || '';
-                feedback.innerHTML = `💛 ${sortErro.texto}<br><span style="font-size: 13px; opacity: 0.9;">${dica}</span>`;
-                feedback.className = 'feedback incentivo';
-
-                setTimeout(() => {
-                    respostaDigitada = '';
-                    atualizarVisor();
-                }, 750);
-            }
-        }
-
-        function proximaQuestao() {
-            if (!acertosPorQuestao[questaoAtual]) return;
-            if (questaoAtual + 1 < questoes.length) {
-                pararSomAtual();
-                questaoAtual++;
-                renderizarPergunta(false);
-            }
-        }
-
-        function anteriorQuestao() {
-            if (questaoAtual > 0) {
-                pararSomAtual();
-                questaoAtual--;
-                renderizarPergunta(false);
-            }
-        }
-
-        function mostrarVitoria() {
-            limparTimersTransicao();
-            pararSomAtual();
-            tocarChuvaDePalmas();
-            tocarSom('fim_jogo.ogg', 'acerto');
-
-            delayFalaTimer = setTimeout(() => {
-                delayFalaTimer = null;
-                falar('Parabéns! Você completou todas as missões do Reino das Quantidades!', 0.9);
-            }, 650);
-
-            const vitoriaHtml = `
-                <div class="victory-overlay" id="telaVitoria">
-                    <div class="victory-card">
-                        <span style="font-size: 68px;">${modoNatalino ? '🎄🐉🎅' : '🏆🐉✨'}</span>
-                        <h2>Parabéns!</h2>
-                        <p style="font-size: 18px; font-weight: 700;">Você completou todas as missões de ${NOMES_MODOS[modalidadeAtual]}!</p>
-                        <p style="font-size: 24px; font-weight: 900; margin: 14px 0; color: ${modoNatalino ? '#ffd166' : '#e65100'};">✅ ${totalAcertos} acertos • ⭐ ${estrelas} estrelas</p>
-                        <button class="btn-reiniciar" onclick="reiniciarModalidade()">🔄 Jogar Novamente</button>
-                        <a href="index.html#etapa1" class="btn-reiniciar" style="background: #ff7043; box-shadow: 0 4px 0 #d84315;">🐉 Ir para Etapa 1 (Contar)</a>
-                        <button class="btn-reiniciar" style="background: var(--turquoise); box-shadow: 0 4px 0 var(--turquoise-dark);" onclick="voltarModalidades()">🗺️ Escolher Outro Modo</button>
-                    </div>
-                </div>
-            `;
-            document.body.insertAdjacentHTML('beforeend', vitoriaHtml);
-            confetti({
-                particleCount: 160,
-                spread: 95,
-                origin: { y: 0.5 },
-                colors: modoNatalino ? ['#d62828', '#2ec46b', '#ffd166', '#ffffff'] : ['#ff8f00', '#ff5722', '#2e7d32', '#00acc1']
-            });
-        }
-
-        function voltarModalidades() {
-            limparTimersTransicao();
-            pararSomAtual();
-            const tela = document.getElementById('telaVitoria');
-            if (tela) tela.remove();
-            const marco = document.getElementById('marcoCelebracao');
-            if (marco) marco.remove();
-            document.getElementById('areaJogo').style.display = 'none';
-            modalidadeAtual = null;
-        }
-
-        function reiniciarModalidade() {
-            const tela = document.getElementById('telaVitoria');
-            if (tela) tela.remove();
-            iniciarModalidade(modalidadeAtual);
-        }
-
-        function iniciarModalidade(modalidade) {
-            limparTimersTransicao();
-            pararSomAtual();
-            iniciarMusicaSeAtiva();
-
-            modalidadeAtual = modalidade;
-            if (modalidade === 'subtracao') {
-                questoes = gerarExerciciosSubtracao(20);
-            } else if (modalidade === 'misto') {
-                questoes = gerarExerciciosMistos();
-            } else {
-                questoes = [...exercicios[modalidade]];
-            }
-            questaoAtual = 0;
-            estrelas = 0;
-            totalAcertos = 0;
-            ultimoMarcoCelebrado = 0;
-            acertosPorQuestao = {};
-
-            document.getElementById('tituloModoJogo').innerText = (modoNatalino ? '🎄 ' : '') + NOMES_MODOS[modalidade];
-            document.getElementById('areaJogo').style.display = 'flex';
-            atualizarBotoesMusica();
-
-            renderizarPergunta(true);
-
-            const modoIniciado = modalidade;
-            const textoPrimeiraPergunta = questoes[0].fala || questoes[0].pergunta;
-
-            const falarIntro = () => {
-                if (modalidadeAtual !== modoIniciado || questaoAtual !== 0) return;
-                if (modoIniciado === 'dezenas') {
-                    falar('Dezenas e unidades.', 0.92, () => {
-                        introTimer = setTimeout(() => {
-                            introTimer = null;
-                            if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
-                                falar(textoPrimeiraPergunta);
-                            }
-                        }, 250);
-                    });
-                } else {
-                    introTimer = setTimeout(() => {
-                        introTimer = null;
-                        if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
-                            falar(textoPrimeiraPergunta);
-                        }
-                    }, 250);
-                }
-            };
-
-            if (modalidade === 'dezenas') {
-                falarIntro();
-            } else if (modalidade === 'subtracao') {
-                falar('Subtração fácil.', 0.92, () => {
-                    introTimer = setTimeout(() => {
-                        introTimer = null;
-                        if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
-                            falar(textoPrimeiraPergunta);
-                        }
-                    }, 250);
-                });
-            } else if (modalidade === 'misto') {
-                falar('Desafio misto de soma e subtração.', 0.92, () => {
-                    introTimer = setTimeout(() => {
-                        introTimer = null;
-                        if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
-                            falar(textoPrimeiraPergunta);
-                        }
-                    }, 250);
-                });
-            } else {
-                tocarSom(`${modalidade}.mp3`, null, () => {
-                    if (modalidadeAtual !== modoIniciado || questaoAtual !== 0) return;
-                    introTimer = setTimeout(() => {
-                        introTimer = null;
-                        if (modalidadeAtual === modoIniciado && questaoAtual === 0) {
-                            falar(textoPrimeiraPergunta);
-                        }
-                    }, 250);
-                });
-            }
-        }
-
-        // ========== INICIALIZAÇÃO ==========
-        window.onload = function() {
-            inicializarDecoracaoNatal();
-            aplicarTemaSalvo();
-            aplicarModoNatalino();
-            atualizarBotoesMusica();
-            montarTeclado();
-
-            document.querySelectorAll('.card-modalidade').forEach(card => {
-                const modalidade = card.getAttribute('data-modal');
-                card.addEventListener('click', () => iniciarModalidade(modalidade));
-            });
-
-            document.getElementById('btnAssistivo').addEventListener('click', toggleAssistivo);
-
-            document.getElementById('btnFullscreen').addEventListener('click', () => {
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen().catch(() => {});
-                } else {
-                    document.exitFullscreen().catch(() => {});
-                }
-            });
-        };
-
-        window.addEventListener('resize', inicializarDecoracaoNatal);
-    </script>
+        renderAddition();
+      }
+
+      elInput.focus();
+    }
+
+    // Renderiza a SUBTRAÇÃO com os itens exatos destacados para clique
+    function renderSubtraction() {
+      elAddControls.style.display = "none";
+      elOperation.textContent = `${current.a} - ${current.b} = ?`;
+      elHint.textContent = `Opcional: toque nos ${current.b} ovos marcados em vermelho para subtrair, ou digite a resposta direto.`;
+
+      elVisual.innerHTML = "";
+
+      // Decompõe o restante (o que fica) em dezenas e unidades
+      const remain = current.a - current.b;
+      const remainTens = Math.floor(remain / 10);
+      const remainUnits = remain % 10;
+
+      // Decompõe o valor a ser subtraído (o que sai) em dezenas e unidades
+      const subTens = Math.floor(current.b / 10);
+      const subUnits = current.b % 10;
+
+      const groupKeep = document.createElement("div");
+      groupKeep.className = "group-block";
+
+      for (let i = 0; i < remainTens; i++) {
+        groupKeep.appendChild(createEggEl(10));
+      }
+      for (let i = 0; i < remainUnits; i++) {
+        groupKeep.appendChild(createEggEl(1));
+      }
+
+      // Itens destacados para subtrair (somente estes podem ser clicados)
+      for (let i = 0; i < subTens; i++) {
+        const el = createEggEl(10, { toSubtract: true });
+        el.addEventListener("click", () => handleSubtractClick(el, 10));
+        groupKeep.appendChild(el);
+      }
+      for (let i = 0; i < subUnits; i++) {
+        const el = createEggEl(1, { toSubtract: true });
+        el.addEventListener("click", () => handleSubtractClick(el, 1));
+        groupKeep.appendChild(el);
+      }
+
+      elVisual.appendChild(groupKeep);
+    }
+
+    function handleSubtractClick(el, value) {
+      if (el.classList.contains("removed")) return;
+      if (current.removedCount >= current.toRemoveTotal) return;
+
+      el.classList.add("removed");
+      current.removedCount += value;
+
+      const faltam = current.toRemoveTotal - current.removedCount;
+      if (faltam > 0) {
+        elHint.textContent = `Muito bem! Faltam retirar ${faltam} ovos marcados.`;
+      } else {
+        elHint.textContent = `Pronto! Você retirou os ${current.toRemoveTotal} ovos. Agora conte os que ficaram e digite o valor.`;
+      }
+    }
+
+    // Renderiza a SOMA com o maior valor + campo "?"
+    function renderAddition() {
+      elAddControls.style.display = "flex";
+      elOperation.textContent = `${current.a} + ${current.b} = ?`;
+      elHint.textContent = `Opcional: complete o campo "?" com ${current.b} ovos usando os botões +10 e +1, ou digite o total direto.`;
+
+      elVisual.innerHTML = "";
+
+      // Bloco do valor maior
+      const groupA = document.createElement("div");
+      groupA.className = "group-block";
+      const tensA = Math.floor(current.a / 10);
+      const unitsA = current.a % 10;
+      for (let i = 0; i < tensA; i++) groupA.appendChild(createEggEl(10));
+      for (let i = 0; i < unitsA; i++) groupA.appendChild(createEggEl(1));
+
+      const plus = document.createElement("span");
+      plus.className = "op-symbol";
+      plus.textContent = "+";
+
+      // Campo "?" onde a criança pode adicionar os ovos
+      const targetBox = document.createElement("div");
+      targetBox.className = "target-add-box";
+      targetBox.id = "targetAddBox";
+
+      const qMark = document.createElement("span");
+      qMark.className = "q-mark";
+      qMark.textContent = "?";
+      targetBox.appendChild(qMark);
+
+      elVisual.appendChild(groupA);
+      elVisual.appendChild(plus);
+      elVisual.appendChild(targetBox);
+    }
+
+    function addEggsToSum(value) {
+      if (current.type !== "soma") return;
+      const box = document.getElementById("targetAddBox");
+      if (!box) return;
+
+      // Impede ultrapassar o valor pedido (opcional: mantém focado na meta)
+      if (current.addedValue + value > current.b) {
+        elHint.textContent = `Atenção! Para somar ${current.b}, falta menos de ${value}. Tente adicionar +1.`;
+        return;
+      }
+
+      if (current.addedValue === 0) {
+        box.innerHTML = "";
+      }
+
+      box.appendChild(createEggEl(value));
+      current.addedValue += value;
+
+      const faltam = current.b - current.addedValue;
+      if (faltam > 0) {
+        elHint.textContent = `Você já adicionou ${current.addedValue}. Faltam ${faltam} ovos para completar ${current.b}.`;
+      } else {
+        elHint.textContent = `Perfeito! Você completou os ${current.b} ovos. Agora some tudo e digite o resultado!`;
+      }
+    }
+
+    document.getElementById("btnAdd10").addEventListener("click", () => addEggsToSum(10));
+    document.getElementById("btnAdd1").addEventListener("click", () => addEggsToSum(1));
+    document.getElementById("btnResetAdd").addEventListener("click", () => {
+      if (current.type !== "soma") return;
+      current.addedValue = 0;
+      const box = document.getElementById("targetAddBox");
+      if (box) {
+        box.innerHTML = '<span class="q-mark">?</span>';
+      }
+      elHint.textContent = `Opcional: complete o campo "?" com ${current.b} ovos usando os botões +10 e +1.`;
+    });
+
+    // Verifica a resposta (funciona mesmo se a criança não usar o recurso visual)
+    function checkAnswer() {
+      const val = parseInt(elInput.value, 10);
+      if (isNaN(val)) {
+        elFeedback.className = "feedback err";
+        elFeedback.textContent = "Digite um número para verificar!";
+        elInput.focus();
+        return;
+      }
+
+      if (val === current.answer) {
+        score += 1;
+        elScore.textContent = score;
+        elFeedback.className = "feedback ok";
+        elFeedback.textContent = `Parabéns! ${current.a} ${current.type === "sub" ? "-" : "+"} ${current.b} = ${current.answer}!`;
+        setTimeout(generateQuestion, 1400);
+      } else {
+        elFeedback.className = "feedback err";
+        elFeedback.textContent = "Quase lá! Tente contar com calma e digite novamente.";
+        elInput.select();
+      }
+    }
+
+    document.getElementById("btnCheck").addEventListener("click", checkAnswer);
+    elInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkAnswer();
+    });
+
+    // Inicia na primeira pergunta
+    generateQuestion();
+  </script>
 </body>
 </html>
