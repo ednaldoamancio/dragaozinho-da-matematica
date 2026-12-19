@@ -334,7 +334,7 @@
             margin: 2px 0 4px;
         }
 
-        /* ÁREA VISUAL FLEXÍVEL QUE AJUSTA AS IMAGENS SEM CORTAR */
+        /* ÁREA VISUAL FLEXÍVEL QUE APROVEITA TODO O ESPAÇO */
         #areaVisual {
             flex: 1;
             min-height: 0;
@@ -344,50 +344,49 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            padding: 4px;
+            padding: 4px 2px;
         }
 
         .grupos-ovos-wrap {
             width: 100%;
-            height: 100%;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
             align-content: center;
             gap: 6px;
-            overflow: hidden;
         }
         .grupo-ninho {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 3px;
-            padding: 5px;
+            gap: 4px;
+            padding: 6px;
             border-radius: 12px;
             border: 2px dashed #ef4444;
             background: #1a1014;
-            max-width: min(175px, 32vw);
-            max-height: 100%;
+            max-width: min(240px, 46vw);
         }
         .grupo-ninho img.ovo-u {
-            width: clamp(20px, 4.2vw, 34px);
-            height: clamp(20px, 4.2vw, 34px);
+            width: var(--ovo-u, 52px);
+            height: var(--ovo-u, 52px);
             object-fit: contain;
+            display: block;
         }
         .grupo-ninho img.ovo-d {
-            width: clamp(30px, 5.8vw, 50px);
-            height: clamp(30px, 5.8vw, 50px);
+            width: var(--ovo-d, 68px);
+            height: var(--ovo-d, 68px);
             object-fit: contain;
+            display: block;
         }
         .sinal-op {
             font-family: 'Fredoka One', cursive;
-            font-size: clamp(18px, 3.5vw, 28px);
+            font-size: clamp(18px, 4vw, 28px);
             color: #fde047;
         }
 
-        /* DIVISÃO INTERATIVA: BANDEJA E NINHOS COMPACTOS */
+        /* DIVISÃO INTERATIVA: BANDEJA E NINHOS COM IMAGENS MAIORES */
         .div-controles {
             display: flex;
             justify-content: center;
@@ -411,37 +410,37 @@
         .bandeja-origem {
             width: 100%;
             flex: 0 0 auto;
-            max-height: 32%;
+            max-height: 36%;
             border: 2px dashed #f59e0b;
             border-radius: 12px;
             background: #18181b;
-            padding: 4px;
+            padding: 6px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 4px;
-            overflow: hidden;
+            gap: 6px;
+            overflow-y: auto;
         }
 
         .ovo-movel {
             cursor: grab;
-            padding: 2px 4px;
-            border-radius: 8px;
+            padding: 4px 6px;
+            border-radius: 10px;
             border: 2px solid transparent;
             background: #242428;
             display: inline-flex;
             align-items: center;
-            gap: 2px;
+            gap: 4px;
             user-select: none;
         }
         .ovo-movel img {
-            width: clamp(22px, 4vw, 32px);
-            height: clamp(22px, 4vw, 32px);
+            width: clamp(36px, 8.5vw, 52px);
+            height: clamp(36px, 8.5vw, 52px);
             object-fit: contain;
             pointer-events: none;
         }
-        .ovo-movel span { font-size: 11px; font-weight: 900; color: #fff; }
+        .ovo-movel span { font-size: 13px; font-weight: 900; color: #fff; }
         .ovo-movel.selecionado {
             border-color: #ef4444;
             background: #3d1d12;
@@ -452,44 +451,42 @@
             flex: 1;
             min-height: 0;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
             gap: 6px;
             margin-top: 6px;
-            overflow: hidden;
+            overflow-y: auto;
         }
         .ninho-card {
             border: 2px solid #43a047;
             border-radius: 12px;
             background: #102014;
-            padding: 4px;
+            padding: 5px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 2px;
+            gap: 4px;
             cursor: pointer;
             min-height: 0;
-            overflow: hidden;
         }
         .ninho-card.alvo-hover { border-color: #ef4444; }
-        .ninho-titulo { font-family: 'Fredoka One', cursive; font-size: 11px; color: #86efac; flex-shrink: 0; }
+        .ninho-titulo { font-family: 'Fredoka One', cursive; font-size: 12px; color: #86efac; flex-shrink: 0; }
         .ninho-ovos {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 2px;
+            gap: 4px;
             width: 100%;
             flex: 1;
             min-height: 0;
-            overflow: hidden;
         }
         .ninho-ovos img {
-            width: clamp(18px, 3.2vw, 26px);
-            height: clamp(18px, 3.2vw, 26px);
+            width: clamp(28px, 6.5vw, 44px);
+            height: clamp(28px, 6.5vw, 44px);
             object-fit: contain;
         }
-        .ninho-qtd { font-family: 'Fredoka One', cursive; font-size: 11px; background: #15803d; color: #fff; padding: 1px 8px; border-radius: 50px; flex-shrink: 0; }
+        .ninho-qtd { font-family: 'Fredoka One', cursive; font-size: 12px; background: #15803d; color: #fff; padding: 1px 10px; border-radius: 50px; flex-shrink: 0; }
 
         /* VISOR, FEEDBACK E TECLADO TRANSLÚCIDO COMPACTO */
         .resposta-barra {
@@ -653,7 +650,7 @@
 
                 <div id="explicacaoVisual"></div>
 
-                <!-- Área dinâmica de imagens (sem corte / sem rolagem) -->
+                <!-- Área dinâmica de imagens (com auto-escala para ficarem grandes) -->
                 <div id="areaVisual"></div>
 
                 <div class="resposta-barra">
@@ -775,6 +772,7 @@
         function toggleFullscreen() {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
             else document.exitFullscreen().catch(() => {});
+            setTimeout(ajustarTamanhoOvos, 150);
         }
         function carregarPreferencias() {
             if (localStorage.getItem('modoAssistivo') === 'true') document.body.classList.add('assistivo');
@@ -786,6 +784,29 @@
                 `<button class="keypad-btn btn-apagar" onclick="apagar()">⌫</button>` +
                 `<button class="keypad-btn btn-verificar" onclick="verificar()">✓</button>`;
         }
+
+        /* Auto-escala para manter os ovos grandes e sem cortar na altura */
+        function ajustarTamanhoOvos() {
+            const area = document.getElementById('areaVisual');
+            const wrap = area.querySelector('.grupos-ovos-wrap');
+            if (!wrap) return;
+
+            const areaH = area.clientHeight - 8;
+            if (areaH <= 0) return;
+
+            let sizeU = 74;
+            const minSizeU = 26;
+
+            wrap.style.setProperty('--ovo-u', sizeU + 'px');
+            wrap.style.setProperty('--ovo-d', Math.round(sizeU * 1.18) + 'px');
+
+            while (sizeU > minSizeU && wrap.offsetHeight > areaH) {
+                sizeU -= 2;
+                wrap.style.setProperty('--ovo-u', sizeU + 'px');
+                wrap.style.setProperty('--ovo-d', Math.round(sizeU * 1.18) + 'px');
+            }
+        }
+        window.addEventListener('resize', () => requestAnimationFrame(ajustarTamanhoOvos));
 
         function abrirSeletorModo(modo) {
             modoAtual = modo;
@@ -859,8 +880,8 @@
             let s = '';
             const dez = Math.floor(valor / 10);
             const uni = valor % 10;
-            for (let i = 0; i < dez; i++) s += `<img class="ovo-d" src="10_ovos.png" alt="10 ovos">`;
-            for (let i = 0; i < uni; i++) s += `<img class="ovo-u" src="1_ovo.png" alt="1 ovo">`;
+            for (let i = 0; i < dez; i++) s += `<img class="ovo-d" src="10_ovos.png" alt="10 ovos" onload="ajustarTamanhoOvos()">`;
+            for (let i = 0; i < uni; i++) s += `<img class="ovo-u" src="1_ovo.png" alt="1 ovo" onload="ajustarTamanhoOvos()">`;
             return s;
         }
 
@@ -894,6 +915,7 @@
                 }
                 html += `</div>`;
                 area.innerHTML = html;
+                requestAnimationFrame(ajustarTamanhoOvos);
 
                 falar(`Quanto é ${q.a} vezes ${q.b}?`);
             } else {
