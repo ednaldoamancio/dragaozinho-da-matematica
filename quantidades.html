@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #000000;
-      --card: rgba(18, 22, 30, 0.92);
+      --card: rgba(18, 22, 30, 0.94);
       --text: #f9fafb;
       --muted: #9ca3af;
       --accent: #10b981;
@@ -28,6 +28,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
       background-color: var(--bg);
@@ -38,8 +39,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 8px 8px;
-      gap: 6px;
+      padding: 0 6px 6px;
+      gap: 4px;
     }
 
     /* Fio e luzes de Natal piscando no topo */
@@ -49,15 +50,15 @@
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 4px 8px 6px;
+      padding: 3px 6px 4px;
       border-top: 2px solid #2d3748;
       flex-shrink: 0;
       overflow: hidden;
     }
 
     .light-bulb {
-      width: 12px;
-      height: 18px;
+      width: 10px;
+      height: 14px;
       border-radius: 50% 50% 60% 60%;
       position: relative;
       animation: twinkle 1.2s infinite alternate;
@@ -66,32 +67,32 @@
     .light-bulb::before {
       content: "";
       position: absolute;
-      top: -5px;
-      left: 3px;
+      top: -4px;
+      left: 2px;
       width: 6px;
-      height: 6px;
+      height: 4px;
       background: #374151;
       border-radius: 2px 2px 0 0;
     }
 
     .light-bulb.red {
       background: #ff4d4d;
-      box-shadow: 0 0 10px 2px rgba(255, 77, 77, 0.85);
+      box-shadow: 0 0 8px 2px rgba(255, 77, 77, 0.85);
       animation-delay: 0s;
     }
     .light-bulb.green {
       background: #2ecc71;
-      box-shadow: 0 0 10px 2px rgba(46, 204, 113, 0.85);
+      box-shadow: 0 0 8px 2px rgba(46, 204, 113, 0.85);
       animation-delay: 0.3s;
     }
     .light-bulb.gold {
       background: #facc15;
-      box-shadow: 0 0 10px 2px rgba(250, 204, 21, 0.85);
+      box-shadow: 0 0 8px 2px rgba(250, 204, 21, 0.85);
       animation-delay: 0.6s;
     }
     .light-bulb.blue {
       background: #38bdf8;
-      box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 8px 2px rgba(56, 189, 248, 0.85);
       animation-delay: 0.9s;
     }
 
@@ -106,22 +107,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
+      flex-wrap: nowrap;
     }
 
     .badge {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      white-space: nowrap;
     }
 
     .top-actions {
       display: flex;
-      gap: 6px;
+      gap: 4px;
+      flex-wrap: nowrap;
     }
 
     .ctrl-btn {
@@ -129,10 +133,11 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 4px 8px;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .ctrl-btn.active {
@@ -140,24 +145,26 @@
       color: #6ee7b7;
     }
 
+    /* Cartão principal com altura exata restante */
     .card {
       width: 100%;
       max-width: 900px;
-      flex: 1;
+      flex: 1 1 0;
       min-height: 0;
       display: flex;
       flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px 10px;
-      gap: 6px;
+      border-radius: 14px;
+      padding: 6px 8px;
+      gap: 5px;
+      overflow: hidden;
     }
 
     .mode-switch {
       display: flex;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -166,8 +173,8 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
+      padding: 3px 9px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -184,29 +191,29 @@
     }
 
     .operation-text {
-      font-size: clamp(1.35rem, 3.8vw, 2.1rem);
+      font-size: clamp(1.25rem, 3.8vw, 2rem);
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       margin: 0;
       line-height: 1.05;
     }
 
     .hint-text {
       color: #cbd5e1;
-      font-size: clamp(0.72rem, 2vw, 0.88rem);
-      margin: 2px 0 0;
-      line-height: 1.2;
+      font-size: clamp(0.68rem, 2vw, 0.85rem);
+      margin: 1px 0 0;
+      line-height: 1.15;
     }
 
-    /* Área visual dos ovos: ocupa todo o espaço livre sem scroll */
+    /* Área visual dos ovos: encolhe livremente para NUNCA esconder o teclado */
     .visual-area {
-      flex: 1;
-      min-height: 0;
+      flex: 1 1 0;
+      min-height: 60px;
       width: 100%;
       background: var(--slot-bg);
       border: 2px dashed #374151;
-      border-radius: 12px;
-      padding: 6px;
+      border-radius: 10px;
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -219,7 +226,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
       transform-origin: center center;
     }
@@ -229,19 +236,19 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 5px;
-      padding: 6px;
-      border-radius: 10px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
       border: 1px solid #263040;
       background: rgba(255, 255, 255, 0.02);
       max-width: 100%;
     }
 
     .op-symbol {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--accent);
-      padding: 0 3px;
+      padding: 0 2px;
     }
 
     .egg-item {
@@ -250,27 +257,27 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 2px;
       transition: transform 0.2s, opacity 0.25s, box-shadow 0.2s;
       user-select: none;
     }
 
     .egg-item img {
-      width: var(--egg-u, 44px);
-      height: var(--egg-u, 44px);
+      width: var(--egg-u, 42px);
+      height: var(--egg-u, 42px);
       object-fit: contain;
       pointer-events: none;
       display: block;
     }
 
     .egg-item.dezena img {
-      width: var(--egg-d, 58px);
-      height: var(--egg-d, 58px);
+      width: var(--egg-d, 54px);
+      height: var(--egg-d, 54px);
     }
 
     .egg-label {
-      font-size: calc(var(--egg-u, 44px) * 0.24);
+      font-size: calc(var(--egg-u, 42px) * 0.24);
       font-weight: 700;
       color: var(--muted);
       margin-top: 1px;
@@ -287,14 +294,14 @@
     .egg-item.to-subtract::after {
       content: "✕";
       position: absolute;
-      top: -5px;
-      right: -5px;
+      top: -4px;
+      right: -4px;
       background: var(--danger);
       color: #fff;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 900;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -321,20 +328,20 @@
     .target-add-box {
       border: 2px dashed var(--accent);
       background: rgba(16, 185, 129, 0.08);
-      min-width: 78px;
-      min-height: 54px;
-      padding: 6px;
-      border-radius: 10px;
+      min-width: 68px;
+      min-height: 46px;
+      padding: 4px;
+      border-radius: 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       max-width: 100%;
     }
 
     .q-mark {
-      font-size: 1.6rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--accent);
     }
@@ -344,27 +351,27 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .add-btn {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: var(--slot-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px 10px;
+      border-radius: 8px;
+      padding: 3px 9px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .add-btn img {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       object-fit: contain;
     }
 
@@ -372,13 +379,14 @@
       color: var(--muted);
     }
 
-    /* Painel de resposta + teclado numérico na tela */
+    /* Painel inferior SEMPRE visível (resposta + teclado) */
     .bottom-panel {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
+      width: 100%;
     }
 
     .display-row {
@@ -390,12 +398,12 @@
     }
 
     .answer-input {
-      width: 120px;
-      font-size: 1.35rem;
+      width: 110px;
+      font-size: 1.25rem;
       font-weight: 900;
       text-align: center;
-      padding: 5px 8px;
-      border-radius: 10px;
+      padding: 3px 6px;
+      border-radius: 8px;
       border: 2px solid var(--gold);
       background: #000;
       color: #fff;
@@ -406,50 +414,55 @@
     .feedback {
       text-align: center;
       font-weight: 800;
-      font-size: 0.82rem;
-      min-height: 16px;
-      line-height: 1.15;
+      font-size: 0.76rem;
+      min-height: 14px;
+      line-height: 1.1;
     }
 
     .feedback.ok { color: #34d399; }
     .feedback.err { color: #fbbf24; }
 
-    /* Teclado numérico translúcido na tela (compacto para celular) */
+    /* Teclado numérico em 6 colunas (2 linhas compactas, 100% visível no celular) */
     .numpad {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
+      flex-shrink: 0;
     }
 
     .num-key {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      padding: 9px 0;
-      font-size: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: clamp(7px, 1.8vh, 12px) 0;
+      font-size: clamp(0.95rem, 3.8vw, 1.15rem);
       font-weight: 900;
       cursor: pointer;
       user-select: none;
+      text-align: center;
+      line-height: 1;
+      width: 100%;
+      min-width: 0;
       transition: background 0.1s, transform 0.08s;
     }
 
     .num-key:active {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.28);
       transform: scale(0.95);
     }
 
     .num-key.key-del {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(239, 68, 68, 0.5);
       color: #fecaca;
     }
 
     .num-key.key-ok {
-      background: rgba(16, 185, 129, 0.35);
-      border-color: rgba(16, 185, 129, 0.7);
+      background: rgba(16, 185, 129, 0.38);
+      border-color: rgba(16, 185, 129, 0.75);
       color: #ecfdf5;
     }
   </style>
@@ -473,10 +486,11 @@
   </div>
 
   <div class="topbar">
-    <div class="badge">⭐ Pontos: <span id="score">0</span></div>
+    <div class="badge">⭐ <span id="score">0</span></div>
     <div class="top-actions">
-      <button class="ctrl-btn active" id="voiceToggle">🗣️ Voz: ON</button>
-      <button class="ctrl-btn" id="musicToggle">🎵 Natal: OFF</button>
+      <button class="ctrl-btn active" id="voiceToggle">🗣️ Voz</button>
+      <button class="ctrl-btn" id="musicToggle">🎵 Natal</button>
+      <button class="ctrl-btn" id="fsToggle">⛶ Tela cheia</button>
     </div>
   </div>
 
@@ -508,7 +522,7 @@
       <button class="add-btn reset-btn" id="btnResetAdd">Limpar (?)</button>
     </div>
 
-    <!-- Resposta com teclado numérico na tela (sem teclado nativo do celular) -->
+    <!-- Resposta com teclado numérico na tela -->
     <div class="bottom-panel">
       <div class="display-row">
         <input
@@ -582,6 +596,35 @@
     const elInput = document.getElementById("answerInput");
     const elFeedback = document.getElementById("feedback");
     const elScore = document.getElementById("score");
+    const elFsBtn = document.getElementById("fsToggle");
+
+    // Botão de Tela Inteira
+    function updateFsLabel() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      elFsBtn.textContent = isFs ? "🗗 Sair" : "⛶ Tela cheia";
+      elFsBtn.classList.toggle("active", isFs);
+      setTimeout(() => requestAnimationFrame(fitVisualElements), 120);
+    }
+
+    elFsBtn.addEventListener("click", () => {
+      const docEl = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    });
+
+    document.addEventListener("fullscreenchange", updateFsLabel);
+    document.addEventListener("webkitfullscreenchange", updateFsLabel);
 
     // Síntese de voz (orientações e elogios)
     function speak(text) {
@@ -598,14 +641,14 @@
 
     document.getElementById("voiceToggle").addEventListener("click", function () {
       voiceEnabled = !voiceEnabled;
-      this.textContent = voiceEnabled ? "🗣️ Voz: ON" : "🔇 Voz: OFF";
+      this.textContent = voiceEnabled ? "🗣️ Voz" : "🔇 Mudo";
       this.classList.toggle("active", voiceEnabled);
       if (!voiceEnabled && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     });
 
-    // Melodia natalina suave sintetizada (Jingle Bells simplificado, offline)
+    // Melodia natalina suave sintetizada (offline)
     const jingleNotes = [
       [659, 0.25], [659, 0.25], [659, 0.5],
       [659, 0.25], [659, 0.25], [659, 0.5],
@@ -620,9 +663,7 @@
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
 
       let t = audioCtx.currentTime;
       jingleNotes.forEach(([freq, dur]) => {
@@ -645,7 +686,7 @@
 
     document.getElementById("musicToggle").addEventListener("click", function () {
       musicPlaying = !musicPlaying;
-      this.textContent = musicPlaying ? "🎵 Natal: ON" : "🎵 Natal: OFF";
+      this.textContent = musicPlaying ? "🎵 ON" : "🎵 Natal";
       this.classList.toggle("active", musicPlaying);
       if (musicPlaying) {
         playChristmasLoop();
@@ -682,7 +723,7 @@
       }
     });
 
-    // Permite digitar também no teclado físico do computador
+    // Teclado físico opcional no computador
     window.addEventListener("keydown", (e) => {
       if (e.key >= "0" && e.key <= "9") {
         if (elInput.value.length < 3) elInput.value += e.key;
@@ -693,17 +734,19 @@
       }
     });
 
-    // Ajusta automaticamente o tamanho dos ovos para caber tudo na tela sem scroll
+    // Auto-escala rigorosa para caber todos os ovos sem empurrar o teclado
     function fitVisualElements() {
-      const areaW = elVisualArea.clientWidth - 12;
-      const areaH = elVisualArea.clientHeight - 12;
+      const areaW = elVisualArea.clientWidth - 10;
+      const areaH = elVisualArea.clientHeight - 10;
       if (areaW <= 0 || areaH <= 0) return;
 
-      let sizeU = 56;
-      const minSizeU = 20;
+      elVisualContent.style.transform = "scale(1)";
+
+      let sizeU = 54;
+      const minSizeU = 18;
 
       elVisualContent.style.setProperty("--egg-u", sizeU + "px");
-      elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.28) + "px");
+      elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.25) + "px");
 
       while (
         sizeU > minSizeU &&
@@ -711,15 +754,14 @@
       ) {
         sizeU -= 2;
         elVisualContent.style.setProperty("--egg-u", sizeU + "px");
-        elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.28) + "px");
+        elVisualContent.style.setProperty("--egg-d", Math.round(sizeU * 1.25) + "px");
       }
 
-      elVisualContent.style.transform = "scale(1)";
       const contentH = elVisualContent.scrollHeight;
       const contentW = elVisualContent.scrollWidth;
       if (contentH > areaH || contentW > areaW) {
         const scale = Math.min(areaW / contentW, areaH / contentH);
-        elVisualContent.style.transform = `scale(${Math.max(scale, 0.35)})`;
+        elVisualContent.style.transform = `scale(${Math.max(scale, 0.3)})`;
       }
     }
 
@@ -770,7 +812,7 @@
           addedValue: 0
         };
         renderSubtraction();
-        speak(`Quanto é ${a} menos ${b}? Se quiser, toque nos ${b} ovos marcados em vermelho para subtrair.`);
+        speak(`Quanto é ${a} menos ${b}? Se quiser, toque nos ${b} ovos marcados em vermelho.`);
       } else {
         const n1 = Math.floor(Math.random() * 35) + 10;
         const n2 = Math.floor(Math.random() * 20) + 2;
@@ -795,7 +837,7 @@
     function renderSubtraction() {
       elAddControls.style.display = "none";
       elOperation.textContent = `${current.a} - ${current.b} = ?`;
-      elHint.textContent = `Opcional: toque nos ${current.b} ovos marcados em vermelho ou digite direto.`;
+      elHint.textContent = `Toque nos ${current.b} ovos em vermelho (opcional) ou digite direto.`;
 
       elVisualContent.innerHTML = "";
 
@@ -837,18 +879,18 @@
       if (faltam > 0) {
         elHint.textContent = `Faltam retirar ${faltam} ovos marcados.`;
       } else {
-        const msg = "Pronto! Agora conte os ovos que ficaram e digite a resposta.";
+        const msg = "Pronto! Conte os ovos que ficaram e digite a resposta.";
         elHint.textContent = msg;
         speak(msg);
       }
 
-      setTimeout(() => requestAnimationFrame(fitVisualElements), 200);
+      setTimeout(() => requestAnimationFrame(fitVisualElements), 180);
     }
 
     function renderAddition() {
       elAddControls.style.display = "flex";
       elOperation.textContent = `${current.a} + ${current.b} = ?`;
-      elHint.textContent = `Opcional: complete "?" com ${current.b} ovos ou digite o total direto.`;
+      elHint.textContent = `Complete "?" com ${current.b} ovos (opcional) ou digite direto.`;
 
       elVisualContent.innerHTML = "";
 
@@ -913,7 +955,7 @@
       current.addedValue = 0;
       const box = document.getElementById("targetAddBox");
       if (box) box.innerHTML = '<span class="q-mark">?</span>';
-      elHint.textContent = `Opcional: complete "?" com ${current.b} ovos.`;
+      elHint.textContent = `Complete "?" com ${current.b} ovos (opcional).`;
       requestAnimationFrame(fitVisualElements);
     });
 
@@ -943,7 +985,6 @@
       }
     }
 
-    // Inicia na primeira pergunta
     generateQuestion();
   </script>
 </body>
