@@ -185,7 +185,7 @@
 
         .titulo-secao {
             font-family: 'Fredoka One', cursive;
-            font-size: clamp(20px, 4vw, 28px);
+            font-size: clamp(19px, 4vw, 26px);
             color: #fde047;
             text-align: center;
             flex-shrink: 0;
@@ -193,51 +193,55 @@
 
         .subtitulo-secao {
             font-family: 'Patrick Hand', cursive;
-            font-size: clamp(16px, 3vw, 20px);
+            font-size: clamp(15px, 2.8vw, 19px);
             text-align: center;
             color: #e0e0e0;
             flex-shrink: 0;
         }
 
-        /* MENU INICIAL DOS MODOS DA ETAPA 3 */
+        /* MENU INICIAL DOS 6 MODOS DA ETAPA 3 */
         #menuEtapa3 {
             justify-content: center;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            overflow-y: auto;
         }
         .modos-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            max-width: 900px;
+            max-width: 920px;
         }
         @media (max-width: 700px) {
-            .modos-grid { grid-template-columns: 1fr; gap: 10px; }
+            .modos-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        }
+        @media (max-width: 460px) {
+            .modos-grid { grid-template-columns: 1fr; gap: 7px; }
         }
         .card-modo {
             background: var(--card-bg);
             border: 3px solid var(--c-cor, var(--roxo));
-            border-radius: 18px;
-            padding: 16px 12px;
+            border-radius: 16px;
+            padding: 12px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 6px;
+            gap: 4px;
             cursor: pointer;
             transition: transform 0.12s;
         }
         .card-modo:hover { transform: translateY(-2px); }
-        .card-modo .emoji { font-size: clamp(32px, 6vw, 44px); }
-        .card-modo h2 { font-family: 'Fredoka One', cursive; font-size: clamp(17px, 3.2vw, 21px); color: #ffffff; }
-        .card-modo p { font-size: clamp(12px, 2.2vw, 14px); color: #d0d0d0; }
+        .card-modo .emoji { font-size: clamp(26px, 5vw, 36px); }
+        .card-modo h2 { font-family: 'Fredoka One', cursive; font-size: clamp(15px, 2.8vw, 18px); color: #ffffff; }
+        .card-modo p { font-size: clamp(11px, 2vw, 12.5px); color: #d0d0d0; line-height: 1.25; }
         .badge-modo {
             background: var(--c-cor, var(--roxo));
             color: #fff;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 800;
-            padding: 3px 10px;
+            padding: 2px 9px;
             border-radius: 50px;
         }
 
@@ -334,7 +338,7 @@
             margin: 2px 0 4px;
         }
 
-        /* ÁREA VISUAL FLEXÍVEL QUE APROVEITA TODO O ESPAÇO */
+        /* ÁREA VISUAL FLEXÍVEL */
         #areaVisual {
             flex: 1;
             min-height: 0;
@@ -386,7 +390,7 @@
             color: #fde047;
         }
 
-        /* DIVISÃO INTERATIVA: BANDEJA E NINHOS COM IMAGENS MAIORES */
+        /* BANDEJA E NINHOS INTERATIVOS (DIVISÃO E MULTIPLICAÇÃO) */
         .div-controles {
             display: flex;
             justify-content: center;
@@ -435,8 +439,8 @@
             user-select: none;
         }
         .ovo-movel img {
-            width: clamp(36px, 8.5vw, 52px);
-            height: clamp(36px, 8.5vw, 52px);
+            width: clamp(34px, 8vw, 48px);
+            height: clamp(34px, 8vw, 48px);
             object-fit: contain;
             pointer-events: none;
         }
@@ -451,7 +455,7 @@
             flex: 1;
             min-height: 0;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
             gap: 6px;
             margin-top: 6px;
             overflow-y: auto;
@@ -467,26 +471,38 @@
             justify-content: space-between;
             gap: 4px;
             cursor: pointer;
-            min-height: 0;
+            min-height: 68px;
         }
-        .ninho-card.alvo-hover { border-color: #ef4444; }
+        .ninho-card.ninho-mult {
+            border-color: #ef4444;
+            background: #1f1114;
+        }
+        .ninho-card.alvo-hover { border-color: #facc15; }
+        .ninho-card.ninho-completo {
+            border-color: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
+        }
         .ninho-titulo { font-family: 'Fredoka One', cursive; font-size: 12px; color: #86efac; flex-shrink: 0; }
+        .ninho-card.ninho-mult .ninho-titulo { color: #fca5a5; }
+        .ninho-card.ninho-completo .ninho-titulo { color: #86efac; }
         .ninho-ovos {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             width: 100%;
             flex: 1;
             min-height: 0;
         }
         .ninho-ovos img {
-            width: clamp(28px, 6.5vw, 44px);
-            height: clamp(28px, 6.5vw, 44px);
+            width: clamp(24px, 5.8vw, 38px);
+            height: clamp(24px, 5.8vw, 38px);
             object-fit: contain;
         }
         .ninho-qtd { font-family: 'Fredoka One', cursive; font-size: 12px; background: #15803d; color: #fff; padding: 1px 10px; border-radius: 50px; flex-shrink: 0; }
+        .ninho-card.ninho-mult .ninho-qtd { background: #b91c1c; }
+        .ninho-card.ninho-completo .ninho-qtd { background: #15803d; }
 
         /* VISOR, FEEDBACK E TECLADO TRANSLÚCIDO COMPACTO */
         .resposta-barra {
@@ -589,7 +605,7 @@
     </header>
 
     <main class="main-fit">
-        <!-- MENU PRINCIPAL DA ETAPA 3 -->
+        <!-- MENU PRINCIPAL DA ETAPA 3 (6 MODOS) -->
         <div id="menuEtapa3" class="panel">
             <h1 class="titulo-secao">🎄✖️➗ Multiplicar e Dividir</h1>
             <p class="subtitulo-secao">Escolha o modo e pratique com os ovos do dragãozinho!</p>
@@ -599,7 +615,7 @@
                     <span class="emoji">✖️🥚</span>
                     <h2>Tabuada Visual</h2>
                     <span class="badge-modo">1×1 até 10×10</span>
-                    <p>Veja os grupos de ovos se somarem na ordem sequencial.</p>
+                    <p>Veja os grupos de ovos prontos na ordem sequencial.</p>
                 </div>
 
                 <div class="card-modo" style="--c-cor: #16a34a;" onclick="abrirSeletorModo('divisao')">
@@ -613,7 +629,29 @@
                     <span class="emoji">🔄✨</span>
                     <h2>Misto (× e ÷)</h2>
                     <span class="badge-modo">Sequência Dupla</span>
-                    <p>Pratique contas alternadas de vezes e dividido por.</p>
+                    <p>Contas alternadas de vezes e dividido por.</p>
+                </div>
+
+                <!-- 3 NOVAS MODALIDADES INTERATIVAS -->
+                <div class="card-modo" style="--c-cor: #9c27b0;" onclick="abrirSeletorModo('mult_interativa')">
+                    <span class="emoji">✋✖️</span>
+                    <h2>Multiplicação Interativa</h2>
+                    <span class="badge-modo">Monte os Ninhos</span>
+                    <p>Arraste ou clique nos ovos para preencher cada campo e some o total.</p>
+                </div>
+
+                <div class="card-modo" style="--c-cor: #0284c7;" onclick="abrirSeletorModo('div_interativa')">
+                    <span class="emoji">✋➗</span>
+                    <h2>Divisão Interativa</h2>
+                    <span class="badge-modo">Reparta Igual</span>
+                    <p>Distribua os ovos nos campos vazios e digite quanto cada campo recebeu.</p>
+                </div>
+
+                <div class="card-modo" style="--c-cor: #ea580c;" onclick="abrirSeletorModo('misto_interativo')">
+                    <span class="emoji">✋🔄</span>
+                    <h2>Misto Interativo</h2>
+                    <span class="badge-modo">Monte e Reparta</span>
+                    <p>Intercala multiplicação e divisão interativas na sequência.</p>
                 </div>
             </div>
         </div>
@@ -650,7 +688,7 @@
 
                 <div id="explicacaoVisual"></div>
 
-                <!-- Área dinâmica de imagens (com auto-escala para ficarem grandes) -->
+                <!-- Área dinâmica de imagens -->
                 <div id="areaVisual"></div>
 
                 <div class="resposta-barra">
@@ -817,22 +855,31 @@
             const titulos = {
                 multiplicacao: '✖️ Escolha a tabuada (vezes)',
                 divisao: '➗ Escolha a tabuada (dividido por)',
-                inverso: '🔄 Escolha o número (vezes e dividido por)'
+                inverso: '🔄 Escolha o número (vezes e dividido por)',
+                mult_interativa: '✋✖️ Multiplicação Interativa',
+                div_interativa: '✋➗ Divisão Interativa',
+                misto_interativo: '✋🔄 Misto Interativo (× e ÷)'
             };
             const descs = {
                 multiplicacao: 'Sequência de 1 até 10.',
                 divisao: 'Divida os ovos nos ninhos iguais.',
-                inverso: 'Contas alternadas de vezes e dividido por.'
+                inverso: 'Contas alternadas de vezes e dividido por.',
+                mult_interativa: 'Coloque a quantidade pedida em cada campo vazio e some o total.',
+                div_interativa: 'Reparta todos os ovos igualmente entre os campos vazios.',
+                misto_interativo: 'Intercala montar multiplicações e repartir divisões.'
             };
             document.getElementById('tituloSeletorModo').innerText = titulos[modo];
             document.getElementById('descSeletorModo').innerText = descs[modo];
+
+            const isDiv = (modo === 'divisao' || modo === 'div_interativa');
+            const isMult = (modo === 'multiplicacao' || modo === 'mult_interativa');
 
             const cont = document.getElementById('botoesTabuada');
             cont.innerHTML = '';
             for (let i = 1; i <= 10; i++) {
                 const btn = document.createElement('button');
                 btn.className = 'tab-btn';
-                btn.innerText = modo === 'divisao' ? `÷ ${i}` : (modo === 'multiplicacao' ? `× ${i}` : `${i}`);
+                btn.innerText = isDiv ? `÷ ${i}` : (isMult ? `× ${i}` : `${i}`);
                 btn.onclick = () => iniciarTabuada(i);
                 cont.appendChild(btn);
             }
@@ -857,17 +904,31 @@
 
             if (modoAtual === 'multiplicacao') {
                 for (let f = 1; f <= 10; f++) {
-                    questoes.push({ tipo: 'mult', a: base, b: f, resp: base * f });
+                    questoes.push({ tipo: 'mult', interativo: false, a: base, b: f, resp: base * f });
                 }
             } else if (modoAtual === 'divisao') {
                 for (let q = 1; q <= 10; q++) {
-                    questoes.push({ tipo: 'div', total: base * q, divisor: base, resp: q });
+                    questoes.push({ tipo: 'div', interativo: true, total: base * q, divisor: base, resp: q });
                 }
-            } else {
+            } else if (modoAtual === 'inverso') {
                 for (let f = 1; f <= 10; f++) {
                     const prod = base * f;
-                    questoes.push({ tipo: 'mult', a: base, b: f, resp: prod });
-                    questoes.push({ tipo: 'div', total: prod, divisor: base, resp: f });
+                    questoes.push({ tipo: 'mult', interativo: false, a: base, b: f, resp: prod });
+                    questoes.push({ tipo: 'div', interativo: true, total: prod, divisor: base, resp: f });
+                }
+            } else if (modoAtual === 'mult_interativa') {
+                for (let f = 1; f <= 10; f++) {
+                    questoes.push({ tipo: 'mult', interativo: true, a: base, b: f, resp: base * f });
+                }
+            } else if (modoAtual === 'div_interativa') {
+                for (let q = 1; q <= 10; q++) {
+                    questoes.push({ tipo: 'div', interativo: true, total: base * q, divisor: base, resp: q });
+                }
+            } else if (modoAtual === 'misto_interativo') {
+                for (let f = 1; f <= 10; f++) {
+                    const prod = base * f;
+                    questoes.push({ tipo: 'mult', interativo: true, a: base, b: f, resp: prod });
+                    questoes.push({ tipo: 'div', interativo: true, total: prod, divisor: base, resp: f });
                 }
             }
 
@@ -903,7 +964,7 @@
             const eq = document.getElementById('equacaoTexto');
             const exp = document.getElementById('explicacaoVisual');
 
-            if (q.tipo === 'mult') {
+            if (q.tipo === 'mult' && !q.interativo) {
                 document.getElementById('tituloJogoAtual').innerText = `✖️ Tabuada do ${tabuadaBase}`;
                 eq.innerText = `${q.a} × ${q.b} = ?`;
                 exp.innerText = `${q.a} grupos com ${q.b} ${q.b === 1 ? 'ovo' : 'ovos'}`;
@@ -918,34 +979,42 @@
                 requestAnimationFrame(ajustarTamanhoOvos);
 
                 falar(`Quanto é ${q.a} vezes ${q.b}?`);
+            } else if (q.tipo === 'mult' && q.interativo) {
+                document.getElementById('tituloJogoAtual').innerText = `✋✖️ Monte ${q.a} × ${q.b}`;
+                eq.innerText = `${q.a} × ${q.b} = ?`;
+                exp.innerText = `Coloque ${q.b} ${q.b === 1 ? 'ovo' : 'ovos'} em cada um dos ${q.a} campos vazios e digite o total!`;
+
+                prepararEstadoInterativo(q.a * q.b, q.a, q.b);
+                desenharAreaInterativa(q);
+
+                falar(`Coloque ${q.b} ${q.b === 1 ? 'ovo' : 'ovos'} em cada campo vazio e depois digite o total de ${q.a} vezes ${q.b}.`);
             } else {
                 document.getElementById('tituloJogoAtual').innerText = `➗ Divisão por ${q.divisor}`;
                 eq.innerText = `${q.total} ÷ ${q.divisor} = ?`;
-                exp.innerText = `Divida ${q.total} ovos em ${q.divisor} ninhos iguais`;
+                exp.innerText = `Divida ${q.total} ovos igualmente em ${q.divisor} campos e digite quanto cada campo recebeu!`;
 
-                prepararEstadoDivisao(q.total, q.divisor);
-                desenharAreaDivisao(q.total, q.divisor);
+                prepararEstadoInterativo(q.total, q.divisor, q.resp);
+                desenharAreaInterativa(q);
 
-                falar(`Quanto é ${q.total} dividido por ${q.divisor}?`);
+                falar(`Divida ${q.total} ovos igualmente em ${q.divisor} campos vazios e digite quanto cada campo recebeu.`);
             }
         }
 
-        function prepararEstadoDivisao(total, divisor) {
+        function prepararEstadoInterativo(total, numCampos, valorPorCampo) {
             ovoSelecionadoId = null;
             ovosOrigem = [];
-            ninhosEstado = Array.from({ length: divisor }, () => []);
+            ninhosEstado = Array.from({ length: numCampos }, () => []);
 
-            const quociente = total / divisor;
-            if (total > 24 && quociente >= 10 && total % 10 === 0 && (total / 10) % divisor === 0) {
+            if (total > 24 && valorPorCampo >= 10 && total % 10 === 0 && (total / 10) % numCampos === 0) {
                 const qtdDezenas = total / 10;
                 for (let i = 0; i < qtdDezenas; i++) {
                     ovosOrigem.push({ id: `d_${i}`, valor: 10, img: '10_ovos.png' });
                 }
-            } else if (total > 24 && Math.floor(quociente / 10) >= 1) {
-                const dPorNinho = Math.floor(quociente / 10);
-                const uPorNinho = quociente % 10;
-                for (let i = 0; i < dPorNinho * divisor; i++) ovosOrigem.push({ id: `d_${i}`, valor: 10, img: '10_ovos.png' });
-                for (let i = 0; i < uPorNinho * divisor; i++) ovosOrigem.push({ id: `u_${i}`, valor: 1, img: '1_ovo.png' });
+            } else if (total > 24 && Math.floor(valorPorCampo / 10) >= 1) {
+                const dPorNinho = Math.floor(valorPorCampo / 10);
+                const uPorNinho = valorPorCampo % 10;
+                for (let i = 0; i < dPorNinho * numCampos; i++) ovosOrigem.push({ id: `d_${i}`, valor: 10, img: '10_ovos.png' });
+                for (let i = 0; i < uPorNinho * numCampos; i++) ovosOrigem.push({ id: `u_${i}`, valor: 1, img: '1_ovo.png' });
             } else {
                 for (let i = 0; i < total; i++) {
                     ovosOrigem.push({ id: `u_${i}`, valor: 1, img: '1_ovo.png' });
@@ -953,37 +1022,48 @@
             }
         }
 
-        function desenharAreaDivisao(total, divisor) {
+        function desenharAreaInterativa(q) {
             const area = document.getElementById('areaVisual');
+            const isMult = (q.tipo === 'mult');
+            const metaPorCampo = isMult ? q.b : q.resp;
+            const totalRestante = ovosOrigem.reduce((s, o) => s + o.valor, 0);
+
             let html = `
                 <div class="div-controles">
                     <button type="button" class="btn-acao-apoio" onclick="distribuirUmPorNinho()">✨ 1 em cada</button>
-                    <button type="button" class="btn-acao-apoio" style="background:#dc2626; border-color:#991b1b;" onclick="resetarDivisao()">🔄 Devolver</button>
-                    <span style="font-size:12px; font-weight:800;">Restam: <strong>${ovosOrigem.reduce((s, o) => s + o.valor, 0)}</strong></span>
+                    <button type="button" class="btn-acao-apoio" style="background:#dc2626; border-color:#991b1b;" onclick="resetarInterativo()">🔄 Devolver</button>
+                    <span style="font-size:12px; font-weight:800;">Restam: <strong>${totalRestante}</strong></span>
                 </div>
                 <div class="bandeja-origem" id="bandejaOrigem">`;
 
-            ovosOrigem.forEach(o => {
-                const sel = ovoSelecionadoId === o.id ? ' selecionado' : '';
-                html += `
-                    <div class="ovo-movel${sel}" draggable="true"
-                         ondragstart="iniciarArrasto(event, '${o.id}')"
-                         onclick="selecionarOvo('${o.id}')">
-                        <img src="${o.img}" alt="${o.valor}">
-                        <span>${o.valor}</span>
-                    </div>`;
-            });
+            if (ovosOrigem.length === 0) {
+                html += `<span style="color:#86efac; font-family:'Fredoka One',cursive; font-size:14px;">✅ Todos os ovos estão nos campos! Agora digite ${isMult ? 'o TOTAL somado' : 'quanto CADA campo recebeu'}!</span>`;
+            } else {
+                ovosOrigem.forEach(o => {
+                    const sel = ovoSelecionadoId === o.id ? ' selecionado' : '';
+                    html += `
+                        <div class="ovo-movel${sel}" draggable="true"
+                             ondragstart="iniciarArrasto(event, '${o.id}')"
+                             onclick="selecionarOvo('${o.id}')">
+                            <img src="${o.img}" alt="${o.valor}">
+                            <span>${o.valor}</span>
+                        </div>`;
+                });
+            }
+
             html += `</div><div class="ninhos-divisao-grid">`;
 
             ninhosEstado.forEach((lista, idx) => {
                 const somaNinho = lista.reduce((s, o) => s + o.valor, 0);
+                const completo = (somaNinho === metaPorCampo && totalRestante === 0);
+                const classes = `ninho-card${isMult ? ' ninho-mult' : ''}${completo ? ' ninho-completo' : ''}`;
                 html += `
-                    <div class="ninho-card"
+                    <div class="${classes}"
                          ondragover="permitirSoltar(event, this)"
                          ondragleave="sairSoltar(this)"
                          ondrop="soltarOvo(event, ${idx}, this)"
                          onclick="colocarSelecionadoNoNinho(${idx})">
-                        <div class="ninho-titulo">Ninho ${idx + 1}</div>
+                        <div class="ninho-titulo">Campo ${idx + 1}</div>
                         <div class="ninho-ovos">
                             ${lista.map(o => `<img src="${o.img}" alt="${o.valor}" onclick="event.stopPropagation(); devolverOvoDoNinho(${idx}, '${o.id}')">`).join('')}
                         </div>
@@ -996,8 +1076,7 @@
 
         function selecionarOvo(id) {
             ovoSelecionadoId = (ovoSelecionadoId === id) ? null : id;
-            const q = questoes[indiceAtual];
-            desenharAreaDivisao(q.total, q.divisor);
+            desenharAreaInterativa(questoes[indiceAtual]);
         }
 
         function iniciarArrasto(ev, id) {
@@ -1033,8 +1112,7 @@
             const [item] = ovosOrigem.splice(pos, 1);
             ninhosEstado[ninhoIdx].push(item);
             ovoSelecionadoId = null;
-            const q = questoes[indiceAtual];
-            desenharAreaDivisao(q.total, q.divisor);
+            desenharAreaInterativa(questoes[indiceAtual]);
         }
 
         function devolverOvoDoNinho(ninhoIdx, id) {
@@ -1043,25 +1121,27 @@
             if (pos === -1) return;
             const [item] = lista.splice(pos, 1);
             ovosOrigem.push(item);
-            const q = questoes[indiceAtual];
-            desenharAreaDivisao(q.total, q.divisor);
+            desenharAreaInterativa(questoes[indiceAtual]);
         }
 
         function distribuirUmPorNinho() {
-            const q = questoes[indiceAtual];
             for (let i = 0; i < ninhosEstado.length; i++) {
                 if (ovosOrigem.length > 0) {
                     const item = ovosOrigem.shift();
                     ninhosEstado[i].push(item);
                 }
             }
-            desenharAreaDivisao(q.total, q.divisor);
+            desenharAreaInterativa(questoes[indiceAtual]);
         }
 
-        function resetarDivisao() {
+        function resetarInterativo() {
             const q = questoes[indiceAtual];
-            prepararEstadoDivisao(q.total, q.divisor);
-            desenharAreaDivisao(q.total, q.divisor);
+            if (q.tipo === 'mult') {
+                prepararEstadoInterativo(q.a * q.b, q.a, q.b);
+            } else {
+                prepararEstadoInterativo(q.total, q.divisor, q.resp);
+            }
+            desenharAreaInterativa(q);
         }
 
         function digitar(n) {
@@ -1078,12 +1158,37 @@
             const q = questoes[indiceAtual];
             const visor = document.getElementById('respostaVisor');
             const fb = document.getElementById('feedbackBox');
+
+            /* Se for interativo, orienta caso os campos ainda não estejam preenchidos igualmente */
+            if (q.interativo && ovosOrigem.length > 0) {
+                const msg = q.tipo === 'mult'
+                    ? `Coloque primeiro ${q.b} ${q.b === 1 ? 'ovo' : 'ovos'} em cada campo vazio!`
+                    : `Distribua todos os ovos igualmente nos ${q.divisor} campos primeiro!`;
+                fb.innerText = '🥚 ' + msg;
+                fb.className = 'feedback-box incentivo';
+                falar(msg);
+                return;
+            }
+
+            if (q.interativo) {
+                const metaPorCampo = (q.tipo === 'mult') ? q.b : q.resp;
+                const todosIguais = ninhosEstado.every(lista => lista.reduce((s, o) => s + o.valor, 0) === metaPorCampo);
+                if (!todosIguais) {
+                    const msg = `Deixe todos os campos com ${metaPorCampo} ${metaPorCampo === 1 ? 'ovo' : 'ovos'} cada!`;
+                    fb.innerText = '🥚 ' + msg;
+                    fb.className = 'feedback-box incentivo';
+                    falar(msg);
+                    return;
+                }
+            }
+
             if (!respostaDigitada) {
                 fb.innerText = 'Digite um número no teclado!';
                 fb.className = 'feedback-box incentivo';
                 falar('Digite um número!');
                 return;
             }
+
             const num = parseInt(respostaDigitada, 10);
             if (num === q.resp) {
                 visor.className = 'resposta-visor acerto';
@@ -1102,7 +1207,9 @@
                 document.getElementById('btnProx').disabled = (indiceAtual + 1 >= questoes.length);
             } else {
                 visor.className = 'resposta-visor tentativa';
-                const dica = incentivos[Math.floor(Math.random() * incentivos.length)];
+                const dica = q.tipo === 'mult'
+                    ? 'Some todos os ovos de todos os campos e tente de novo!'
+                    : 'Conte quantos ovos ficaram em apenas UM campo e tente de novo!';
                 fb.innerText = '💛 ' + dica;
                 fb.className = 'feedback-box incentivo';
                 falar(dica);
