@@ -630,6 +630,7 @@
             position: relative;
             z-index: 10;
             flex: 1;
+            min-height: 0; /* Permite a rolagem vertical no computador */
             display: grid;
             grid-template-columns: repeat(10, 1fr);
             gap: 6px;
@@ -640,6 +641,7 @@
             border-radius: 18px;
             overflow-y: auto;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             scroll-behavior: smooth;
         }
         .number-cell { aspect-ratio: 1; background: var(--cell-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive; font-size: clamp(16px, 3.2vw, 25px); color: var(--brown); border: 2px solid #ffb74d; }
@@ -742,7 +744,10 @@
     </div>
 
     <script>
-        let modoNatalino = localStorage.getItem('modoNatalQuantidades') === 'true';
+        // Mês atual (0 = janeiro ... 11 = dezembro)
+        const ehDezembro = new Date().getMonth() === 11;
+        const salvoNatal = localStorage.getItem('modoNatalQuantidades');
+        let modoNatalino = salvoNatal !== null ? (salvoNatal === 'true') : ehDezembro;
 
         function inicializarDecoracaoNatal() {
             const neveLayer = document.getElementById('neveNatalLayer');
@@ -785,6 +790,14 @@
             modoNatalino = !modoNatalino;
             localStorage.setItem('modoNatalQuantidades', modoNatalino);
             aplicarModoNatalino();
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
         }
 
         const GAME_PHASES = [
@@ -894,8 +907,9 @@
                         </div>
                         <span class="titulo-header">🐉 Fase ${phase.id} (${phase.start} a ${phase.end})</span>
                         <div class="nav-grupo">
-                            <button class="btn-icon" onclick="toggleAssistivo()">👁️</button>
-                            <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()">🌙</button>
+                            <button class="btn-icon" onclick="toggleAssistivo()" title="Modo Alto Contraste">👁️</button>
+                            <button class="btn-icon" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
+                            <button class="btn-icon theme-toggle-icon" onclick="toggleTheme()" title="Alternar modo de leitura">🌙</button>
                         </div>
                     </div>
                     <div class="dragons-area">
@@ -915,6 +929,7 @@
             const antigo = document.getElementById('gameAreaOverlay');
             if (antigo) antigo.remove();
             document.body.insertAdjacentHTML('beforeend', gameHtml);
+            atualizarIconeTema();
             atualizarEstadoJogo();
         }
 
@@ -981,6 +996,21 @@
             }
         }
 
+        // Suporte ao teclado físico no computador (sem abrir teclado virtual em celulares/tablets)
+        document.addEventListener('keydown', function(e) {
+            const gameOverlay = document.getElementById('gameAreaOverlay');
+            const victoryOverlay = document.getElementById('victoryOverlay');
+            if (!gameOverlay || victoryOverlay || !faseState.ativa) return;
+
+            if (e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+                digitarNumero(Number(e.key));
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                e.preventDefault();
+                apagarNumero();
+            }
+        });
+
         function vitoriaFase() {
             falar("Parabéns! Você completou a fase!");
             const html = `
@@ -1014,10 +1044,7 @@
             carregarMenu();
             if (window.location.hash === '#etapa1') abrirEtapa1();
             document.getElementById('btnAssistivo').addEventListener('click', toggleAssistivo);
-            document.getElementById('btnFullscreen').addEventListener('click', () => {
-                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-                else document.exitFullscreen().catch(() => {});
-            });
+            document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
         };
         window.addEventListener('resize', inicializarDecoracaoNatal);
     </script>
