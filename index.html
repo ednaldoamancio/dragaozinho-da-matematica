@@ -626,7 +626,22 @@
         .progress-bar { flex: 1; height: 14px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 10px; overflow: hidden; min-width: 100px; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, #00c853, #ff9100); transition: width 0.5s ease; }
         .numero-atual-msg { position: relative; z-index: 10; flex-shrink: 0; text-align: center; font-family: 'Fredoka One', cursive; font-size: 20px; color: #ffffff; background: linear-gradient(90deg, #ff7043, #f4511e); border: 3px solid #bf360c; margin: 2px 20px 6px 20px; padding: 4px 12px; border-radius: 50px; }
-        .numbers-grid { position: relative; z-index: 10; flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 2px 15px 6px 15px; background: var(--grid-bg); border: 3px solid #ff8f00; padding: 10px; border-radius: 18px; overflow-y: auto; }
+        .numbers-grid {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            margin: 2px 15px 6px 15px;
+            background: var(--grid-bg);
+            border: 3px solid #ff8f00;
+            padding: 10px;
+            border-radius: 18px;
+            overflow-y: auto;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
         .number-cell { aspect-ratio: 1; background: var(--cell-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive; font-size: clamp(16px, 3.2vw, 25px); color: var(--brown); border: 2px solid #ffb74d; }
         .number-cell.completed { background: linear-gradient(145deg, #2e7d32, #43a047); border-color: #1b5e20; color: #ffffff; }
         .number-cell.current { background: linear-gradient(145deg, #ff7043, #ff5722); color: #ffffff; transform: scale(1.06); border: 3px solid #fff59d; }
@@ -917,6 +932,21 @@
                 else if (i === faseState.currentIdx) { cell.classList.add('current'); cell.innerText = faseState.inputTemp || '?'; }
                 else { cell.innerText = '?'; }
             });
+
+            // Rolagem automática horizontal (de 5 em 5) e vertical (por fileira)
+            const grid = document.querySelector('.numbers-grid');
+            const currentCell = document.getElementById(`cell-${faseState.currentIdx}`);
+            if (grid && currentCell) {
+                const col = faseState.currentIdx % 10;
+                const targetLeft = col >= 5 ? (grid.scrollWidth - grid.clientWidth) : 0;
+                const targetTop = Math.max(0, currentCell.offsetTop - grid.offsetTop - 12);
+                grid.scrollTo({
+                    left: targetLeft,
+                    top: targetTop,
+                    behavior: 'smooth'
+                });
+            }
+
             const alvo = faseState.numbers[faseState.currentIdx];
             document.getElementById('numDest').innerText = alvo;
             falar(alvo);
